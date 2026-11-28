@@ -38,7 +38,7 @@ schemaVersion: 1
 ## Update (2026-10-25T07:43:07.870Z)
 
 ## 리서치 사이클
-- [[overview-research-cycle-1]] – 2026-10-25 딥리서치 (5트랙, 검증 1,038행, Wiki 371페이지, 보고서 `reports/한벗 창업 딥리서치.md`)
+- [[overview-research-cycle-1]] – 2026-10-25 딥리서치 (5트랙, 검증 1,038행, Wiki 371페이지, 보고서 `01_전략/한벗 창업 딥리서치.md`)
 
 ---
 
@@ -77,7 +77,7 @@ schemaVersion: 1
 
 ## 결정: 고령자 제외, 1차 타깃 대학생 유지 (2026-11-08)
 
-"열린 질문 (2026-11-07)"에 대한 답. 팀이 2026-11-07 커밋 607f0f5("한벗 대상에서 고령자 제외")로 회의 후속 조사·데이터셋·TTS·유사앱 노트에서 고령층 전제를 걷어냈고, 팀장이 11/8 확인했다. **1차 타깃은 대학생 그대로**다. 기록: `docs/adr/ADR-0005-target-older-adults-excluded.md`.
+"열린 질문 (2026-11-07)"에 대한 답. 팀이 2026-11-07 커밋 607f0f5("한벗 대상에서 고령자 제외")로 회의 후속 조사·데이터셋·TTS·유사앱 노트에서 고령층 전제를 걷어냈고, 팀장이 11/8 확인했다. **1차 타깃은 대학생 그대로**다. 기록: `04_아키텍처/ADR/ADR-0005-target-older-adults-excluded.md`.
 
 주의: 11/7에 적재한 [[topic-meeting-followup-ser-2026-11]], [[src-kim-2024-dementia-ser]], [[src-lee-2026-elderly-whisper-asr]]은 고령층 전제가 남아 있던 노트 판본을 근거로 썼다. 독거노인 133명 연구(음성만 3감정 64.7%, 2단계 69.3%)는 "한국어 실제 대화에서 SER 성능이 어디까지 나오는가"의 **참고 수치**로만 쓰고, 한벗 사용자 조건과 같다고 쓰지 않는다. 노인 STT·고령자 구술 데이터(71703)는 한벗 범위 밖이다.
 
@@ -87,5 +87,5 @@ schemaVersion: 1
 
 ## 최종 통합 계획 v3 (2026-11-08)
 
-제품·목소리·감정 인식·SCI 논문 트랙을 한 문서로 묶은 계획: [[overview-final-plan-v3]] (원문 `reports/한벗 최종 계획 v3.md`). 근거 허브 [[topic-scopus-literature-2026-11]], 논문 설계 [[claim-research-1-paper-a-korean-ser-selective-prediction]], 턴 처리 규칙 [[claim-app-12-interruption-backchannel-filler-rules]], TTS 블라인드 테스트 [[claim-app-13-tts-blind-test-protocol-w4]]. 11/9 회의 결정 요청 17건은 `docs/harness/회의-안건-2026-11-09.md`.
+제품·목소리·감정 인식·SCI 논문 트랙을 한 문서로 묶은 계획: [[overview-final-plan-v3]] (원문 `01_전략/한벗 최종 계획 v3.md`). 근거 허브 [[topic-scopus-literature-2026-11]], 논문 설계 [[claim-research-1-paper-a-korean-ser-selective-prediction]], 턴 처리 규칙 [[claim-app-12-interruption-backchannel-filler-rules]], TTS 블라인드 테스트 [[claim-app-13-tts-blind-test-protocol-w4]]. 11/9 회의 결정 요청 17건은 `01_전략/회의-안건-2026-11-09.md`.
 

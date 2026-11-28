@@ -3,7 +3,7 @@ title: "src-goncalves-2024-odyssey-challenge"
 tags: ["paper-evidence", "ser", "challenge", "natural-speech", "grade-A"]
 created: 2026-11-07T11:37:39.403Z
 updated: 2026-11-07T11:37:39.403Z
-sources: ["research_notes/한벗 논문 보강/ser_papers_english.md"]
+sources: ["05_리서치/한벗 논문 보강/ser_papers_english.md"]
 links: ["topic-ser-papers-synthesis.md", "topic-ser-label-scheme-and-fusion.md"]
 category: reference
 confidence: medium

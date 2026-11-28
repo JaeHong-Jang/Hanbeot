@@ -3,7 +3,7 @@ title: "src-yoon-2025-maskser"
 tags: ["paper-evidence", "scopus-2026-11", "ser", "korean", "asr-noise", "fusion", "grade-B"]
 created: 2026-11-07T18:41:08.574Z
 updated: 2026-11-07T18:41:08.574Z
-sources: ["research_notes/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md"]
+sources: ["05_리서치/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md"]
 links: ["topic-ser-preprocessing-pipeline-evidence.md", "topic-scopus-literature-2026-11.md"]
 category: reference
 confidence: medium

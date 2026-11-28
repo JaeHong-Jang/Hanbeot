@@ -3,7 +3,7 @@ title: "topic-app-stack-and-forks"
 tags: ["app-design", "tech-stack", "fork", "license", "topic", "meeting-followup"]
 created: 2026-10-25T14:47:47.402Z
 updated: 2026-11-07T11:40:31.369Z
-sources: ["reports/한벗 앱 설계서.md#6"]
+sources: ["02_제품/한벗 앱 설계서.md#6"]
 links: ["overview-app-design.md", "claim-app-1-pipecat-orchestrator.md", "topic-tech-mvp-stack.md", "src-pipecat-2026-docs-js-client.md", "src-pipecat-2026-voice-ui-kit.md", "src-livekit-2026-components-js.md", "src-pipecat-2026-github.md", "src-livekit-2026-agents-github.md", "src-pipecat-2026-smart-turn.md", "src-livekit-2026-turn-detector.md", "claim-tech-3-stt-tts-vendors.md", "src-rtzr-2026-pricing.md", "src-emotion2vec-2024-github.md", "src-funasr-2026-model-license.md", "src-audeering-2026-opensmile-python.md", "src-pipecat-2026-typecast-service.md", "src-elevenlabs-2026-models.md", "src-typecast-2026-api-pricing.md", "src-mem0-2026-github.md", "src-hume-2026-evi-docs.md", "src-pipecat-2026-docs-supported-services.md", "src-pipecat-2026-examples.md", "src-livekit-2026-agent-starter-react.md", "src-livekit-2026-agent-starter-python.md", "src-xiaoyan43-2026-cyber-companion.md", "src-msh9184-2026-nemo-voice-agent-ko.md", "src-open-llm-vtuber-2026-license.md", "src-livekit-2026-docs-tts-models.md", "topic-app-impl-audio-stt-turn.md", "topic-app-cost-latency-budget.md", "topic-bench-opensource-voice-agents.md", "topic-bench-commercial-similar-apps-2026-11.md"]
 category: pattern
 confidence: medium

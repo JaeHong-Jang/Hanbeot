@@ -3,7 +3,7 @@ title: "topic-ser-context-personalization"
 tags: ["ser", "context", "erc", "personalization", "baseline", "unconfirmed", "topic"]
 created: 2026-11-07T11:31:18.019Z
 updated: 2026-11-07T11:31:18.019Z
-sources: ["research_notes/회의 후속 조사/AB_맥락_개인화.md"]
+sources: ["05_리서치/회의 후속 조사/AB_맥락_개인화.md"]
 links: ["topic-meeting-followup-ser-2026-11.md", "topic-app-impl-ser-cues.md", "src-kim-2021-emoberta.md", "src-lei-2024-instructerc.md", "src-jeong-2023-kemdy20-context.md", "topic-ser-model-comparison-whisper-spectrogram.md", "src-sridhar-2022-unsupervised-personalization.md"]
 category: reference
 confidence: medium

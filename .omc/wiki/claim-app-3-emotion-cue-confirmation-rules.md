@@ -3,7 +3,7 @@ title: "claim-app-3-emotion-cue-confirmation-rules"
 tags: ["app-design", "decision", "ser", "emotion-cue", "confirmation-question", "temporary-criteria", "paper-evidence", "meeting-followup", "scopus-2026-11", "confirmation-rules"]
 created: 2026-10-25T14:50:05.792Z
 updated: 2026-11-07T18:46:10.334Z
-sources: ["reports/한벗 앱 설계서.md#5-4"]
+sources: ["02_제품/한벗 앱 설계서.md#5-4"]
 links: ["overview-app-design.md", "topic-app-impl-ser-cues.md", "claim-bench-8-emotion-cue-as-question.md", "src-emotion2vec-2024-github.md", "src-funasr-2026-model-license.md", "src-arxiv-2026-audio-flamingo-iemocap.md", "src-sogang-2024-aihub-hubert.md", "claim-tech-1-ser-model.md", "claim-app-8-hypotheses-h1-h5.md", "claim-app-7-schedule-gates-and-cuts.md", "claim-app-6-consent-and-deletion.md", "claim-app-9-ser-evaluation-and-calibration.md", "topic-meeting-followup-ser-2026-11.md", "topic-ser-label-scheme-and-fusion.md", "src-busso-2025-msp-podcast-labels.md", "topic-ser-context-personalization.md", "src-sridhar-2022-unsupervised-personalization.md", "topic-ser-label-count-calibration-evidence.md", "src-briganti-2025-depression-voice-review.md", "src-yamada-2021-loneliness-speech.md"]
 category: decision
 confidence: medium

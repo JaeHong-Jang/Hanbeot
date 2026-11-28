@@ -3,7 +3,7 @@ title: "topic-app-schedule-7weeks"
 tags: ["app-design", "schedule", "milestone", "gate", "w6-test", "topic"]
 created: 2026-10-25T14:48:39.674Z
 updated: 2026-10-25T14:48:39.674Z
-sources: ["reports/한벗 앱 설계서.md#8"]
+sources: ["02_제품/한벗 앱 설계서.md#8"]
 links: ["overview-app-design.md", "claim-feedback-1-reflect-professor-round1.md", "claim-app-7-schedule-gates-and-cuts.md", "topic-app-cost-latency-budget.md", "topic-app-impl-safety-crisis.md", "topic-app-impl-consent-privacy.md", "claim-bench-7-no-therapy-positioning.md", "claim-app-8-hypotheses-h1-h5.md"]
 category: pattern
 confidence: medium

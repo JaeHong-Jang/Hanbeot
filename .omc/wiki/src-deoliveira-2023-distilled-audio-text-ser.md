@@ -3,7 +3,7 @@ title: "src-deoliveira-2023-distilled-audio-text-ser"
 tags: ["scopus-2026-11", "paper-evidence", "ser", "distillation", "fusion", "grade-A"]
 created: 2026-11-07T19:52:04.543Z
 updated: 2026-11-07T19:52:04.543Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["topic-ser-performance-levers-2026-11.md"]
 category: reference
 confidence: medium

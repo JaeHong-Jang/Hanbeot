@@ -2,30 +2,32 @@
 
 속마음을 털어놓을 곳이 없는 사람을 위한 음성 기반 개인 맞춤형 AI 친구. 팀 문워크.
 
-## 저장소 구성
+## 하네스 구조
 
 | 폴더 | 내용 |
 |---|---|
-| `apps/web` | React + Vite + TypeScript 클라이언트 (통화·기억·동의·위기·요약 화면) |
-| `apps/api` | FastAPI + Pipecat 서버 (음성 파이프라인, REST, 워커) |
-| `packages/contracts` | OpenAPI·이벤트 스키마와 생성 타입 (계약 우선) |
-| `ml/` | SER·위기·턴 감지·지연 평가와 실험 (서비스 코드와 분리) |
-| `data/` | 연구·평가 데이터. `schemas/`·README만 추적, 원본은 git 제외 |
-| `infra/` | docker-compose(Postgres + pgvector), SQL 마이그레이션(RLS) |
-| `docs/harness/` | 폴더 구조·코딩 규약·구현 계획 |
-| `docs/adr/` | 결정 기록 |
-| `reports/` | 앱 설계서, 기술 논문 근거, 창업 딥리서치 |
-| `research_notes/` | 리서처 노트 (회의 후속 조사, 데이터셋, TTS, 유사앱, 논문) |
-| `.omc/wiki/` | LLM Wiki (근거·결정·출처 페이지) — 뷰어 `python3 tools/wiki_server.py` |
-| `tools/` | Wiki 뷰어, 실행 관제 로거 |
+| `_체계/` | 하네스 지도(`_체계/README.md`), 도구(Wiki 뷰어·보고서 생성기·Scopus 수집) |
+| `00_제출/` | 제출한 보고서 최종본 |
+| `01_전략/` | **마스터 플랜**, v3 계획, 구현·감정 인식 계획, 창업 딥리서치 |
+| `02_제품/` | 앱 설계서 (기능·화면·요구사항) |
+| `03_에이전트/` | 공감 대화 시스템 설계, 프롬프트, 대화 평가 |
+| `04_아키텍처/` | 모듈 구조, ADR |
+| `05_리서치/` | 논문·조사 노트 (출처 + 등급) |
+| `06_증빙/` · `07_원천/` | 권한·IRB 원본, 논문 PDF (git 제외, README만) |
+| `08_본선/` | 공모전 본선 자료 |
+| `09_데이터/` | 데이터 사전·스키마·데이터 카드 (원본은 git 제외) |
+| `10_구현/` | `apps/web`(React+Vite), `apps/api`(FastAPI+Pipecat), `packages/contracts`, `infra/`, `scripts/` |
+| `11_실험/` | `ml/`(SER·위기·턴·지연 실험), `기록/`(실험 카드) |
+| `12_기준/` | 코딩·평가·표현 기준 |
+| `.omc/` | LLM Wiki — 뷰어 `python3 _체계/도구/wiki_server.py` |
 
 ## 시작
 
 ```bash
-scripts/dev-up.sh                                   # Postgres + pgvector, 마이그레이션
-cd apps/api && uv sync && uv run uvicorn app.main:app --reload
-cd apps/web && npm install && npm run dev
-scripts/lint-all.sh
+10_구현/scripts/dev-up.sh                                   # Postgres + pgvector, 마이그레이션
+cd 10_구현/apps/api && uv sync && uv run uvicorn app.main:app --reload
+cd 10_구현/apps/web && npm install && npm run dev
+10_구현/scripts/lint-all.sh
 ```
 
-코드 작업 전에 `docs/harness/README.md`와 `docs/harness/코딩-규약.md`를 읽는다. 설계 근거는 `reports/한벗 앱 설계서.md`와 Wiki `overview-app-design`.
+코드 작업 전에 `CLAUDE.md`와 `12_기준/코딩-규약.md`를 읽는다. 지금 무엇을 하는지는 `01_전략/한벗 마스터 플랜 2026-11-28.md`.

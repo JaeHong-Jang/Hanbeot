@@ -3,7 +3,7 @@ title: "topic-data-korean-emotion-speech-datasets"
 tags: ["dataset", "aihub", "korean", "emotion-speech", "license", "unconfirmed", "topic"]
 created: 2026-11-07T11:33:30.998Z
 updated: 2026-11-11T13:15:00.000Z
-sources: ["research_notes/회의 후속 조사/K_AIHub_용량표.md", "research_notes/회의 후속 조사/L_한국어감정음성_데이터추가.md", "research_notes/데이터셋 조사/hanbeot_datasets.md"]
+sources: ["05_리서치/회의 후속 조사/K_AIHub_용량표.md", "05_리서치/회의 후속 조사/L_한국어감정음성_데이터추가.md", "05_리서치/데이터셋 조사/hanbeot_datasets.md"]
 links: ["topic-meeting-followup-ser-2026-11.md", "topic-collab-datasets-and-irb.md", "topic-data-text-and-eval-datasets.md", "topic-ser-label-scheme-and-fusion.md"]
 category: reference
 confidence: medium
@@ -16,7 +16,7 @@ schemaVersion: 1
 
 상위: [[topic-meeting-followup-ser-2026-11]] · [[topic-collab-datasets-and-irb]]. 출처: K_AIHub_용량표.md (2026-11-06, 고령자 제외 반영), L_한국어감정음성_데이터추가.md (2026-11-07, 11/11 후보 정리), hanbeot_datasets.md PART 0·1. 짝 페이지: [[topic-data-text-and-eval-datasets]].
 
-> **11/11 기준.** 대상에서 고령자를 빼면서 107·71703·71517·71558 등 고령 화자 데이터 제외(docs/adr/ADR-0005). 11/11에 공공 고객응대 71615·문학 낭송 485도 쓰지 않기로 함.
+> **11/11 기준.** 대상에서 고령자를 빼면서 107·71703·71517·71558 등 고령 화자 데이터 제외(04_아키텍처/ADR/ADR-0005). 11/11에 공공 고객응대 71615·문학 낭송 485도 쓰지 않기로 함.
 
 ## K. AI Hub 용량표
 - 핵심 4종(263, 71631, 71305, 71630) 압축 합계 약 **318GB**(317.97GB, 1024 기준). 풀 때는 zip + 해제본으로 약 2배(약 640GB).

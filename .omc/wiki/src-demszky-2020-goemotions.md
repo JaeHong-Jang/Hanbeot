@@ -3,7 +3,7 @@ title: "src-demszky-2020-goemotions"
 tags: ["paper-evidence", "text-emotion", "label-scheme", "grade-A"]
 created: 2026-11-07T11:37:32.091Z
 updated: 2026-11-07T11:37:32.091Z
-sources: ["research_notes/회의 후속 조사/EF_텍스트단위_감정분류.md"]
+sources: ["05_리서치/회의 후속 조사/EF_텍스트단위_감정분류.md"]
 links: ["topic-ser-label-scheme-and-fusion.md", "topic-meeting-followup-ser-2026-11.md"]
 category: reference
 confidence: medium

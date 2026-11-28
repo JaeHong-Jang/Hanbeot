@@ -3,7 +3,7 @@ title: "claim-research-3-reproduction-experiments-r0-r8"
 tags: ["claim-research", "reproduction", "kemdy", "emobox", "plan", "ser", "estimate"]
 created: 2026-11-07T20:06:11.059Z
 updated: 2026-11-07T20:06:11.059Z
-sources: ["research_notes/개발자 GitHub 심층 조사/developer_repos_deep_dive.md", ".omc/orchestra/reviews/20261108_044841_verify_developer_repos_deep_dive.md"]
+sources: ["05_리서치/개발자 GitHub 심층 조사/developer_repos_deep_dive.md", ".omc/orchestra/reviews/20261108_044841_verify_developer_repos_deep_dive.md"]
 links: ["claim-research-1-paper-a-korean-ser-selective-prediction.md", "topic-dev-repos-ser-recipes-2026-11.md", "topic-korean-ser-landscape-2026-11.md", "lab-etri-noh-kyoungju-kemdy.md", "src-dimensionstp-2026-multimodal-transformer.md", "src-ahfe-2024-kemdy19-ccc.md", "src-wu-2026-deer-uncertainty.md"]
 category: decision
 confidence: medium

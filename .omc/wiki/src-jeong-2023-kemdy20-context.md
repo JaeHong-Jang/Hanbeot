@@ -3,7 +3,7 @@ title: "src-jeong-2023-kemdy20-context"
 tags: ["paper-evidence", "ser", "korean", "kemdy20", "context", "grade-B"]
 created: 2026-11-07T11:37:44.914Z
 updated: 2026-11-07T11:37:44.914Z
-sources: ["research_notes/한벗 논문 보강/ser_korean_papers.md", "research_notes/회의 후속 조사/AB_맥락_개인화.md"]
+sources: ["05_리서치/한벗 논문 보강/ser_korean_papers.md", "05_리서치/회의 후속 조사/AB_맥락_개인화.md"]
 links: ["topic-ser-context-personalization.md", "topic-ser-papers-synthesis.md"]
 category: reference
 confidence: medium

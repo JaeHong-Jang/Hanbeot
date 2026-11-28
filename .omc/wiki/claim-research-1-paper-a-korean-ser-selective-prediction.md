@@ -3,7 +3,7 @@ title: "claim-research-1-paper-a-korean-ser-selective-prediction"
 tags: ["scopus-2026-11", "research-track", "paper-a", "ser", "korean", "selective-prediction", "v3"]
 created: 2026-11-07T19:54:09.214Z
 updated: 2026-11-07T20:09:11.379Z
-sources: ["reports/한벷 최종 계획 v3.md#4.3", "research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["reports/한벷 최종 계획 v3.md#4.3", "05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["claim-app-9-ser-evaluation-and-calibration.md", "topic-ser-sota-benchmarks-2026-11.md", "topic-ser-performance-levers-2026-11.md", "topic-korean-ser-landscape-2026-11.md", "claim-research-2-paper-b-personalization-synthetic.md", "claim-research-3-reproduction-experiments-r0-r8.md", "src-wu-2026-deer-uncertainty.md", "topic-dev-repos-ser-recipes-2026-11.md", "src-emotion2vec-2026-github-issues.md"]
 category: decision
 confidence: medium

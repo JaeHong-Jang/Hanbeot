@@ -3,7 +3,7 @@ title: "topic-ser-model-comparison-whisper-spectrogram"
 tags: ["ser", "whisper", "wavlm", "lora", "spectrogram", "emotion2vec", "turn", "unconfirmed", "topic"]
 created: 2026-11-07T11:32:25.032Z
 updated: 2026-11-07T11:32:25.032Z
-sources: ["research_notes/회의 후속 조사/CD_Whisper_스펙트로그램.md", "research_notes/회의 후속 조사/K_감정인식원리_턴.md"]
+sources: ["05_리서치/회의 후속 조사/CD_Whisper_스펙트로그램.md", "05_리서치/회의 후속 조사/K_감정인식원리_턴.md"]
 links: ["topic-meeting-followup-ser-2026-11.md", "topic-app-impl-ser-cues.md", "claim-tech-1-ser-model.md", "src-ma-2024-emobox.md", "src-ma-2025-lora-whisper-ser.md", "src-sereval-2024-whisper-crosslingual.md", "src-lee-2026-elderly-whisper-asr.md", "src-park-2024-korean-asr-eval.md", "src-chen-2022-wavlm.md", "src-kim-2024-dementia-ser.md", "src-ma-2024-emotion2vec.md", "topic-ser-label-scheme-and-fusion.md", "topic-ser-context-personalization.md", "src-funaudiollm-2024-sensevoice.md"]
 category: reference
 confidence: medium

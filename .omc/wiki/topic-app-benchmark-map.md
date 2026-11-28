@@ -3,7 +3,7 @@ title: "topic-app-benchmark-map"
 tags: ["app-design", "benchmark", "feature-map", "topic", "grade-A", "grade-B"]
 created: 2026-10-25T14:44:42.482Z
 updated: 2026-10-25T14:44:42.482Z
-sources: ["reports/한벗 앱 설계서.md#1"]
+sources: ["02_제품/한벗 앱 설계서.md#1"]
 links: ["overview-app-design.md", "overview-benchmark.md", "claim-app-8-hypotheses-h1-h5.md", "src-google-2026-gemini-live-help.md", "claim-bench-4-memory-consent-editing.md", "src-characterai-2024-character-calls.md", "src-fortune-2025-friend-necklace-review.md", "src-openai-2026-chatgpt-voice-help.md", "src-hume-2026-evi-overview.md", "src-pipecat-2026-smart-turn.md", "src-hume-2026-evi-docs.md", "src-arxiv-2026-audio-flamingo-iemocap.md", "claim-tech-7-dialogue-mode-strategy.md", "src-kindroid-2026-subscription-docs.md", "src-replika-2026-help-how-memory-works.md", "src-nomi-2026-mind-map.md", "src-naver-2026-carecall-result-report.md", "src-wysa-2024-ai-crisis-detection-study.md", "src-entrepreneur-2025-chatgpt-break-reminder.md", "src-openai-2025-affective-use-study.md", "claim-bench-5-usage-limit-break-reminder.md", "src-khan-2026-zeta-teen-policy.md", "claim-tech-6-sensitive-data-consent.md", "topic-app-schedule-7weeks.md", "src-apple-2026-replika-appstore.md"]
 category: pattern
 confidence: medium

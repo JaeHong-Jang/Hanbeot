@@ -3,7 +3,7 @@ title: "src-packer-2023-memgpt"
 tags: ["paper-evidence", "memory", "memgpt", "grade-A"]
 created: 2026-11-07T11:36:18.568Z
 updated: 2026-11-07T11:36:18.568Z
-sources: ["research_notes/회의 후속 조사/AB_맥락_개인화.md"]
+sources: ["05_리서치/회의 후속 조사/AB_맥락_개인화.md"]
 links: ["topic-meeting-followup-ser-2026-11.md", "claim-tech-2-memory-architecture.md", "src-letta-2025-memory-blocks.md"]
 category: reference
 confidence: medium

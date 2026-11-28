@@ -3,7 +3,7 @@ title: "src-wagner-2023-transformer-era"
 tags: ["paper-evidence", "ser", "valence", "wav2vec2", "grade-A", "audeering", "dimensional"]
 created: 2026-11-07T11:37:36.857Z
 updated: 2026-11-07T20:08:13.728Z
-sources: ["research_notes/한벗 논문 보강/ser_papers_english.md", "research_notes/회의 후속 조사/J2_가중치_근거보강.md"]
+sources: ["05_리서치/한벗 논문 보강/ser_papers_english.md", "05_리서치/회의 후속 조사/J2_가중치_근거보강.md"]
 links: ["topic-ser-label-scheme-and-fusion.md", "topic-ser-papers-synthesis.md", "src-audeering-2023-w2v2-msp-dim.md"]
 category: reference
 confidence: medium

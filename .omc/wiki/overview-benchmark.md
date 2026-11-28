@@ -14,7 +14,7 @@ schemaVersion: 1
 
 # overview-benchmark
 
-> 「한벗」 경쟁 서비스·벤치마크 종합 (조사 2026-10-25, 검증 2026-10-25). 원천: `research_notes/한벗 창업 딥리서치/benchmark_competitors.md`, 검증표: `.omc/orchestra/reviews/20261025_154648_verify_benchmark_competitors.md`.
+> 「한벗」 경쟁 서비스·벤치마크 종합 (조사 2026-10-25, 검증 2026-10-25). 원천: `05_리서치/한벗 창업 딥리서치/benchmark_competitors.md`, 검증표: `.omc/orchestra/reviews/20261025_154648_verify_benchmark_competitors.md`.
 
 ## 요약
 1. 글로벌 컴패니언 시장은 (a) 미성년 보호 소송·규제(Character.AI 합의·주정부 소송, FTC 6(b), SB 243/1119, 伊 Replika €5M, 中 CAC 규정 시행)와 (b) 정서적 의존 대응(OpenAI 아첨 롤백·GPT-4o 퇴역·임상가 평가)으로 재편 중.

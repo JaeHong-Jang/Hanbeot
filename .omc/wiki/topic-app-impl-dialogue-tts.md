@@ -3,7 +3,7 @@ title: "topic-app-impl-dialogue-tts"
 tags: ["app-design", "implementation", "dialogue", "tts", "typecast", "elevenlabs", "summary", "topic", "paper-evidence", "meeting-followup", "opensource", "scopus-2026-11"]
 created: 2026-10-25T14:46:30.845Z
 updated: 2026-11-07T19:52:11.450Z
-sources: ["reports/한벗 앱 설계서.md#5-6-7-12"]
+sources: ["02_제품/한벗 앱 설계서.md#5-6-7-12"]
 links: ["overview-app-design.md", "claim-tech-7-dialogue-mode-strategy.md", "claim-tech-3-stt-tts-vendors.md", "topic-app-impl-safety-crisis.md", "src-pipecat-2026-docs-tts-aggregation.md", "topic-app-cost-latency-budget.md", "src-pipecat-2026-typecast-service.md", "src-typecast-2026-streaming-tts-api.md", "src-elevenlabs-2026-websocket-tts.md", "src-elevenlabs-2026-models.md", "src-typecast-2026-developers-latency.md", "src-typecast-2026-api-pricing.md", "topic-app-impl-memory.md", "src-kang-2024-esconv-llm-limits.md", "src-acl-2021-esconv.md", "src-du-2024-cosyvoice2.md", "topic-app-paper-evidence.md", "topic-tts-humanlike-techniques.md", "topic-tts-opensource-candidates-2026-11.md", "claim-app-13-tts-blind-test-protocol-w4.md", "src-sesame-2025-csm-uncanny-valley.md", "claim-app-12-interruption-backchannel-filler-rules.md", "topic-tts-humanlike-evidence-2026-11.md"]
 category: pattern
 confidence: medium

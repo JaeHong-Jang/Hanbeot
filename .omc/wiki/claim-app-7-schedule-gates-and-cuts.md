@@ -3,7 +3,7 @@ title: "claim-app-7-schedule-gates-and-cuts"
 tags: ["app-design", "decision", "schedule", "gate", "scope-cut"]
 created: 2026-10-25T14:51:12.346Z
 updated: 2026-10-25T14:51:12.346Z
-sources: ["reports/한벗 앱 설계서.md#8"]
+sources: ["02_제품/한벗 앱 설계서.md#8"]
 links: ["overview-app-design.md", "topic-app-schedule-7weeks.md", "claim-feedback-1-reflect-professor-round1.md", "claim-bench-7-no-therapy-positioning.md", "claim-app-3-emotion-cue-confirmation-rules.md", "claim-app-5-crisis-ops-and-tel109.md", "claim-app-6-consent-and-deletion.md", "claim-app-8-hypotheses-h1-h5.md"]
 category: decision
 confidence: medium

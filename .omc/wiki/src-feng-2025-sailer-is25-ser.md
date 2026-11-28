@@ -3,7 +3,7 @@ title: "src-feng-2025-sailer-is25-ser"
 tags: ["scopus-2026-11", "paper-evidence", "ser", "msp-podcast", "soft-label", "ensemble", "grade-A"]
 created: 2026-11-07T19:51:54.829Z
 updated: 2026-11-07T19:51:54.829Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["topic-ser-performance-levers-2026-11.md", "topic-ser-sota-benchmarks-2026-11.md", "claim-research-1-paper-a-korean-ser-selective-prediction.md"]
 category: reference
 confidence: medium

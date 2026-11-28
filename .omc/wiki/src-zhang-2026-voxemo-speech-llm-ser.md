@@ -3,7 +3,7 @@ title: "src-zhang-2026-voxemo-speech-llm-ser"
 tags: ["scopus-2026-11", "paper-evidence", "ser", "audio-llm", "lora", "grade-A"]
 created: 2026-11-07T19:51:57.181Z
 updated: 2026-11-07T19:51:57.181Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["topic-ser-performance-levers-2026-11.md"]
 category: reference
 confidence: medium

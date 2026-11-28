@@ -20,9 +20,9 @@ schemaVersion: 1
 | 단계 | 담당 | 산출물 |
 |---|---|---|
 | Plan | 지휘자 (Claude Opus) | `.omc/orchestra/plans/20261025_한벗_딥리서치.md` |
-| Research | 리서처 ×5 (Claude Sonnet) | `research_notes/한벗 창업 딥리서치/{problem_definition, market_demand, technology, benchmark_competitors, researcher_collaboration}.md` |
+| Research | 리서처 ×5 (Claude Sonnet) | `05_리서치/한벗 창업 딥리서치/{problem_definition, market_demand, technology, benchmark_competitors, researcher_collaboration}.md` |
 | Verify | 검증자 (GPT-6.1 Sol) | `.omc/orchestra/reviews/*_verify_*.md` – 5개 표, 1,038행 (A 377 / B 339 / C 322) |
-| Synthesize | 보고서 작성자 (Claude Sonnet) | `reports/한벗 창업 딥리서치.md` |
+| Synthesize | 보고서 작성자 (Claude Sonnet) | `01_전략/한벗 창업 딥리서치.md` |
 | Critique | 비평가 (GPT-6 Astra) | `.omc/orchestra/reviews/*_critic_*.md` – 28건 (상 24 / 중 4) → 보고서 7절에 반영 |
 | Ingest | 적재 에이전트 ×5 | Wiki 371페이지 (reference 279 / pattern 43 / decision 41 / architecture 8) |
 

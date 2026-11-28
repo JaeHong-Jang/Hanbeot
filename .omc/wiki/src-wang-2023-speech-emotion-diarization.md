@@ -3,7 +3,7 @@ title: "src-wang-2023-speech-emotion-diarization"
 tags: ["paper-evidence", "ser", "diarization", "mixed-emotion", "grade-A"]
 created: 2026-11-07T11:36:27.375Z
 updated: 2026-11-07T11:36:27.375Z
-sources: ["research_notes/회의 후속 조사/GH_라벨기준_복합감정.md"]
+sources: ["05_리서치/회의 후속 조사/GH_라벨기준_복합감정.md"]
 links: ["topic-ser-label-scheme-and-fusion.md", "topic-meeting-followup-ser-2026-11.md"]
 category: reference
 confidence: medium

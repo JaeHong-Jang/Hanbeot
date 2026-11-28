@@ -3,7 +3,7 @@ title: "claim-app-11-data-flow-retention-and-deletion"
 tags: ["app-design", "decision", "privacy", "retention", "deletion", "data-flow", "consent", "paper-evidence"]
 created: 2026-10-26T05:46:26.004Z
 updated: 2026-10-26T05:46:26.004Z
-sources: ["reports/한벗 기술 논문 근거.md#2-5"]
+sources: ["05_리서치/한벗 기술 논문 근거.md#2-5"]
 links: ["overview-app-design.md", "topic-app-paper-evidence.md", "topic-app-impl-consent-privacy.md", "claim-app-6-consent-and-deletion.md", "claim-tech-6-sensitive-data-consent.md", "src-law-2026-pipa-art21.md", "src-pipc-2023-validity-period-repeal.md", "src-wiepert-2024-voice-reidentification.md", "src-huckvale-2019-mental-health-app-privacy.md"]
 category: decision
 confidence: medium

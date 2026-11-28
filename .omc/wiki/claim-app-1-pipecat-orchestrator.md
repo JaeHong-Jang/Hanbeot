@@ -3,7 +3,7 @@ title: "claim-app-1-pipecat-orchestrator"
 tags: ["app-design", "decision", "pipecat", "orchestrator", "livekit", "grade-A", "grade-C"]
 created: 2026-10-25T14:49:32.816Z
 updated: 2026-11-07T20:09:06.955Z
-sources: ["reports/한벗 앱 설계서.md#6"]
+sources: ["02_제품/한벗 앱 설계서.md#6"]
 links: ["overview-app-design.md", "topic-app-stack-and-forks.md", "src-pipecat-2026-docs-supported-services.md", "src-pipecat-2026-rtzr-service-unverified.md", "src-pipecat-2026-typecast-service.md", "src-pipecat-2026-github.md", "src-pipecat-2026-smart-turn.md", "src-pipecat-2026-vad-analyzer.md", "src-livekit-2026-agents-github.md", "src-livekit-2026-turn-detector.md", "src-livekit-2026-docs-tts-models.md", "topic-app-impl-audio-stt-turn.md", "claim-tech-4-voice-pipeline-architecture.md", "claim-tech-3-stt-tts-vendors.md", "src-livekit-2026-rtzr-plugin.md", "src-pipecat-2026-expressive-alpha.md", "src-daily-2026-pipecat-latency-posts.md", "topic-dev-repos-voice-conversation-2026-11.md"]
 category: decision
 confidence: medium

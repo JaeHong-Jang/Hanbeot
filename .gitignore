@@ -1,7 +1,16 @@
 # 개인정보·제출 서류 (신청서·회의록·공모전 제출본) — 공개 저장소에 올리지 않음
-보고서/*
-!보고서/소프트웨어 공학/
-보고서/소프트웨어 공학/**/.omc/
+00_제출/*
+!00_제출/README.md
+!00_제출/소프트웨어 공학/
+00_제출/소프트웨어 공학/**/.omc/
+
+# 증빙 원본(약관 동의서·IRB·회의록·서명본) — README만 추적
+06_증빙/*
+!06_증빙/README.md
+
+# 본선 자료 중 제출 원본·발표 영상 — README와 md만 추적
+08_본선/**/*.mp4
+08_본선/**/*.mov
 
 # OMC 세션 상태·임시 작업물
 **/.omc/state/
@@ -21,16 +30,32 @@ desktop.ini
 __pycache__/
 *.pyc
 
-# 논문 PDF 원문 (저작권) — 공개 저장소에 올리지 않음
+# 논문 PDF 원문 (저작권) — 공개 저장소에 올리지 않음. 07_원천은 README·목록만 추적
 papers/
+07_원천/*
+!07_원천/README.md
+!07_원천/목록.md
+
+# 로컬 원본 데이터 (AI Hub 134 등, 수 TB). 09_데이터/raw 아래 심볼릭 링크로만 참조
+/134-*/
+/*.zip
 
 # 하네스 (docs/harness)
-data/raw/
-data/interim/
-data/processed/
-data/eval/**/audio/
-!data/raw/.gitkeep
-!data/raw/sensitive/README.md
+09_데이터/raw/*
+!09_데이터/raw/.gitkeep
+!09_데이터/raw/README.md
+09_데이터/interim/
+09_데이터/processed/
+09_데이터/eval/**/audio/
+
+# 실험 산출물 (체크포인트·임베딩 캐시·로그). 결과표 md만 추적
+11_실험/runs/
+11_실험/**/checkpoints/
+11_실험/**/*.pt
+11_실험/**/*.safetensors
+11_실험/**/*.npy
+wandb/
+mlruns/
 .env
 .venv/
 node_modules/
@@ -45,6 +70,6 @@ dist/
 coverage/
 
 # Scopus 원자료(초록 포함, 재생성 가능·용량) — 요약 노트만 추적
-research_notes/Scopus 조사/raw/
-research_notes/Scopus 조사/raw2/
-research_notes/Scopus 조사/*.log
+05_리서치/Scopus 조사/raw/
+05_리서치/Scopus 조사/raw2/
+05_리서치/Scopus 조사/*.log

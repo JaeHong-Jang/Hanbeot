@@ -3,7 +3,7 @@ title: "claim-research-2-paper-b-personalization-synthetic"
 tags: ["scopus-2026-11", "research-track", "paper-b", "personalization", "synthetic-data", "v3"]
 created: 2026-11-07T19:54:12.386Z
 updated: 2026-11-07T19:55:02.888Z
-sources: ["reports/한벷 최종 계획 v3.md#4.3-B", "research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["reports/한벷 최종 계획 v3.md#4.3-B", "05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["claim-research-1-paper-a-korean-ser-selective-prediction.md", "src-ma-2023-synthetic-tts-ser.md", "src-tran-2023-personalized-adaptation.md", "src-sridhar-2022-unsupervised-personalization.md", "src-ihori-2025-ntt-icl-personalization.md", "src-yoon-2026-human-vs-ai-korean-voices.md", "src-shen-2025-meta-perser.md", "topic-collab-unist-speech-labs.md"]
 category: decision
 confidence: low

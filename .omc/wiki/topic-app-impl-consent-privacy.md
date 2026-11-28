@@ -3,7 +3,7 @@ title: "topic-app-impl-consent-privacy"
 tags: ["app-design", "implementation", "consent", "privacy", "deletion", "usage-limit", "topic", "paper-evidence"]
 created: 2026-10-25T14:47:27.766Z
 updated: 2026-10-26T05:47:10.181Z
-sources: ["reports/한벗 앱 설계서.md#5-10-11"]
+sources: ["02_제품/한벗 앱 설계서.md#5-10-11"]
 links: ["overview-app-design.md", "claim-app-6-consent-and-deletion.md", "claim-tech-6-sensitive-data-consent.md", "topic-tech-privacy-voice-data.md", "claim-tech-8-crisis-referral-flow.md", "claim-bench-5-usage-limit-break-reminder.md", "topic-app-cost-latency-budget.md", "src-entrepreneur-2025-chatgpt-break-reminder.md", "src-law-2026-pipa-art21.md", "src-pipc-2023-validity-period-repeal.md", "src-wiepert-2024-voice-reidentification.md", "src-huckvale-2019-mental-health-app-privacy.md", "src-fang-2025-ai-companion-rct.md", "claim-app-11-data-flow-retention-and-deletion.md", "topic-app-paper-evidence.md"]
 category: pattern
 confidence: medium

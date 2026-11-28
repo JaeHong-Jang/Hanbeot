@@ -3,7 +3,7 @@ title: "src-atmaja-2021-multimodal-dimensional"
 tags: ["paper-evidence", "ser", "valence-arousal", "fusion", "grade-A"]
 created: 2026-11-07T11:37:29.634Z
 updated: 2026-11-07T11:37:29.634Z
-sources: ["research_notes/회의 후속 조사/J_음성텍스트_가중치.md", "research_notes/회의 후속 조사/J2_가중치_근거보강.md"]
+sources: ["05_리서치/회의 후속 조사/J_음성텍스트_가중치.md", "05_리서치/회의 후속 조사/J2_가중치_근거보강.md"]
 links: ["topic-ser-label-scheme-and-fusion.md"]
 category: reference
 confidence: medium

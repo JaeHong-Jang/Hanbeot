@@ -3,7 +3,7 @@ title: "topic-app-screen-flow"
 tags: ["app-design", "ux", "screen-flow", "onboarding", "topic"]
 created: 2026-10-25T14:45:17.595Z
 updated: 2026-10-25T14:45:17.595Z
-sources: ["reports/한벗 앱 설계서.md#3"]
+sources: ["02_제품/한벗 앱 설계서.md#3"]
 links: ["overview-app-design.md", "topic-app-feature-spec.md", "topic-app-benchmark-map.md", "src-google-2026-gemini-live-help.md", "topic-app-impl-consent-privacy.md", "topic-app-impl-memory.md", "topic-app-impl-dialogue-tts.md", "src-nomi-2026-mind-map.md", "src-replika-2026-help-how-memory-works.md", "claim-tech-6-sensitive-data-consent.md"]
 category: pattern
 confidence: medium

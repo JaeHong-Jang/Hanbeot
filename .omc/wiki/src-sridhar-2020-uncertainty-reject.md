@@ -3,7 +3,7 @@ title: "src-sridhar-2020-uncertainty-reject"
 tags: ["paper-evidence", "scopus-2026-11", "ser", "uncertainty", "reject-option", "grade-A"]
 created: 2026-11-07T18:42:27.753Z
 updated: 2026-11-07T18:42:27.753Z
-sources: ["research_notes/Scopus 조사/02_labels_calibration_fusion_unist.md", ".omc/orchestra/reviews/20261108_032202_verify_02_labels_calibration_fusion_unist.md"]
+sources: ["05_리서치/Scopus 조사/02_labels_calibration_fusion_unist.md", ".omc/orchestra/reviews/20261108_032202_verify_02_labels_calibration_fusion_unist.md"]
 links: ["topic-ser-label-count-calibration-evidence.md", "topic-scopus-literature-2026-11.md", "claim-app-9-ser-evaluation-and-calibration.md"]
 category: reference
 confidence: high

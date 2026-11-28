@@ -3,7 +3,7 @@ title: "topic-tts-humanlike-evidence-2026-11"
 tags: ["scopus-2026-11", "tts", "humanlike", "blind-test", "korean-tts", "verified"]
 created: 2026-11-07T19:47:22.836Z
 updated: 2026-11-07T19:53:03.253Z
-sources: ["research_notes/Scopus 조사/03_tts_humanlike_literature.md", ".omc/orchestra/reviews/20261108_041922_verify_03_tts_humanlike_literature.md", "reports/한벗 최종 계획 v3.md"]
+sources: ["05_리서치/Scopus 조사/03_tts_humanlike_literature.md", ".omc/orchestra/reviews/20261108_041922_verify_03_tts_humanlike_literature.md", "01_전략/한벗 최종 계획 v3.md"]
 links: ["topic-scopus-literature-2026-11.md", "topic-tts-humanlike-techniques.md", "topic-tts-opensource-candidates-2026-11.md", "topic-app-impl-dialogue-tts.md", "claim-tech-3-stt-tts-vendors.md", "claim-app-13-tts-blind-test-protocol-w4.md", "src-sesame-2025-csm-uncanny-valley.md", "src-rethinking-mushra-2025.md", "src-audio-turing-test-2025.md", "src-nvspeech-2025.md", "src-efthymiou-2024-trembling-voices.md", "src-du-2024-cosyvoice2.md", "src-du-2025-cosyvoice3.md", "src-hu-2026-qwen3-tts-report.md", "src-voxcpm-2025-report.md", "src-chen-2025-f5-tts.md", "src-wang-2024-maskgct.md", "src-ju-2024-naturalspeech3.md", "src-liu-2024-fish-speech.md", "src-kwon-2025-coreaspeech.md", "src-upskyy-2026-komos.md", "src-jeon-2024-takotron2pro.md", "src-kuhne-2020-humanlike-voices.md", "src-liu-2024-gpt-talker.md", "src-kim-2025-fillerspeech.md", "src-kirkland-2023-stuck-in-mos-pit.md"]
 category: pattern
 confidence: medium

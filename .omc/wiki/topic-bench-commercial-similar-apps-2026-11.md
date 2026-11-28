@@ -3,7 +3,7 @@ title: "topic-bench-commercial-similar-apps-2026-11"
 tags: ["benchmark", "commercial", "similar-apps", "mental-health", "elderly", "topic"]
 created: 2026-11-07T11:34:30.642Z
 updated: 2026-11-07T11:34:30.642Z
-sources: ["research_notes/유사앱 조사/similar_apps_commercial.md"]
+sources: ["05_리서치/유사앱 조사/similar_apps_commercial.md"]
 links: ["overview-benchmark.md", "bench-replika.md", "bench-woebot.md", "bench-wysa.md", "bench-clova-carecall.md", "bench-hume-evi.md", "bench-therabot.md", "bench-kanana.md", "bench-pi-inflection.md", "claim-bench-8-emotion-cue-as-question.md", "topic-tts-humanlike-techniques.md", "overview-hanbeot-project.md"]
 category: reference
 confidence: medium
@@ -14,7 +14,7 @@ schemaVersion: 1
 
 # topic-bench-commercial-similar-apps-2026-11
 
-상위: [[overview-benchmark]]. 기존 벤치: [[bench-replika]], [[bench-woebot]], [[bench-wysa]], [[bench-clova-carecall]], [[bench-hume-evi]], [[bench-therabot]], [[bench-kanana]], [[bench-pi-inflection]]. 출처: research_notes/유사앱 조사/similar_apps_commercial.md (조사일 2026-11-06). 기존 14개 서비스는 제외하고 신규만 정리. 성과 수치 대부분은 회사 자체 발표이며 독립 검증이 아니다.
+상위: [[overview-benchmark]]. 기존 벤치: [[bench-replika]], [[bench-woebot]], [[bench-wysa]], [[bench-clova-carecall]], [[bench-hume-evi]], [[bench-therabot]], [[bench-kanana]], [[bench-pi-inflection]]. 출처: 05_리서치/유사앱 조사/similar_apps_commercial.md (조사일 2026-11-06). 기존 14개 서비스는 제외하고 신규만 정리. 성과 수치 대부분은 회사 자체 발표이며 독립 검증이 아니다.
 
 ## 그룹별 요약
 ### A. 글로벌 AI 정신건강 앱

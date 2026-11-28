@@ -3,7 +3,7 @@ title: "claim-app-13-tts-blind-test-protocol-w4"
 tags: ["claim-app", "tts", "blind-test", "w4", "design-value"]
 created: 2026-11-07T19:48:05.773Z
 updated: 2026-11-07T19:48:05.773Z
-sources: ["research_notes/Scopus 조사/03_tts_humanlike_literature.md", ".omc/orchestra/reviews/20261108_041922_verify_03_tts_humanlike_literature.md"]
+sources: ["05_리서치/Scopus 조사/03_tts_humanlike_literature.md", ".omc/orchestra/reviews/20261108_041922_verify_03_tts_humanlike_literature.md"]
 links: ["topic-tts-humanlike-evidence-2026-11.md", "claim-tech-3-stt-tts-vendors.md", "topic-tts-opensource-candidates-2026-11.md"]
 category: decision
 confidence: medium

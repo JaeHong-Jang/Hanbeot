@@ -3,7 +3,7 @@ title: "src-lee-2026-elderly-whisper-asr"
 tags: ["paper-evidence", "asr", "elderly", "whisper", "korean", "grade-A"]
 created: 2026-11-07T11:37:34.475Z
 updated: 2026-11-07T11:37:34.475Z
-sources: ["research_notes/회의 후속 조사/CD_Whisper_스펙트로그램.md"]
+sources: ["05_리서치/회의 후속 조사/CD_Whisper_스펙트로그램.md"]
 links: ["topic-ser-model-comparison-whisper-spectrogram.md", "topic-meeting-followup-ser-2026-11.md"]
 category: reference
 confidence: medium

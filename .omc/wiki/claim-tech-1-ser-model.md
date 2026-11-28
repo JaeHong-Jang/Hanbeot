@@ -3,7 +3,7 @@ title: "claim-tech-1-ser-model"
 tags: ["tech", "speech-emotion-recognition", "grade-A", "grade-C", "decision", "ser", "emotion2vec", "sensevoice", "meeting-followup", "scopus-2026-11", "ser-model"]
 created: 2026-10-25T07:32:41.900Z
 updated: 2026-11-07T19:54:39.643Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md"]
 links: ["topic-tech-speech-emotion-recognition.md", "overview-technology.md", "src-ma-2024-emotion2vec.md", "src-emotion2vec-2024-github.md", "src-funaudiollm-2024-sensevoice.md", "src-sereval-2024-whisper-crosslingual.md", "src-ahfe-2024-kemdy19-ccc.md", "src-sogang-2024-aihub-hubert.md", "src-hume-2026-evi-docs.md", "src-ahelm-2025-audio-benchmark.md", "claim-tech-5-latency-target.md", "src-etri-2020-kemdy.md", "src-aihub-2024-terms.md", "topic-meeting-followup-ser-2026-11.md", "topic-ser-model-comparison-whisper-spectrogram.md", "src-ma-2025-lora-whisper-ser.md", "src-chen-2022-wavlm.md", "src-kim-2024-dementia-ser.md", "topic-ser-label-scheme-and-fusion.md", "src-goron-2024-whisper-dg.md", "src-shi-2026-asr-repr-noisy.md", "src-feng-2023-peft-ser.md", "src-sampath-2025-efficient-ft.md", "src-chen-2023-wav2vec-tapt.md", "topic-ser-preprocessing-pipeline-evidence.md", "topic-ser-sota-benchmarks-2026-11.md", "topic-ser-performance-levers-2026-11.md", "src-zhang-2026-voxemo-speech-llm-ser.md"]
 category: decision
 confidence: medium

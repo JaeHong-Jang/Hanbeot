@@ -3,7 +3,7 @@ title: "topic-app-impl-safety-crisis"
 tags: ["app-design", "implementation", "safety", "crisis", "tel109", "evaluation", "topic", "paper-evidence"]
 created: 2026-10-25T14:47:06.649Z
 updated: 2026-10-26T05:47:07.589Z
-sources: ["reports/한벗 앱 설계서.md#5-9"]
+sources: ["02_제품/한벗 앱 설계서.md#5-9"]
 links: ["overview-app-design.md", "claim-app-5-crisis-ops-and-tel109.md", "claim-tech-8-crisis-referral-flow.md", "claim-bench-3-safety-protocol.md", "topic-tech-mvp-stack.md", "topic-app-schedule-7weeks.md", "topic-app-feature-spec.md", "src-jmir-2026-systematic-review-29.md", "src-mcbain-2025-llm-suicide-alignment.md", "src-park-2020-military-suicide-risk.md", "src-judd-2025-llm-suicide-signals.md", "src-cmaj-2026-chatbot-suicide-prevention.md", "src-mohw-2026-109-hotline.md", "claim-app-10-crisis-state-machine-and-evaluation.md", "topic-app-paper-evidence.md"]
 category: pattern
 confidence: medium

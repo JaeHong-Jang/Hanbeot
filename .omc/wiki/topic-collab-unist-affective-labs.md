@@ -3,7 +3,7 @@ title: "topic-collab-unist-affective-labs"
 tags: ["unist", "collaboration", "affective-computing", "hci", "scopus-2026-11", "verified"]
 created: 2026-11-07T18:45:08.530Z
 updated: 2026-11-07T18:45:08.530Z
-sources: ["research_notes/Scopus 조사/02_labels_calibration_fusion_unist.md", ".omc/orchestra/reviews/20261108_032202_verify_02_labels_calibration_fusion_unist.md"]
+sources: ["05_리서치/Scopus 조사/02_labels_calibration_fusion_unist.md", ".omc/orchestra/reviews/20261108_032202_verify_02_labels_calibration_fusion_unist.md"]
 links: ["overview-researcher-collaboration.md", "topic-collab-candidate-researchers-map.md", "topic-scopus-literature-2026-11.md", "lab-unist-kim-taehwan.md", "lab-unist-park-youngwoo-ipd.md", "lab-unist-oakley-hong-hci.md", "src-ruensuk-2020-smartphone-affect.md", "src-lee-2020-driver-anxiety-biosignal.md"]
 category: pattern
 confidence: medium

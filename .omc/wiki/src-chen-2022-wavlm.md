@@ -3,7 +3,7 @@ title: "src-chen-2022-wavlm"
 tags: ["paper-evidence", "ser", "wavlm", "spectrogram", "grade-A"]
 created: 2026-11-07T11:36:25.003Z
 updated: 2026-11-07T11:36:25.003Z
-sources: ["research_notes/한벗 논문 보강/ser_papers_english.md", "research_notes/회의 후속 조사/CD_Whisper_스펙트로그램.md"]
+sources: ["05_리서치/한벗 논문 보강/ser_papers_english.md", "05_리서치/회의 후속 조사/CD_Whisper_스펙트로그램.md"]
 links: ["topic-ser-model-comparison-whisper-spectrogram.md", "topic-ser-papers-synthesis.md"]
 category: reference
 confidence: medium

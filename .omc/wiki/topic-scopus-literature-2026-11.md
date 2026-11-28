@@ -3,7 +3,7 @@ title: "topic-scopus-literature-2026-11"
 tags: ["scopus-2026-11", "literature-hub", "ser", "hub", "abstract-level", "verified", "scopus", "literature", "github"]
 created: 2026-11-07T18:45:37.985Z
 updated: 2026-11-07T20:09:13.921Z
-sources: ["research_notes/Scopus 조사/00_digest.md", "research_notes/Scopus 조사/01_preprocessing_models_crosscorpus.md", "research_notes/Scopus 조사/02_labels_calibration_fusion_unist.md", "tools/scopus_search.py"]
+sources: ["05_리서치/Scopus 조사/00_digest.md", "05_리서치/Scopus 조사/01_preprocessing_models_crosscorpus.md", "05_리서치/Scopus 조사/02_labels_calibration_fusion_unist.md", "_체계/도구/scopus_search.py"]
 links: ["overview-technology.md", "overview-researcher-collaboration.md", "topic-app-paper-evidence.md", "topic-ser-preprocessing-pipeline-evidence.md", "topic-ser-label-count-calibration-evidence.md", "topic-collab-unist-affective-labs.md", "src-noh-2021-mpgln-multidomain.md", "src-hyeon-2025-segmental-pooling.md", "src-ryu-2025-pitch-contour.md", "src-tzeng-2025-noise-robust-sse.md", "src-leem-2024-selective-enhancement.md", "src-grageda-2025-hri-distant.md", "src-shi-2026-asr-repr-noisy.md", "src-goron-2024-whisper-dg.md", "src-feng-2023-peft-ser.md", "src-sampath-2025-efficient-ft.md", "src-chen-2023-wav2vec-tapt.md", "src-gat-2022-speaker-norm.md", "src-milling-2022-vad-ser.md", "src-atmaja-2022-augmentation.md", "src-cao-2025-kemdy-w2v-kobert.md", "src-cao-2025-kemdy-prosody-gru.md", "src-jun-2024-realtime-kemdy19.md", "src-chatzichristodoulou-2025-medusa.md", "src-prabhu-2024-label-uncertainty.md", "src-yoon-2025-maskser.md", "src-sridhar-2020-uncertainty-reject.md", "src-sridhar-2021-softlabel-reject.md", "src-kumawat-2025-annotator-softlabel.md", "src-kumawat-2025-mixed-emotion.md", "src-atmaja-2022-class-count-failure.md", "src-chien-2025-conversation-vs-monologue.md", "src-alhussein-2025-ser-conversation-metaanalysis.md", "src-yi-2024-kohmt-korean-fusion.md", "src-yoon-2018-audio-text-dre.md", "src-briganti-2025-depression-voice-review.md", "src-kim-2023-korean-depression-speech.md", "src-yamada-2021-loneliness-speech.md", "src-hu-2023-hue-acoustic-emotion-ca.md", "src-cho-2022-alexa-backchannel.md", "src-varadhan-2025-tts-human-fooling.md", "src-ruensuk-2020-smartphone-affect.md", "src-lee-2020-driver-anxiety-biosignal.md", "src-ben-gurion-2025-depression-selfreport.md", "src-wagner-2023-transformer-era.md", "src-ma-2024-emotion2vec.md", "src-ibrahim-2024-ser-generalization.md", "src-chou-2023-ser-calibration.md", "src-isca-2025-msp-podcast-challenge.md", "lab-unist-oakley-hong-hci.md", "topic-tts-humanlike-evidence-2026-11.md", "topic-dialogue-dynamics-evidence-2026-11.md", "claim-app-12-interruption-backchannel-filler-rules.md", "claim-app-13-tts-blind-test-protocol-w4.md", "topic-ser-sota-benchmarks-2026-11.md", "topic-ser-performance-levers-2026-11.md", "topic-korean-ser-landscape-2026-11.md", "claim-research-1-paper-a-korean-ser-selective-prediction.md", "claim-research-2-paper-b-personalization-synthetic.md", "topic-collab-unist-speech-labs.md", "topic-dev-repos-ser-recipes-2026-11.md", "topic-dev-repos-voice-conversation-2026-11.md", "claim-research-3-reproduction-experiments-r0-r8.md"]
 category: pattern
 confidence: medium
@@ -15,7 +15,7 @@ schemaVersion: 1
 상위: [[overview-technology]] · [[overview-researcher-collaboration]] · [[topic-app-paper-evidence]]. 허브 페이지: Scopus 문헌 수집(2026-11-08)과 분석 결과의 입구.
 
 ## 수집 범위
-- Scopus Search API로 쿼리 15개, 수집 2,140건, 중복 제거 1,818건. API는 메타데이터와 초록만 준다. 원자료(초록 포함)는 `research_notes/Scopus 조사/raw/*.jsonl`이며 git에는 올리지 않는다. 도구 `tools/scopus_search.py`, 쿼리 정의 `queries.yaml`, 요약 `00_digest.md`.
+- Scopus Search API로 쿼리 15개, 수집 2,140건, 중복 제거 1,818건. API는 메타데이터와 초록만 준다. 원자료(초록 포함)는 `05_리서치/Scopus 조사/raw/*.jsonl`이며 git에는 올리지 않는다. 도구 `_체계/도구/scopus_search.py`, 쿼리 정의 `queries.yaml`, 요약 `00_digest.md`.
 - **정직한 한계: 초록 수준 읽기이며 원문(본문·부록)은 읽지 않았다.** 노트가 말하는 "약 257편/약 430건 훑음, 초록 전문 약 45/75건"은 개별 열람 기록이 없어 검증에서 확인 불가(C)로 판정됐다. 핵심 의사결정에 쓸 논문은 본문 확인이 필요하다. "연구가 없다"는 모두 "이번 선정 문헌에서 확인 못 함"으로 읽는다.
 
 ## 쿼리별 건수와 상위 게재지 (00_digest)
@@ -70,15 +70,15 @@ Jun 2024는 AES Convention Express Paper. Nam H.J. 2024는 POSTECH 연구이나 
 
 ## 2026-11-08 2차 수집 분석 페이지 (SER SOTA·논문 설계·UNIST)
 
-노트 `research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md` (원문 16편) + 검증 `20261108_043406_verify_05_ser_sota_methods_for_paper.md` (A84/B27/C41).
+노트 `05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md` (원문 16편) + 검증 `20261108_043406_verify_05_ser_sota_methods_for_paper.md` (A84/B27/C41).
 
 - 벤치마크 기준선: [[topic-ser-sota-benchmarks-2026-11]] — IEMOCAP 화자 독립 최고 EmoDistill LOSO-10 UA 77.49, MSP-Podcast 8클래스 macro-F1 0.4316(MEDUSA), KEMDy19 LOSO-40 UA 66.26.
 - 성능 레버 순위(C등급 판단): [[topic-ser-performance-levers-2026-11]]
 - 한국어 SER 지형: [[topic-korean-ser-landscape-2026-11]]
 - 논문 설계: [[claim-research-1-paper-a-korean-ser-selective-prediction]] (1순위), [[claim-research-2-paper-b-personalization-synthetic]] (2순위)
 - UNIST 음성 연구실(이번 검색 기준 SER 논문 미발견; Oakley 현 소속 KAIST, Jang G.J.는 경북대): [[topic-collab-unist-speech-labs]], [[topic-collab-unist-affective-labs]]
-- 개발자 저장소 심층 조사 노트: `research_notes/개발자 GitHub 심층 조사/developer_repos_deep_dive.md` (검증 진행 중, 적재 예정)
-- 통합 계획: `reports/한벗 최종 계획 v3.md`
+- 개발자 저장소 심층 조사 노트: `05_리서치/개발자 GitHub 심층 조사/developer_repos_deep_dive.md` (검증 진행 중, 적재 예정)
+- 통합 계획: `01_전략/한벗 최종 계획 v3.md`
 
 ---
 

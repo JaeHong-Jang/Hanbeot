@@ -3,7 +3,7 @@ title: "src-kim-2021-emoberta"
 tags: ["paper-evidence", "erc", "context", "grade-A"]
 created: 2026-11-07T11:36:08.557Z
 updated: 2026-11-07T11:36:08.557Z
-sources: ["research_notes/회의 후속 조사/AB_맥락_개인화.md"]
+sources: ["05_리서치/회의 후속 조사/AB_맥락_개인화.md"]
 links: ["topic-ser-context-personalization.md", "topic-meeting-followup-ser-2026-11.md"]
 category: reference
 confidence: medium

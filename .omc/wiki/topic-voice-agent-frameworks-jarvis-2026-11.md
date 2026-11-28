@@ -3,7 +3,7 @@ title: "topic-voice-agent-frameworks-jarvis-2026-11"
 tags: ["voice-agent", "jarvis", "pipecat", "livekit", "ten", "unmute", "full-duplex", "opensource"]
 created: 2026-11-07T18:11:03.148Z
 updated: 2026-11-07T18:11:03.148Z
-sources: ["research_notes/오픈소스 음성 조사/humanlike_voice_oss.md", ".omc/orchestra/reviews/20261108_025524_verify_humanlike_voice_oss.md"]
+sources: ["05_리서치/오픈소스 음성 조사/humanlike_voice_oss.md", ".omc/orchestra/reviews/20261108_025524_verify_humanlike_voice_oss.md"]
 links: ["topic-bench-opensource-voice-agents.md", "claim-app-1-pipecat-orchestrator.md", "topic-tts-opensource-candidates-2026-11.md", "src-kyutai-2026-unmute.md", "src-krafton-2026-raon-speech.md", "src-kyutai-2024-moshi.md"]
 category: pattern
 confidence: medium

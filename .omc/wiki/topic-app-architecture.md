@@ -3,7 +3,7 @@ title: "topic-app-architecture"
 tags: ["app-design", "architecture", "pipeline", "turn-sequence", "topic"]
 created: 2026-10-25T14:45:33.132Z
 updated: 2026-10-25T14:45:33.132Z
-sources: ["reports/한벗 앱 설계서.md#4"]
+sources: ["02_제품/한벗 앱 설계서.md#4"]
 links: ["overview-app-design.md", "topic-tech-mvp-stack.md", "claim-tech-4-voice-pipeline-architecture.md", "topic-app-impl-audio-stt-turn.md", "topic-app-impl-ser-cues.md", "topic-app-impl-dialogue-tts.md", "topic-app-impl-memory.md", "topic-app-impl-safety-crisis.md", "topic-app-impl-consent-privacy.md", "claim-feedback-1-reflect-professor-round1.md", "claim-tech-6-sensitive-data-consent.md", "claim-tech-2-memory-architecture.md", "topic-app-cost-latency-budget.md", "claim-tech-5-latency-target.md"]
 category: pattern
 confidence: medium

@@ -2,7 +2,7 @@
 
 A/B/C는 **메모에 적은 확인·정정 값의 근거 수준**입니다. 따라서 ‘불일치/A’는 원문에서 정정값을 직접 확인했다는 뜻입니다. 연구계획의 목표·추정치는 실측값이 아니므로 C로 표시했습니다.
 
-웹 외에 로컬 [검색 로그](</mnt/c/Users/User/Desktop/대학교/3학년/창업(개인 맞춤형 AI 동반자 서비스)/research_notes/Scopus 조사/run2.log>), `raw2`의 Scopus 초록, `.omc/wiki` 파일도 대조했습니다.
+웹 외에 로컬 [검색 로그](</mnt/c/Users/User/Desktop/대학교/3학년/창업(개인 맞춤형 AI 동반자 서비스)/05_리서치/Scopus 조사/run2.log>), `raw2`의 Scopus 초록, `.omc/wiki` 파일도 대조했습니다.
 
 조사 범위와 문헌 수에 대한 검증입니다.
 

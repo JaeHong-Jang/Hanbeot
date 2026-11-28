@@ -3,7 +3,7 @@ title: "topic-tts-opensource-candidates-2026-11"
 tags: ["tts", "opensource", "w4-blind-test", "license", "korean", "candidates"]
 created: 2026-11-07T18:10:59.650Z
 updated: 2026-11-07T20:08:59.842Z
-sources: ["research_notes/오픈소스 음성 조사/humanlike_voice_oss.md", ".omc/orchestra/reviews/20261108_025524_verify_humanlike_voice_oss.md"]
+sources: ["05_리서치/오픈소스 음성 조사/humanlike_voice_oss.md", ".omc/orchestra/reviews/20261108_025524_verify_humanlike_voice_oss.md"]
 links: ["topic-tts-humanlike-techniques.md", "topic-app-impl-dialogue-tts.md", "claim-tech-3-stt-tts-vendors.md", "topic-bench-opensource-voice-agents.md", "src-github-2026-english-only-tts-roundup.md", "src-fishaudio-2026-fish-speech-s2-pro.md", "src-resemble-2026-chatterbox-multilingual.md", "src-supertone-2026-supertonic-3.md", "src-boson-2026-higgs-audio.md", "src-du-2024-cosyvoice2.md", "src-qwen-2026-qwen3-tts.md", "src-openbmb-2026-voxcpm2.md", "src-funaudio-2026-fun-cosyvoice3.md", "src-yeowon-2026-indextts-ko.md", "src-krafton-2026-raon-speech.md", "src-kyutai-2026-unmute.md", "topic-dev-repos-voice-conversation-2026-11.md", "src-pipecat-2026-expressive-alpha.md"]
 category: pattern
 confidence: medium

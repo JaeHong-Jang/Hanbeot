@@ -3,7 +3,7 @@ title: "topic-bench-opensource-voice-agents"
 tags: ["benchmark", "github", "opensource", "pipecat", "memory", "topic", "voice-agent", "jarvis", "raon-speech", "bench", "voice-agents"]
 created: 2026-11-07T11:34:27.863Z
 updated: 2026-11-07T20:09:02.060Z
-sources: ["research_notes/유사앱 조사/similar_apps_github.md"]
+sources: ["05_리서치/유사앱 조사/similar_apps_github.md"]
 links: ["topic-app-stack-and-forks.md", "overview-benchmark.md", "overview-technology.md", "topic-ser-label-scheme-and-fusion.md", "claim-tech-2-memory-architecture.md", "topic-voice-agent-frameworks-jarvis-2026-11.md", "src-krafton-2026-raon-speech.md", "src-kyutai-2026-unmute.md", "src-pipecat-2026-expressive-alpha.md", "src-maisterr-2026-pipecat-backchannel.md", "src-maai-2026-vap-toolkit.md", "topic-dev-repos-voice-conversation-2026-11.md"]
 category: reference
 confidence: medium
@@ -14,7 +14,7 @@ schemaVersion: 1
 
 # topic-bench-opensource-voice-agents
 
-상위: [[topic-app-stack-and-forks]] · [[overview-benchmark]] · [[overview-technology]]. 출처: research_notes/유사앱 조사/similar_apps_github.md (조사일 2026-11-06, GitHub API와 페이지 열람; 별 수는 조회 시점 근사치). 한벗 스택: React + Pipecat + RTZR STT + Smart Turn v3 + emotion2vec+ + Claude + Typecast + Postgres/pgvector.
+상위: [[topic-app-stack-and-forks]] · [[overview-benchmark]] · [[overview-technology]]. 출처: 05_리서치/유사앱 조사/similar_apps_github.md (조사일 2026-11-06, GitHub API와 페이지 열람; 별 수는 조회 시점 근사치). 한벗 스택: React + Pipecat + RTZR STT + Smart Turn v3 + emotion2vec+ + Claude + Typecast + Postgres/pgvector.
 
 ## 한눈에 보기 (38개 중 핵심)
 | 저장소 | 분류 | 별(약) | 라이선스 | 한국어 | 판단 |

@@ -29,9 +29,9 @@
 |---|---|---|---|
 | 지휘자(Conductor) | Claude Code Opus 5.5 (현재 세션) | 질문 분해, 트랙 배정, 결과 합성, Wiki ingest, 사용자 보고 | reports/*.md, .omc/wiki/*.md |
 | 비평가(Critic) | GPT-6 Astra · `codex exec -m gpt-6-astra` | 계획·보고서의 논리 결함, 누락 가설, 과장 지적 | .omc/orchestra/reviews/*.md |
-| 스캐너(Scanner) | Gemini 4 Argon · `gemini -m gemini-4-argon -p` | 광역 출처 탐색, 다른 모델이 못 본 자료 보강 | research_notes/**/gemini_*.md |
-| 리서처(Researcher) ×N | Claude Sonnet 5.5 · Agent(general-purpose) | 트랙별 딥리서치, 수치·출처·URL 수집 | research_notes/<제목>/<트랙>.md |
-| 검증자(Verifier) | GPT-6.1 Sol · `codex exec -m gpt-6.1-sol` | 노트의 각 주장에 대해 출처 실존, 수치 일치, 정의 일치 확인 → 신뢰도 A/B/C 부여 | research_notes/<제목>/verify_<트랙>.md |
+| 스캐너(Scanner) | Gemini 4 Argon · `gemini -m gemini-4-argon -p` | 광역 출처 탐색, 다른 모델이 못 본 자료 보강 | 05_리서치/**/gemini_*.md |
+| 리서처(Researcher) ×N | Claude Sonnet 5.5 · Agent(general-purpose) | 트랙별 딥리서치, 수치·출처·URL 수집 | 05_리서치/<제목>/<트랙>.md |
+| 검증자(Verifier) | GPT-6.1 Sol · `codex exec -m gpt-6.1-sol` | 노트의 각 주장에 대해 출처 실존, 수치 일치, 정의 일치 확인 → 신뢰도 A/B/C 부여 | 05_리서치/<제목>/verify_<트랙>.md |
 
 ## 3. 표준 파이프라인 (한 사이클)
 
@@ -72,18 +72,18 @@ Claude 리서처는 Claude Code 세션 안에서 Agent 도구로 띄운다 (deep
 
 ## 7. 실행 관제 로그 (누가·무엇을·왜·어떤 근거로)
 
-모든 에이전트는 단계마다 `tools/olog.py` 로 이벤트를 남긴다. 뷰어의 **실행 관제(#ops)** 탭이 2초마다 읽어 실시간으로 보여주고,
+모든 에이전트는 단계마다 `_체계/도구/olog.py` 로 이벤트를 남긴다. 뷰어의 **실행 관제(#ops)** 탭이 2초마다 읽어 실시간으로 보여주고,
 **지식 별자리(#graph)** 탭은 방금 읽거나 쓴 Wiki 노드를 흰색으로 맥동시킨다. 로그는 `.omc/orchestra/runs/<run>.jsonl` 에 append-only 로 남는다.
 
 ```bash
-python3 tools/olog.py new "실행 제목"                                        # 지휘자: run 시작 (runs/current 생성)
-python3 tools/olog.py wiki --agent researcher overview-market-demand          # Wiki 페이지 읽기 = 본문 출력 + read_wiki 기록
-python3 tools/olog.py log --agent researcher --action search --msg "대학알리미 '한남대 재적학생' 검색" \
+python3 _체계/도구/olog.py new "실행 제목"                                        # 지휘자: run 시작 (runs/current 생성)
+python3 _체계/도구/olog.py wiki --agent researcher overview-market-demand          # Wiki 페이지 읽기 = 본문 출력 + read_wiki 기록
+python3 _체계/도구/olog.py log --agent researcher --action search --msg "대학알리미 '한남대 재적학생' 검색" \
         --why "SOM 분모가 C등급이라 1차 출처로 확정해야 함" --url "https://www.academyinfo.go.kr/..."
-python3 tools/olog.py log --agent researcher --action decide --msg "2025 재적학생 n명 채택" --why "공시 원표 수치이므로 A등급" --url ...
-python3 tools/olog.py done --agent researcher --msg "노트 저장" --file "research_notes/.../x.md"
-python3 tools/olog.py log --agent conductor --action write_wiki --msg "src-... 생성" --wiki src-... --why "..."
-python3 tools/olog.py close --msg "사이클 종료"                              # 지휘자: run 종료
+python3 _체계/도구/olog.py log --agent researcher --action decide --msg "2025 재적학생 n명 채택" --why "공시 원표 수치이므로 A등급" --url ...
+python3 _체계/도구/olog.py done --agent researcher --msg "노트 저장" --file "05_리서치/.../x.md"
+python3 _체계/도구/olog.py log --agent conductor --action write_wiki --msg "src-... 생성" --wiki src-... --why "..."
+python3 _체계/도구/olog.py close --msg "사이클 종료"                              # 지휘자: run 종료
 ```
 
 규칙

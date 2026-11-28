@@ -3,7 +3,7 @@ title: "topic-data-text-and-eval-datasets"
 tags: ["dataset", "empathy", "memory", "crisis", "evaluation", "text", "topic"]
 created: 2026-11-07T11:33:33.152Z
 updated: 2026-11-07T11:33:33.152Z
-sources: ["research_notes/데이터셋 조사/hanbeot_datasets.md"]
+sources: ["05_리서치/데이터셋 조사/hanbeot_datasets.md"]
 links: ["topic-meeting-followup-ser-2026-11.md", "topic-collab-datasets-and-irb.md", "topic-data-korean-emotion-speech-datasets.md", "src-arxiv-2025-longmemeval.md", "src-psycrisisbench-2025.md", "claim-app-9-ser-evaluation-and-calibration.md", "topic-bench-safety-eval.md", "topic-bench-memory.md"]
 category: reference
 confidence: medium

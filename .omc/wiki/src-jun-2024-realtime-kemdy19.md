@@ -3,7 +3,7 @@ title: "src-jun-2024-realtime-kemdy19"
 tags: ["paper-evidence", "scopus-2026-11", "ser", "utterance-length", "kemdy19", "grade-A"]
 created: 2026-11-07T18:41:01.575Z
 updated: 2026-11-07T18:41:01.575Z
-sources: ["research_notes/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md"]
+sources: ["05_리서치/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md"]
 links: ["topic-ser-preprocessing-pipeline-evidence.md", "topic-scopus-literature-2026-11.md"]
 category: reference
 confidence: high

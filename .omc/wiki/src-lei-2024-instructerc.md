@@ -3,7 +3,7 @@ title: "src-lei-2024-instructerc"
 tags: ["paper-evidence", "erc", "context-window", "grade-A"]
 created: 2026-11-07T11:36:10.916Z
 updated: 2026-11-07T11:36:10.916Z
-sources: ["research_notes/회의 후속 조사/AB_맥락_개인화.md"]
+sources: ["05_리서치/회의 후속 조사/AB_맥락_개인화.md"]
 links: ["topic-ser-context-personalization.md", "topic-ser-model-comparison-whisper-spectrogram.md"]
 category: reference
 confidence: medium

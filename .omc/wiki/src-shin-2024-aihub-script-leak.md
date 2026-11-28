@@ -3,7 +3,7 @@ title: "src-shin-2024-aihub-script-leak"
 tags: ["paper-evidence", "ser", "korean", "aihub", "leakage", "grade-C"]
 created: 2026-11-07T11:37:47.574Z
 updated: 2026-11-07T11:37:47.574Z
-sources: ["research_notes/한벗 논문 보강/ser_korean_papers.md"]
+sources: ["05_리서치/한벗 논문 보강/ser_korean_papers.md"]
 links: ["topic-ser-papers-synthesis.md", "topic-data-korean-emotion-speech-datasets.md"]
 category: reference
 confidence: medium

@@ -3,7 +3,7 @@ title: "claim-app-4-memory-four-states"
 tags: ["app-design", "decision", "memory", "four-states", "approval", "pgvector", "meeting-followup"]
 created: 2026-10-25T14:50:22.142Z
 updated: 2026-11-07T11:39:50.679Z
-sources: ["reports/한벗 앱 설계서.md#5-8"]
+sources: ["02_제품/한벗 앱 설계서.md#5-8"]
 links: ["overview-app-design.md", "topic-app-impl-memory.md", "claim-tech-2-memory-architecture.md", "topic-app-screen-flow.md", "src-replika-2026-help-how-memory-works.md", "src-kindroid-2026-subscription-docs.md", "src-nomi-2026-mind-map.md", "src-mem0-2026-pgvector-docs.md", "src-mem0-2025-locomo-paper.md", "src-letta-2025-memory-blocks.md", "claim-app-8-hypotheses-h1-h5.md", "claim-app-7-schedule-gates-and-cuts.md", "claim-app-6-consent-and-deletion.md", "topic-meeting-followup-ser-2026-11.md", "src-bae-2022-carecall-memory-update.md", "src-packer-2023-memgpt.md"]
 category: decision
 confidence: medium

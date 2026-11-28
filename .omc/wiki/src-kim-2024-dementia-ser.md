@@ -3,7 +3,7 @@ title: "src-kim-2024-dementia-ser"
 tags: ["paper-evidence", "ser", "elderly", "korean", "grade-A"]
 created: 2026-11-07T11:36:05.902Z
 updated: 2026-11-07T11:36:05.902Z
-sources: ["research_notes/회의 후속 조사/CD_Whisper_스펙트로그램.md"]
+sources: ["05_리서치/회의 후속 조사/CD_Whisper_스펙트로그램.md"]
 links: ["topic-meeting-followup-ser-2026-11.md", "topic-ser-model-comparison-whisper-spectrogram.md", "topic-ser-label-scheme-and-fusion.md"]
 category: reference
 confidence: medium

@@ -3,7 +3,7 @@ title: "topic-tts-humanlike-techniques"
 tags: ["tts", "typecast", "elevenlabs", "backchannel", "filler", "latency", "topic", "opensource", "scopus-2026-11"]
 created: 2026-11-07T11:34:24.685Z
 updated: 2026-11-07T19:52:32.793Z
-sources: ["research_notes/목소리(TTS) 조사/hanbeot_voice_tts.md"]
+sources: ["05_리서치/목소리(TTS) 조사/hanbeot_voice_tts.md"]
 links: ["topic-app-impl-dialogue-tts.md", "claim-tech-3-stt-tts-vendors.md", "overview-technology.md", "topic-app-impl-ser-cues.md", "src-pipecat-2026-docs-tts-aggregation.md", "claim-tech-5-latency-target.md", "topic-tts-opensource-candidates-2026-11.md", "topic-tts-humanlike-evidence-2026-11.md", "src-audio-turing-test-2025.md", "claim-app-13-tts-blind-test-protocol-w4.md"]
 category: reference
 confidence: medium
@@ -14,17 +14,17 @@ schemaVersion: 1
 
 # topic-tts-humanlike-techniques
 
-상위: [[topic-app-impl-dialogue-tts]] · [[claim-tech-3-stt-tts-vendors]] · [[overview-technology]]. 출처: research_notes/목소리(TTS) 조사/hanbeot_voice_tts.md (2026-11-06). 11/9 회의 전 제안이며 확정 아님.
+상위: [[topic-app-impl-dialogue-tts]] · [[claim-tech-3-stt-tts-vendors]] · [[overview-technology]]. 출처: 05_리서치/목소리(TTS) 조사/hanbeot_voice_tts.md (2026-11-06). 11/9 회의 전 제안이며 확정 아님.
 
 ## 한 줄 결론
 엔진을 바꾸기 전에 지금 쓰는 Typecast에 **대화 맥락, 사용자 감정에 맞춘 톤, 맞장구·필러, 말하기용 문장**을 붙이는 게 가장 싸고 효과가 크다. 엔진 비교 1순위는 Typecast ssfm-v31 vs ElevenLabs v4 Turbo. 한국어+상업 가능한 풀듀플렉스 모델은 아직 없어 STT → Claude → TTS 구조 유지. Sesame 연구: 문장 하나만 들려주면 AI와 사람 구분이 어렵고, 대화 맥락까지 들려주면 사람 녹음을 더 선호 → 남은 격차는 억양·타이밍.
 
 ## 엔진 비교
 ### 직접 들어본 샘플 (2026-11-06, Hugging Face 공개 데모로 합성; 대본 "아이고, 그러셨구나. 오늘 많이 속상하셨겠어요. 제가 옆에서 들어드릴게요.")
-- Qwen3-TTS 1.7B (Sohee, Apache-2.0): `research_notes/목소리(TTS) 조사/audio/A_qwen3_sohee.wav`
-- VoxCPM2 2B (Apache-2.0): `research_notes/목소리(TTS) 조사/audio/A_voxcpm2.mp3`
-- OmniVoice 0.6B (가중치 CC-BY-NC, 상용 불가): `research_notes/목소리(TTS) 조사/audio/A_omnivoice.wav`
-- MeloTTS-Korean (MIT, 읽기체 기준선): `research_notes/목소리(TTS) 조사/audio/A_melotts_kr.wav`
+- Qwen3-TTS 1.7B (Sohee, Apache-2.0): `05_리서치/목소리(TTS) 조사/audio/A_qwen3_sohee.wav`
+- VoxCPM2 2B (Apache-2.0): `05_리서치/목소리(TTS) 조사/audio/A_voxcpm2.mp3`
+- OmniVoice 0.6B (가중치 CC-BY-NC, 상용 불가): `05_리서치/목소리(TTS) 조사/audio/A_omnivoice.wav`
+- MeloTTS-Korean (MIT, 읽기체 기준선): `05_리서치/목소리(TTS) 조사/audio/A_melotts_kr.wav`
 - 상용(Typecast, ElevenLabs, Gemini)은 API 키가 없어 미생성. 기법 효과 비교 음성도 미생성(무료 GPU 한도 소진).
 ### 상용
 - Typecast ssfm-v31(현재): 감정 7종 x 강도 0~2, Smart Emotion(`previous_text`/`next_text`), 쉼 표기. 1천 자당 약 $0.075(Lite). 웃음·한숨 소리, SSML, WebSocket 없음. Pipecat 플러그인은 v30까지 확인.

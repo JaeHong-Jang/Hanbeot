@@ -3,7 +3,7 @@ title: "topic-ser-sota-benchmarks-2026-11"
 tags: ["scopus-2026-11", "ser", "benchmark", "sota", "protocol", "verified"]
 created: 2026-11-07T19:53:28.083Z
 updated: 2026-11-07T19:53:28.083Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md", "reports/한벷 최종 계획 v3.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md", "reports/한벷 최종 계획 v3.md"]
 links: ["topic-ser-preprocessing-pipeline-evidence.md", "topic-ser-label-count-calibration-evidence.md", "claim-app-9-ser-evaluation-and-calibration.md", "topic-ser-performance-levers-2026-11.md", "topic-korean-ser-landscape-2026-11.md", "src-goncalves-2024-odyssey-challenge.md", "src-isca-2025-msp-podcast-challenge.md", "src-chatzichristodoulou-2025-medusa.md", "src-feng-2025-sailer-is25-ser.md", "src-tran-2023-personalized-adaptation.md", "src-wagner-2023-transformer-era.md", "src-ma-2024-emobox.md", "src-emodistill-2024-prosody-linguistic-distillation.md", "src-hyeon-2025-segmental-pooling.md", "src-ma-2024-emotion2vec.md"]
 category: pattern
 confidence: medium

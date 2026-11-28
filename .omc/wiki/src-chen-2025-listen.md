@@ -3,7 +3,7 @@ title: "src-chen-2025-listen"
 tags: ["paper-evidence", "ser", "audio-llm", "grade-B"]
 created: 2026-11-07T11:37:42.385Z
 updated: 2026-11-07T11:37:42.385Z
-sources: ["research_notes/한벗 논문 보강/ser_papers_english.md", "research_notes/한벗 논문 보강/ser_papers_synthesis.md"]
+sources: ["05_리서치/한벗 논문 보강/ser_papers_english.md", "05_리서치/한벗 논문 보강/ser_papers_synthesis.md"]
 links: ["topic-ser-papers-synthesis.md", "topic-app-impl-ser-cues.md"]
 category: reference
 confidence: medium

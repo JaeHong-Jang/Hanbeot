@@ -3,7 +3,7 @@ title: "topic-ser-performance-levers-2026-11"
 tags: ["scopus-2026-11", "ser", "performance-levers", "ablation", "selective-prediction", "verified"]
 created: 2026-11-07T19:53:30.326Z
 updated: 2026-11-07T19:53:30.326Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["topic-ser-sota-benchmarks-2026-11.md", "topic-ser-preprocessing-pipeline-evidence.md", "topic-ser-label-count-calibration-evidence.md", "claim-research-1-paper-a-korean-ser-selective-prediction.md", "src-chatzichristodoulou-2025-medusa.md", "src-feng-2025-sailer-is25-ser.md", "src-ma-2023-synthetic-tts-ser.md", "src-wagner-2023-transformer-era.md", "src-deoliveira-2023-distilled-audio-text-ser.md", "src-ma-2024-emobox.md", "src-tran-2023-personalized-adaptation.md", "src-sridhar-2022-unsupervised-personalization.md", "src-zhang-2026-voxemo-speech-llm-ser.md", "src-emodistill-2024-prosody-linguistic-distillation.md", "src-chen-2023-wav2vec-tapt.md", "src-hyeon-2025-segmental-pooling.md", "src-schrufer-2024-uq-ser.md"]
 category: pattern
 confidence: medium

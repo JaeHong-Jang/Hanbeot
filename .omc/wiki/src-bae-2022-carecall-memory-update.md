@@ -3,7 +3,7 @@ title: "src-bae-2022-carecall-memory-update"
 tags: ["paper-evidence", "memory", "carecall", "korean", "grade-A"]
 created: 2026-11-07T11:36:15.900Z
 updated: 2026-11-07T11:36:15.900Z
-sources: ["research_notes/회의 후속 조사/AB_맥락_개인화.md"]
+sources: ["05_리서치/회의 후속 조사/AB_맥락_개인화.md"]
 links: ["topic-meeting-followup-ser-2026-11.md", "claim-app-4-memory-four-states.md", "topic-app-impl-memory.md"]
 category: reference
 confidence: medium

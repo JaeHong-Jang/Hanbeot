@@ -3,7 +3,7 @@ title: "src-cao-2025-kemdy-w2v-kobert"
 tags: ["paper-evidence", "scopus-2026-11", "ser", "korean", "fusion", "kemdy19", "grade-B"]
 created: 2026-11-07T18:40:56.901Z
 updated: 2026-11-07T18:40:56.901Z
-sources: ["research_notes/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md"]
+sources: ["05_리서치/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md"]
 links: ["topic-ser-preprocessing-pipeline-evidence.md", "topic-scopus-literature-2026-11.md", "src-cao-2025-kemdy-prosody-gru.md"]
 category: reference
 confidence: medium

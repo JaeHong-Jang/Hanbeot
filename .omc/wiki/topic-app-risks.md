@@ -3,7 +3,7 @@ title: "topic-app-risks"
 tags: ["app-design", "risks", "unverified", "grade-C", "topic"]
 created: 2026-10-25T14:48:57.322Z
 updated: 2026-10-25T14:48:57.322Z
-sources: ["reports/한벗 앱 설계서.md#9"]
+sources: ["02_제품/한벗 앱 설계서.md#9"]
 links: ["overview-app-design.md", "topic-app-schedule-7weeks.md", "topic-app-cost-latency-budget.md", "src-audeering-2026-opensmile-python.md", "src-sogang-2024-aihub-hubert.md", "src-firt-2026-ios-pwa-getusermedia.md", "topic-app-impl-safety-crisis.md", "topic-app-impl-consent-privacy.md", "topic-app-impl-ser-cues.md"]
 category: pattern
 confidence: low

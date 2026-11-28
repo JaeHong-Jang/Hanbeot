@@ -3,7 +3,7 @@ title: "lab-unist-oakley-hong-hci"
 tags: ["lab", "unist", "hci", "esm", "scopus-2026-11"]
 created: 2026-11-07T18:45:05.641Z
 updated: 2026-11-07T18:45:05.641Z
-sources: ["research_notes/Scopus 조사/02_labels_calibration_fusion_unist.md", ".omc/orchestra/reviews/20261108_032202_verify_02_labels_calibration_fusion_unist.md"]
+sources: ["05_리서치/Scopus 조사/02_labels_calibration_fusion_unist.md", ".omc/orchestra/reviews/20261108_032202_verify_02_labels_calibration_fusion_unist.md"]
 links: ["topic-collab-unist-affective-labs.md", "overview-researcher-collaboration.md", "topic-collab-candidate-researchers-map.md", "lab-unist-kim-taehwan.md", "lab-unist-park-youngwoo-ipd.md", "src-ruensuk-2020-smartphone-affect.md"]
 category: reference
 confidence: medium

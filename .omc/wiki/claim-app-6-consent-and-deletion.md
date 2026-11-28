@@ -3,7 +3,7 @@ title: "claim-app-6-consent-and-deletion"
 tags: ["app-design", "decision", "consent", "privacy", "deletion", "withdrawal", "paper-evidence"]
 created: 2026-10-25T14:50:57.439Z
 updated: 2026-10-26T05:47:46.751Z
-sources: ["reports/한벗 앱 설계서.md#5-10"]
+sources: ["02_제품/한벗 앱 설계서.md#5-10"]
 links: ["overview-app-design.md", "topic-app-impl-consent-privacy.md", "claim-tech-6-sensitive-data-consent.md", "topic-app-screen-flow.md", "claim-app-7-schedule-gates-and-cuts.md", "claim-app-11-data-flow-retention-and-deletion.md"]
 category: decision
 confidence: medium

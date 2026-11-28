@@ -3,7 +3,7 @@ title: "topic-ser-papers-synthesis"
 tags: ["ser", "papers", "synthesis", "korean", "english", "paper-evidence", "topic"]
 created: 2026-11-07T11:35:18.148Z
 updated: 2026-11-07T11:35:18.148Z
-sources: ["research_notes/한벗 논문 보강/ser_papers_synthesis.md", "research_notes/한벗 논문 보강/ser_korean_papers.md", "research_notes/한벗 논문 보강/ser_papers_english.md", "research_notes/한벗 논문 보강/ser_top_journal_papers.md"]
+sources: ["05_리서치/한벗 논문 보강/ser_papers_synthesis.md", "05_리서치/한벗 논문 보강/ser_korean_papers.md", "05_리서치/한벗 논문 보강/ser_papers_english.md", "05_리서치/한벗 논문 보강/ser_top_journal_papers.md"]
 links: ["topic-app-paper-evidence.md", "topic-app-impl-ser-cues.md", "topic-meeting-followup-ser-2026-11.md", "src-chen-2022-wavlm.md", "src-ma-2024-emotion2vec.md", "src-ma-2024-emobox.md", "src-wagner-2023-transformer-era.md", "src-goncalves-2024-odyssey-challenge.md", "src-chen-2025-listen.md", "src-barrett-2019-emotional-expressions.md", "src-ahfe-2024-kemdy19-ccc.md", "src-sogang-2024-aihub-hubert.md", "src-jeong-2023-kemdy20-context.md", "src-shin-2024-aihub-script-leak.md", "topic-ser-label-scheme-and-fusion.md", "topic-ser-model-comparison-whisper-spectrogram.md"]
 category: reference
 confidence: medium

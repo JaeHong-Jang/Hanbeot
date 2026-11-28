@@ -3,7 +3,7 @@ title: "claim-app-2-call-screen-gemini-live"
 tags: ["app-design", "decision", "call-screen", "barge-in", "gemini-live", "grade-A", "scopus-2026-11"]
 created: 2026-10-25T14:49:49.859Z
 updated: 2026-11-07T19:52:28.600Z
-sources: ["reports/한벗 앱 설계서.md#1-3-5-3"]
+sources: ["02_제품/한벗 앱 설계서.md#1-3-5-3"]
 links: ["overview-app-design.md", "topic-app-screen-flow.md", "topic-app-benchmark-map.md", "src-google-2026-gemini-live-help.md", "src-openai-2026-chatgpt-voice-help.md", "src-characterai-2024-character-calls.md", "src-fortune-2025-friend-necklace-review.md", "src-pipecat-2026-docs-speech-input.md", "topic-app-impl-audio-stt-turn.md", "topic-app-risks.md", "claim-app-3-emotion-cue-confirmation-rules.md", "claim-app-8-hypotheses-h1-h5.md", "topic-dialogue-dynamics-evidence-2026-11.md", "claim-app-12-interruption-backchannel-filler-rules.md"]
 category: decision
 confidence: medium

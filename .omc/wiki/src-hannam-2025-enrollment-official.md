@@ -36,4 +36,4 @@ schemaVersion: 1
 - 전국 SAM 상한(재적 3,016,724, 2025)과 같은 '재적' 정의이므로 비율 계산 시 일관됨: 15,865 / 3,016,724 = 0.53% (계산값). [[claim-market-2-university-students]]
 
 ## 실행 기록
-리서치 노트: research_notes/한벗 창업 딥리서치/som_hannam_daejeon.md · 검증표: .omc/orchestra/reviews/20261025_194048_verify_som_hannam_daejeon.md · 관제 로그 run 20261025_193750
+리서치 노트: 05_리서치/한벗 창업 딥리서치/som_hannam_daejeon.md · 검증표: .omc/orchestra/reviews/20261025_194048_verify_som_hannam_daejeon.md · 관제 로그 run 20261025_193750

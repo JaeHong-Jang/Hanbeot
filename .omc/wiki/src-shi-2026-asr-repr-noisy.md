@@ -3,7 +3,7 @@ title: "src-shi-2026-asr-repr-noisy"
 tags: ["paper-evidence", "scopus-2026-11", "ser", "whisper", "noise", "grade-B"]
 created: 2026-11-07T18:39:57.223Z
 updated: 2026-11-07T18:39:57.223Z
-sources: ["research_notes/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md"]
+sources: ["05_리서치/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md"]
 links: ["topic-ser-preprocessing-pipeline-evidence.md", "topic-scopus-literature-2026-11.md"]
 category: reference
 confidence: medium

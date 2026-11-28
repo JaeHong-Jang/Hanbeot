@@ -3,7 +3,7 @@ title: "claim-app-10-crisis-state-machine-and-evaluation"
 tags: ["app-design", "decision", "crisis", "state-machine", "evaluation", "tel109", "paper-evidence", "meeting-followup"]
 created: 2026-10-26T05:46:22.855Z
 updated: 2026-11-08T06:33:48.375Z
-sources: ["reports/한벗 기술 논문 근거.md#2-2"]
+sources: ["05_리서치/한벗 기술 논문 근거.md#2-2"]
 links: ["overview-app-design.md", "topic-app-paper-evidence.md", "topic-app-impl-safety-crisis.md", "claim-app-5-crisis-ops-and-tel109.md", "claim-tech-8-crisis-referral-flow.md", "src-judd-2025-llm-suicide-signals.md", "src-cmaj-2026-chatbot-suicide-prevention.md", "src-psycrisisbench-2025.md", "src-park-2020-military-suicide-risk.md", "src-mcbain-2025-llm-suicide-alignment.md", "src-mohw-2026-109-hotline.md", "topic-meeting-followup-ser-2026-11.md", "topic-ser-label-scheme-and-fusion.md", "topic-data-text-and-eval-datasets.md", "topic-bench-opensource-voice-agents.md", "overview-final-plan-v3.md"]
 category: decision
 confidence: medium

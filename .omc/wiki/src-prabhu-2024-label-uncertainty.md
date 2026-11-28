@@ -3,7 +3,7 @@ title: "src-prabhu-2024-label-uncertainty"
 tags: ["paper-evidence", "scopus-2026-11", "ser", "uncertainty", "annotator-distribution", "grade-A"]
 created: 2026-11-07T18:41:06.339Z
 updated: 2026-11-07T18:41:06.339Z
-sources: ["research_notes/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_032202_verify_02_labels_calibration_fusion_unist.md"]
+sources: ["05_리서치/Scopus 조사/01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_030939_verify_01_preprocessing_models_crosscorpus.md", ".omc/orchestra/reviews/20261108_032202_verify_02_labels_calibration_fusion_unist.md"]
 links: ["topic-ser-preprocessing-pipeline-evidence.md", "topic-ser-label-count-calibration-evidence.md", "topic-scopus-literature-2026-11.md"]
 category: reference
 confidence: high

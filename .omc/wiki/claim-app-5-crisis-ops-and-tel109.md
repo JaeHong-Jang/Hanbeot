@@ -3,7 +3,7 @@ title: "claim-app-5-crisis-ops-and-tel109"
 tags: ["app-design", "decision", "crisis", "safety", "tel109", "operations", "paper-evidence", "meeting-followup"]
 created: 2026-10-25T14:50:41.464Z
 updated: 2026-11-07T11:39:58.485Z
-sources: ["reports/한벗 앱 설계서.md#5-9"]
+sources: ["02_제품/한벗 앱 설계서.md#5-9"]
 links: ["overview-app-design.md", "topic-app-impl-safety-crisis.md", "claim-tech-8-crisis-referral-flow.md", "src-wysa-2024-ai-crisis-detection-study.md", "claim-bench-3-safety-protocol.md", "topic-tech-safety-crisis-detection.md", "claim-app-7-schedule-gates-and-cuts.md", "claim-app-10-crisis-state-machine-and-evaluation.md", "topic-meeting-followup-ser-2026-11.md", "topic-ser-label-scheme-and-fusion.md", "topic-data-text-and-eval-datasets.md", "topic-data-korean-emotion-speech-datasets.md", "topic-bench-commercial-similar-apps-2026-11.md"]
 category: decision
 confidence: medium

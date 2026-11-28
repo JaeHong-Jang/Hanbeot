@@ -3,7 +3,7 @@ title: "topic-dev-repos-voice-conversation-2026-11"
 tags: ["pipecat", "livekit", "backchannel", "interruption", "tts", "turn-taking", "github", "verified-2026-11-08"]
 created: 2026-11-07T20:05:49.637Z
 updated: 2026-11-07T20:05:49.637Z
-sources: ["research_notes/개발자 GitHub 심층 조사/developer_repos_deep_dive.md", ".omc/orchestra/reviews/20261108_044841_verify_developer_repos_deep_dive.md"]
+sources: ["05_리서치/개발자 GitHub 심층 조사/developer_repos_deep_dive.md", ".omc/orchestra/reviews/20261108_044841_verify_developer_repos_deep_dive.md"]
 links: ["topic-tts-opensource-candidates-2026-11.md", "topic-bench-opensource-voice-agents.md", "claim-app-12-interruption-backchannel-filler-rules.md", "claim-app-1-pipecat-orchestrator.md", "topic-dev-repos-ser-recipes-2026-11.md", "src-pipecat-2026-expressive-alpha.md", "src-livekit-2025-turn-detector.md", "src-daily-2026-pipecat-latency-posts.md", "src-qwen-2026-qwen3-tts.md"]
 category: pattern
 confidence: medium

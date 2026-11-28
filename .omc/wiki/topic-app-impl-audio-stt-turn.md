@@ -3,7 +3,7 @@ title: "topic-app-impl-audio-stt-turn"
 tags: ["app-design", "implementation", "audio", "stt", "rtzr", "smart-turn", "barge-in", "topic", "paper-evidence", "scopus-2026-11"]
 created: 2026-10-25T14:45:50.346Z
 updated: 2026-11-07T19:52:15.793Z
-sources: ["reports/한벗 앱 설계서.md#5-1-3"]
+sources: ["02_제품/한벗 앱 설계서.md#5-1-3"]
 links: ["overview-app-design.md", "topic-app-architecture.md", "src-pipecat-2026-docs-js-client.md", "src-pipecat-2026-voice-ui-kit.md", "src-pipecat-2026-examples.md", "topic-app-feature-spec.md", "src-firt-2026-ios-pwa-getusermedia.md", "claim-tech-3-stt-tts-vendors.md", "src-pipecat-2026-docs-supported-services.md", "src-rtzr-2026-streaming-websocket.md", "src-rtzr-2026-streaming-api.md", "src-pipecat-2026-rtzr-service-unverified.md", "src-livekit-2026-rtzr-plugin.md", "src-pipecat-2026-smart-turn.md", "src-pipecat-2026-vad-analyzer.md", "src-pipecat-2026-docs-speech-input.md", "claim-app-2-call-screen-gemini-live.md", "claim-app-1-pipecat-orchestrator.md", "src-daily-2025-smart-turn-v3.md", "src-park-2024-korean-asr-eval.md", "src-bang-2020-ksponspeech.md", "src-mckinnon-2026-vad-window.md", "src-lin-2025-full-duplex-bench.md", "topic-app-paper-evidence.md", "claim-app-12-interruption-backchannel-filler-rules.md", "src-lin-2025-full-duplex-bench-v1-5.md", "topic-dialogue-dynamics-evidence-2026-11.md"]
 category: pattern
 confidence: medium

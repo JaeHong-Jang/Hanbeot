@@ -3,7 +3,7 @@ title: "topic-app-feature-spec"
 tags: ["app-design", "mvp", "feature-spec", "acceptance-criteria", "topic"]
 created: 2026-10-25T14:44:59.883Z
 updated: 2026-10-25T14:44:59.883Z
-sources: ["reports/한벗 앱 설계서.md#2"]
+sources: ["02_제품/한벗 앱 설계서.md#2"]
 links: ["overview-app-design.md", "topic-app-screen-flow.md", "topic-app-cost-latency-budget.md", "topic-app-impl-ser-cues.md", "claim-tech-7-dialogue-mode-strategy.md", "topic-app-impl-safety-crisis.md", "topic-app-impl-consent-privacy.md", "topic-app-impl-memory.md", "claim-bench-7-no-therapy-positioning.md", "topic-app-schedule-7weeks.md"]
 category: pattern
 confidence: medium

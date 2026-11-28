@@ -3,7 +3,7 @@ title: "claim-app-12-interruption-backchannel-filler-rules"
 tags: ["claim-app", "turn-taking", "barge-in", "backchannel", "filler", "design-value", "interruption"]
 created: 2026-11-07T19:48:00.964Z
 updated: 2026-11-07T20:09:04.431Z
-sources: ["research_notes/Scopus 조사/04_dialogue_dynamics_literature.md", ".omc/orchestra/reviews/20261108_040523_verify_04_dialogue_dynamics_literature.md"]
+sources: ["05_리서치/Scopus 조사/04_dialogue_dynamics_literature.md", ".omc/orchestra/reviews/20261108_040523_verify_04_dialogue_dynamics_literature.md"]
 links: ["claim-app-1-pipecat-orchestrator.md", "topic-dialogue-dynamics-evidence-2026-11.md", "topic-app-impl-audio-stt-turn.md", "src-maisterr-2026-pipecat-backchannel.md", "topic-dev-repos-voice-conversation-2026-11.md"]
 category: decision
 confidence: medium

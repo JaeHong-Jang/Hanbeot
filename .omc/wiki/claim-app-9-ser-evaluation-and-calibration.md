@@ -3,7 +3,7 @@ title: "claim-app-9-ser-evaluation-and-calibration"
 tags: ["app-design", "decision", "ser", "evaluation", "calibration", "h3", "paper-evidence", "meeting-followup", "scopus-2026-11"]
 created: 2026-10-26T05:46:21.137Z
 updated: 2026-11-07T19:54:37.151Z
-sources: ["reports/한벗 기술 논문 근거.md#2-1", "research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/한벗 기술 논문 근거.md#2-1", "05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md"]
 links: ["overview-app-design.md", "topic-app-paper-evidence.md", "topic-app-impl-ser-cues.md", "claim-app-3-emotion-cue-confirmation-rules.md", "claim-tech-1-ser-model.md", "src-ma-2024-emotion2vec.md", "src-sereval-2024-whisper-crosslingual.md", "src-ma-2024-emobox.md", "src-sogang-2024-aihub-hubert.md", "src-romana-2025-switchboard-affect.md", "src-kawaoto-2025-acted-natural-ser.md", "src-chou-2023-ser-calibration.md", "src-ren-2024-emo-codec.md", "claim-app-8-hypotheses-h1-h5.md", "topic-meeting-followup-ser-2026-11.md", "topic-ser-papers-synthesis.md", "topic-data-korean-emotion-speech-datasets.md", "src-harm-2024-taltech-odyssey.md", "src-shin-2024-aihub-script-leak.md", "topic-ser-label-count-calibration-evidence.md", "src-sridhar-2020-uncertainty-reject.md", "src-sridhar-2021-softlabel-reject.md", "topic-ser-sota-benchmarks-2026-11.md", "claim-research-1-paper-a-korean-ser-selective-prediction.md", "topic-ser-performance-levers-2026-11.md"]
 category: decision
 confidence: medium

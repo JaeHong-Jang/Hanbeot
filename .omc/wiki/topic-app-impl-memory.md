@@ -3,7 +3,7 @@ title: "topic-app-impl-memory"
 tags: ["app-design", "implementation", "memory", "pgvector", "mem0", "four-states", "topic", "paper-evidence", "meeting-followup"]
 created: 2026-10-25T14:46:47.083Z
 updated: 2026-11-07T11:39:53.449Z
-sources: ["reports/한벗 앱 설계서.md#5-8"]
+sources: ["02_제품/한벗 앱 설계서.md#5-8"]
 links: ["overview-app-design.md", "claim-app-4-memory-four-states.md", "claim-tech-2-memory-architecture.md", "src-mem0-2026-pgvector-docs.md", "src-mem0-2026-github.md", "src-letta-2025-memory-blocks.md", "topic-app-screen-flow.md", "topic-app-benchmark-map.md", "src-mem0-2025-locomo-paper.md", "topic-app-impl-consent-privacy.md", "topic-app-feature-spec.md", "src-chen-2026-ai-never-forgets.md", "src-arxiv-2026-algorithmic-self-portrait.md", "src-wu-2024-longmemeval.md", "src-memctrl-2026-memory-control.md", "src-cox-2023-chatbot-memory-reference.md", "claim-app-11-data-flow-retention-and-deletion.md", "topic-app-paper-evidence.md", "topic-meeting-followup-ser-2026-11.md", "topic-ser-context-personalization.md", "src-packer-2023-memgpt.md", "src-bae-2022-carecall-memory-update.md", "topic-data-text-and-eval-datasets.md"]
 category: pattern
 confidence: medium

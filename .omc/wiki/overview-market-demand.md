@@ -14,7 +14,7 @@ schemaVersion: 1
 
 ## 시장 수요·TAM/SAM/SOM 트랙 종합 (확인일 2026-10-25)
 
-연구 노트 `research_notes/한벗 창업 딥리서치/market_demand.md`와 검증표 `.omc/orchestra/reviews/20261025_155046_verify_market_demand.md`(GPT 검증자, 190행)를 Wiki로 적재한 결과. 프로젝트 개요: [[overview-hanbeot-project]] · 팀 규칙: [[overview-orchestra-team]]
+연구 노트 `05_리서치/한벗 창업 딥리서치/market_demand.md`와 검증표 `.omc/orchestra/reviews/20261025_155046_verify_market_demand.md`(GPT 검증자, 190행)를 Wiki로 적재한 결과. 프로젝트 개요: [[overview-hanbeot-project]] · 팀 규칙: [[overview-orchestra-team]]
 
 ### 요약
 - **TAM(인구)**: 국내 20~39세 ≈ 1,236만 명(2025.12 주민등록, 계산값 B). 금액은 글로벌 컴패니언 앱 $120M(실결제 전망)~$17.2B(GMI)~$36.8B(Grand View 광의)로 정의별 약 307배 차이 — 협의를 본문, 광의는 각주.

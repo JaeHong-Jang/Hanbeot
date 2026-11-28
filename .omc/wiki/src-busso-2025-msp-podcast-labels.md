@@ -3,7 +3,7 @@ title: "src-busso-2025-msp-podcast-labels"
 tags: ["paper-evidence", "ser", "labeling", "agreement", "grade-A"]
 created: 2026-11-07T11:36:29.368Z
 updated: 2026-11-07T11:36:29.368Z
-sources: ["research_notes/회의 후속 조사/GH_라벨기준_복합감정.md"]
+sources: ["05_리서치/회의 후속 조사/GH_라벨기준_복합감정.md"]
 links: ["topic-ser-label-scheme-and-fusion.md", "topic-meeting-followup-ser-2026-11.md", "src-isca-2025-msp-podcast-challenge.md"]
 category: reference
 confidence: medium

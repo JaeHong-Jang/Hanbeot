@@ -3,7 +3,7 @@ title: "overview-app-design"
 tags: ["app-design", "overview", "mvp", "hanbeot", "hypothesis", "paper-evidence", "meeting-followup", "scopus-2026-11"]
 created: 2026-10-25T14:51:55.321Z
 updated: 2026-11-07T19:52:40.152Z
-sources: ["reports/한벗 앱 설계서.md"]
+sources: ["02_제품/한벗 앱 설계서.md"]
 links: ["overview-hanbeot-project.md", "overview-technology.md", "overview-benchmark.md", "overview-research-cycle-1.md", "claim-bench-7-no-therapy-positioning.md", "claim-bench-8-emotion-cue-as-question.md", "topic-tech-mvp-stack.md", "claim-app-8-hypotheses-h1-h5.md", "claim-tech-1-ser-model.md", "claim-tech-3-stt-tts-vendors.md", "claim-tech-4-voice-pipeline-architecture.md", "claim-tech-2-memory-architecture.md", "claim-tech-8-crisis-referral-flow.md", "claim-tech-5-latency-target.md", "topic-app-benchmark-map.md", "topic-app-feature-spec.md", "topic-app-screen-flow.md", "topic-app-architecture.md", "topic-app-impl-audio-stt-turn.md", "topic-app-impl-ser-cues.md", "topic-app-impl-dialogue-tts.md", "topic-app-impl-memory.md", "topic-app-impl-safety-crisis.md", "topic-app-impl-consent-privacy.md", "topic-app-stack-and-forks.md", "topic-app-cost-latency-budget.md", "topic-app-schedule-7weeks.md", "topic-app-risks.md", "topic-app-critic-review-1.md", "claim-app-1-pipecat-orchestrator.md", "claim-app-2-call-screen-gemini-live.md", "claim-app-3-emotion-cue-confirmation-rules.md", "claim-app-4-memory-four-states.md", "claim-app-5-crisis-ops-and-tel109.md", "claim-app-6-consent-and-deletion.md", "claim-app-7-schedule-gates-and-cuts.md", "topic-app-paper-evidence.md", "claim-app-9-ser-evaluation-and-calibration.md", "claim-app-10-crisis-state-machine-and-evaluation.md", "claim-app-11-data-flow-retention-and-deletion.md", "claim-feedback-2-professor-answer-draft-round1.md", "topic-meeting-followup-ser-2026-11.md", "topic-ser-context-personalization.md", "topic-data-korean-emotion-speech-datasets.md", "topic-ser-papers-synthesis.md", "claim-app-12-interruption-backchannel-filler-rules.md", "claim-app-13-tts-blind-test-protocol-w4.md"]
 category: architecture
 confidence: medium
@@ -67,11 +67,11 @@ schemaVersion: 1
 - 결정: [[claim-app-1-pipecat-orchestrator]], [[claim-app-2-call-screen-gemini-live]], [[claim-app-3-emotion-cue-confirmation-rules]], [[claim-app-4-memory-four-states]], [[claim-app-5-crisis-ops-and-tel109]], [[claim-app-6-consent-and-deletion]], [[claim-app-7-schedule-gates-and-cuts]], [[claim-app-8-hypotheses-h1-h5]]
 
 ## 원천
-- 설계서: `reports/한벗 앱 설계서.md`
-- 노트 2건: `research_notes/한벗 앱 설계서/ux_benchmark.md`, `research_notes/한벗 앱 설계서/implementation_refs.md`
+- 설계서: `02_제품/한벗 앱 설계서.md`
+- 노트 2건: `05_리서치/한벗 앱 설계서/ux_benchmark.md`, `05_리서치/한벗 앱 설계서/implementation_refs.md`
 - 검증표 2건(GPT-6.1 Sol): `.omc/orchestra/reviews/20261025_225231_verify_ux_benchmark.md`, `.omc/orchestra/reviews/20261025_230134_verify_implementation_refs.md`
 - 비평 1건(GPT-6 Astra, 27건): `.omc/orchestra/reviews/20261025_232255_critic_app_design.md`
-- 출처 슬러그 매핑: `research_notes/한벗 앱 설계서/src_slug_map.md`
+- 출처 슬러그 매핑: `05_리서치/한벗 앱 설계서/src_slug_map.md`
 - 실행 run: 20261025_224701
 
 ---
@@ -79,7 +79,7 @@ schemaVersion: 1
 ## Update (2026-10-26T05:47:03.646Z)
 
 ## 2026-10-26 논문 보강
-- 기술별 논문 근거 진입 페이지: [[topic-app-paper-evidence]] (원문 `reports/한벗 기술 논문 근거.md`, P1~P101).
+- 기술별 논문 근거 진입 페이지: [[topic-app-paper-evidence]] (원문 `05_리서치/한벗 기술 논문 근거.md`, P1~P101).
 - 설계서에 10.1.1절(논문 목록 P1~P101)과 11.1절이 추가됐다.
 - 신규 결정: [[claim-app-9-ser-evaluation-and-calibration]] (SER 평가·보정·W6 비교), [[claim-app-10-crisis-state-machine-and-evaluation]] (위기 등급·상태 전이·평가), [[claim-app-11-data-flow-retention-and-deletion]] (데이터 흐름·종료 조건·삭제 범위).
 - 교수님 답변 초안 요지: [[claim-feedback-2-professor-answer-draft-round1]].

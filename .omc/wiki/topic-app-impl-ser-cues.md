@@ -3,7 +3,7 @@ title: "topic-app-impl-ser-cues"
 tags: ["app-design", "implementation", "ser", "emotion2vec", "prosody", "opensmile", "topic", "paper-evidence", "meeting-followup", "scopus-2026-11", "preprocessing"]
 created: 2026-10-25T14:46:11.638Z
 updated: 2026-11-07T18:46:13.055Z
-sources: ["reports/한벗 앱 설계서.md#5-4-5"]
+sources: ["02_제품/한벗 앱 설계서.md#5-4-5"]
 links: ["overview-app-design.md", "claim-app-3-emotion-cue-confirmation-rules.md", "claim-tech-1-ser-model.md", "claim-bench-8-emotion-cue-as-question.md", "src-emotion2vec-2024-github.md", "src-pipecat-2026-docs-custom-frame-processor.md", "src-sogang-2024-aihub-hubert.md", "src-funasr-2026-model-license.md", "src-audeering-2026-opensmile-python.md", "src-audeering-2026-opensmile-usage.md", "src-ma-2024-emotion2vec.md", "src-sereval-2024-whisper-crosslingual.md", "src-ma-2024-emobox.md", "src-chou-2023-ser-calibration.md", "src-romana-2025-switchboard-affect.md", "src-ren-2024-emo-codec.md", "claim-app-9-ser-evaluation-and-calibration.md", "topic-app-paper-evidence.md", "topic-meeting-followup-ser-2026-11.md", "topic-ser-label-scheme-and-fusion.md", "topic-ser-context-personalization.md", "topic-ser-model-comparison-whisper-spectrogram.md", "topic-ser-preprocessing-pipeline-evidence.md", "src-tzeng-2025-noise-robust-sse.md", "src-leem-2024-selective-enhancement.md"]
 category: pattern
 confidence: medium

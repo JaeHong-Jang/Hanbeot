@@ -3,7 +3,7 @@ title: "src-yoon-2026-lowpass-korean-gender-emotion"
 tags: ["scopus-2026-11", "paper-evidence", "korean", "prosody", "gender", "grade-B"]
 created: 2026-11-07T19:52:30.744Z
 updated: 2026-11-07T19:52:30.744Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["topic-korean-ser-landscape-2026-11.md"]
 category: reference
 confidence: low

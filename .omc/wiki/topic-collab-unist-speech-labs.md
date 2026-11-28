@@ -3,7 +3,7 @@ title: "topic-collab-unist-speech-labs"
 tags: ["scopus-2026-11", "collab", "unist", "speech", "verified"]
 created: 2026-11-07T19:54:14.965Z
 updated: 2026-11-07T19:54:14.965Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md#5", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md#5", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["topic-collab-unist-affective-labs.md", "lab-unist-kim-taehwan.md"]
 category: pattern
 confidence: low

@@ -3,7 +3,7 @@ title: "topic-korean-ser-landscape-2026-11"
 tags: ["scopus-2026-11", "ser", "korean", "kemdy", "prosody", "gap", "verified"]
 created: 2026-11-07T19:53:32.539Z
 updated: 2026-11-07T20:09:09.198Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["topic-ser-papers-synthesis.md", "topic-ser-sota-benchmarks-2026-11.md", "src-sogang-2024-aihub-hubert.md", "lab-etri-noh-kyoungju-kemdy.md", "claim-app-9-ser-evaluation-and-calibration.md", "src-hyeon-2025-segmental-pooling.md", "src-cao-2025-kemdy-prosody-gru.md", "src-cao-2025-kemdy-w2v-kobert.md", "src-yi-2024-kohmt-korean-fusion.md", "src-jun-2024-realtime-kemdy19.md", "src-oh-2024-korean-vocal-emotion-acoustics.md", "src-yoon-2026-human-vs-ai-korean-voices.md", "src-yoon-2026-lowpass-korean-gender-emotion.md", "src-chen-2023-f0-perturbation-focus-ko-ja.md", "src-dimensionstp-2026-multimodal-transformer.md", "topic-dev-repos-ser-recipes-2026-11.md"]
 category: pattern
 confidence: medium

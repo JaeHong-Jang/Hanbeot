@@ -3,7 +3,7 @@ title: "topic-dialogue-dynamics-evidence-2026-11"
 tags: ["scopus-2026-11", "turn-taking", "barge-in", "backchannel", "filler", "full-duplex", "verified"]
 created: 2026-11-07T19:47:31.700Z
 updated: 2026-11-07T19:53:00.862Z
-sources: ["research_notes/Scopus 조사/04_dialogue_dynamics_literature.md", ".omc/orchestra/reviews/20261108_040523_verify_04_dialogue_dynamics_literature.md", "reports/한벗 최종 계획 v3.md"]
+sources: ["05_리서치/Scopus 조사/04_dialogue_dynamics_literature.md", ".omc/orchestra/reviews/20261108_040523_verify_04_dialogue_dynamics_literature.md", "01_전략/한벗 최종 계획 v3.md"]
 links: ["topic-scopus-literature-2026-11.md", "topic-app-impl-audio-stt-turn.md", "claim-app-2-call-screen-gemini-live.md", "claim-tech-5-latency-target.md", "claim-app-12-interruption-backchannel-filler-rules.md", "src-lin-2025-full-duplex-bench.md", "src-lin-2025-full-duplex-bench-v1-5.md", "src-arora-2025-talking-turns.md", "src-stivers-2009-turn-taking-universals.md", "src-shiwa-2009-robot-response-delay.md", "src-maslych-2025-response-delay-fillers.md", "src-kyutai-2024-moshi.md", "src-wang-2024-freeze-omni.md", "src-veluri-2024-synchronous-llms.md", "src-ohashi-2025-j-moshi.md", "src-lin-2026-fdb-v2-mtr-thai-bench.md", "src-corps-2022-overrated-gaps.md", "src-young-lee-2004-korean-backchannel.md"]
 category: pattern
 confidence: medium

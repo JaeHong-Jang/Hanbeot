@@ -3,7 +3,7 @@ title: "src-harm-2024-taltech-odyssey"
 tags: ["paper-evidence", "ser", "fusion", "weights", "grade-A"]
 created: 2026-11-07T11:37:24.531Z
 updated: 2026-11-07T11:37:24.531Z
-sources: ["research_notes/회의 후속 조사/J2_가중치_근거보강.md"]
+sources: ["05_리서치/회의 후속 조사/J2_가중치_근거보강.md"]
 links: ["topic-ser-label-scheme-and-fusion.md", "topic-meeting-followup-ser-2026-11.md"]
 category: reference
 confidence: medium

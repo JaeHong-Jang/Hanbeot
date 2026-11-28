@@ -3,7 +3,7 @@ title: "topic-dev-repos-ser-recipes-2026-11"
 tags: ["ser", "github", "recipes", "reproduction", "korean", "kemdy", "grade-A-B-C", "verified-2026-11-08"]
 created: 2026-11-07T20:05:15.322Z
 updated: 2026-11-07T20:05:15.322Z
-sources: ["research_notes/개발자 GitHub 심층 조사/developer_repos_deep_dive.md", ".omc/orchestra/reviews/20261108_044841_verify_developer_repos_deep_dive.md"]
+sources: ["05_리서치/개발자 GitHub 심층 조사/developer_repos_deep_dive.md", ".omc/orchestra/reviews/20261108_044841_verify_developer_repos_deep_dive.md"]
 links: ["topic-ser-sota-benchmarks-2026-11.md", "topic-korean-ser-landscape-2026-11.md", "topic-ser-performance-levers-2026-11.md", "claim-research-1-paper-a-korean-ser-selective-prediction.md", "topic-dev-repos-voice-conversation-2026-11.md", "claim-research-3-reproduction-experiments-r0-r8.md", "src-sensevoice-2026-license-issue-334.md", "src-dimensionstp-2026-multimodal-transformer.md", "src-wu-2026-deer-uncertainty.md", "src-emotion2vec-2026-github-issues.md", "src-qwen-2026-qwen2-audio-emotion-eval.md", "src-ahfe-2024-kemdy19-ccc.md", "src-wagner-2023-transformer-era.md", "src-s3prl-2026-emotion-recognition.md", "src-speechbrain-2026-iemocap-recipe.md", "src-tzeng-2025-lessons-learnt-is2025.md", "src-audeering-2023-w2v2-msp-dim.md"]
 category: pattern
 confidence: medium

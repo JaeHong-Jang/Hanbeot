@@ -3,7 +3,7 @@ title: "topic-app-cost-latency-budget"
 tags: ["app-design", "cost", "latency", "ttfa", "unit-economics", "topic", "paper-evidence"]
 created: 2026-10-25T14:48:12.403Z
 updated: 2026-10-26T05:47:18.533Z
-sources: ["reports/한벗 앱 설계서.md#7"]
+sources: ["02_제품/한벗 앱 설계서.md#7"]
 links: ["overview-app-design.md", "claim-tech-5-latency-target.md", "claim-tech-3-stt-tts-vendors.md", "claim-bench-6-pricing-arpmau.md", "topic-tech-voice-pipeline-latency-cost.md", "src-rtzr-2026-pricing.md", "src-typecast-2026-api-pricing.md", "src-elevenlabs-2026-api-pricing.md", "src-typecast-2026-developers-latency.md", "src-elevenlabs-2026-models.md", "src-pipecat-2026-docs-tts-aggregation.md", "src-livekit-2026-pipeline-docs.md", "src-salesforce-2026-voice-agent-tutorial.md", "claim-bench-1-ttfa-target.md", "src-etnews-2026-scatterlab-zeta-interview.md", "src-mysoftly-2026-companion-pricing.md", "claim-app-8-hypotheses-h1-h5.md", "src-levinson-2015-turn-timing.md", "src-arxiv-2026-taste2-chatgpt-latency.md", "topic-app-paper-evidence.md"]
 category: pattern
 confidence: medium

@@ -3,7 +3,7 @@ title: "claim-app-8-hypotheses-h1-h5"
 tags: ["app-design", "decision", "hypothesis", "falsification", "validation", "paper-evidence"]
 created: 2026-10-25T14:51:30.955Z
 updated: 2026-10-26T05:47:49.675Z
-sources: ["reports/한벗 앱 설계서.md#0-1"]
+sources: ["02_제품/한벗 앱 설계서.md#0-1"]
 links: ["overview-app-design.md", "topic-app-critic-review-1.md", "claim-tech-4-voice-pipeline-architecture.md", "claim-app-3-emotion-cue-confirmation-rules.md", "claim-app-4-memory-four-states.md", "claim-bench-6-pricing-arpmau.md", "topic-app-cost-latency-budget.md", "src-mysoftly-2026-companion-pricing.md", "src-etnews-2026-scatterlab-zeta-interview.md", "topic-app-schedule-7weeks.md", "claim-app-7-schedule-gates-and-cuts.md", "topic-app-paper-evidence.md", "claim-app-9-ser-evaluation-and-calibration.md"]
 category: decision
 confidence: medium

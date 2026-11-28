@@ -3,7 +3,7 @@ title: "src-ihori-2025-ntt-icl-personalization"
 tags: ["scopus-2026-11", "paper-evidence", "ser", "personalization", "in-context-learning", "grade-A"]
 created: 2026-11-07T19:52:13.682Z
 updated: 2026-11-07T19:52:13.682Z
-sources: ["research_notes/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
+sources: ["05_리서치/Scopus 조사/05_ser_sota_methods_for_paper.md", ".omc/orchestra/reviews/20261108_043406_verify_05_ser_sota_methods_for_paper.md"]
 links: ["claim-research-2-paper-b-personalization-synthetic.md", "topic-ser-performance-levers-2026-11.md"]
 category: reference
 confidence: low
