@@ -55,4 +55,9 @@ Hanbeot/
 ## 브랜치
 
 - `main`: 리서치·보고서·백엔드 골격 / `front_develop`: 웹 프런트(`apps/web`) 작업.
-- 재배치는 `harness/numbered-structure` 브랜치에서 했다. `front_develop`을 합칠 때 git의 디렉터리 이름 변경 감지가 `apps/web/*` 새 파일을 `10_구현/apps/web/*`로 옮겨 준다(합치기 시험 결과는 PR 설명 참고).
+- 재배치는 `harness/numbered-structure` 브랜치에서 했다. `front_develop`(웹, 16커밋 앞섬)을 합치는 시험 결과(2026-11-28):
+  - `apps/web/` 아래 새 파일 155개 → git이 `10_구현/apps/web/`로 위치를 제안하고 "file location" 충돌로 표시. **제안 위치가 맞으므로 `git add`로 확정**하면 된다.
+  - `features/settings/` 4개는 `front_develop`에서 지운 파일 → `git rm`.
+  - 내용 충돌 4개(`CLAUDE.md`, `README.md`, `10_구현/scripts/lint-all.sh`, `.omc/orchestra/TEAM.md`)만 손으로 합친다.
+  - `front_develop`에 새로 생긴 `docs/design/`(98개)은 합친 뒤 `02_제품/디자인/`으로 옮기는 것을 권장.
+  - 권장 순서: 프런트 팀과 시점을 맞춰 `front_develop` → `main` 병합을 먼저 하고, 그다음 이 브랜치를 합친다(또는 반대로 이 브랜치를 먼저 합치고 프런트 팀이 `main`을 한 번 merge).
