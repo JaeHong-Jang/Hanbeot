@@ -46,10 +46,13 @@ def test_missing_required_field_raises(tmp_path: Path) -> None:
         load_manifest(write(tmp_path / "m.jsonl", [bad]))
 
 
-def test_audio_path_xor_text(tmp_path: Path) -> None:
-    both = row("1", "a", "train", audio_path="a.wav")
+def test_audio_path_or_text_required(tmp_path: Path) -> None:
+    # 음성+전사 구간(AI Hub 134)을 위해 둘 다 있는 것은 허용한다. 둘 다 없으면 에러.
+    both = row("1", "a", "train", audio_path="a.wav", channel=0, start=1.0, end=4.0)
+    assert len(load_manifest(write(tmp_path / "m.jsonl", [both]))) == 1
+    no_end = row("1", "a", "train", audio_path="a.wav", start=1.0)
     with pytest.raises(ManifestError):
-        load_manifest(write(tmp_path / "m.jsonl", [both]))
+        load_manifest(write(tmp_path / "m1.jsonl", [no_end]))
     neither = row("1", "a", "train")
     del neither["text"]
     with pytest.raises(ManifestError):

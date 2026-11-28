@@ -3,21 +3,102 @@
   "title": "manifest row",
   "description": "manifest.jsonl의 한 줄 = 샘플 하나",
   "type": "object",
-  "required": ["id", "speaker_id", "split", "label", "label_scheme", "source", "license"],
-  "properties": {
-    "id": { "type": "string", "minLength": 1 },
-    "speaker_id": { "type": "string", "minLength": 1 },
-    "split": { "enum": ["train", "dev", "calib", "test"] },
-    "label": { "type": "string" },
-    "label_scheme": { "type": "string", "description": "예: 4class, 5class" },
-    "source": { "type": "string" },
-    "license": { "enum": ["open", "research-only", "restricted"] },
-    "audio_path": { "type": "string" },
-    "text": { "type": "string" }
-  },
-  "oneOf": [
-    { "required": ["audio_path"], "not": { "required": ["text"] } },
-    { "required": ["text"], "not": { "required": ["audio_path"] } }
+  "required": [
+    "id",
+    "speaker_id",
+    "split",
+    "label",
+    "label_scheme",
+    "source",
+    "license"
   ],
-  "additionalProperties": true
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "speaker_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "train",
+        "dev",
+        "calib",
+        "test"
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "label_scheme": {
+      "type": "string",
+      "description": "예: 4class, 5class"
+    },
+    "source": {
+      "type": "string"
+    },
+    "license": {
+      "enum": [
+        "open",
+        "research-only",
+        "restricted"
+      ]
+    },
+    "audio_path": {
+      "type": "string",
+      "description": "저장소 루트 기준 경로. 원본을 복사하지 않으면 start/end/channel로 구간 지정"
+    },
+    "text": {
+      "type": "string",
+      "description": "전사. audio_path와 함께 있으면 음성+텍스트 샘플"
+    },
+    "channel": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "다채널 원본에서 읽을 채널(0부터)"
+    },
+    "start": {
+      "type": "number",
+      "minimum": 0,
+      "description": "원본 안 시작 초"
+    },
+    "end": {
+      "type": "number",
+      "minimum": 0,
+      "description": "원본 안 끝 초"
+    },
+    "target_kind": {
+      "enum": [
+        "self_report",
+        "perceived",
+        "acted"
+      ],
+      "description": "라벨이 답하는 질문: 자기보고 / 청자 지각 / 연기 의도"
+    }
+  },
+  "additionalProperties": true,
+  "anyOf": [
+    {
+      "required": [
+        "audio_path"
+      ]
+    },
+    {
+      "required": [
+        "text"
+      ]
+    }
+  ],
+  "dependentRequired": {
+    "start": [
+      "end",
+      "audio_path"
+    ],
+    "end": [
+      "start",
+      "audio_path"
+    ]
+  }
 }
