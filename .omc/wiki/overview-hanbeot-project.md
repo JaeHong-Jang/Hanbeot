@@ -2,7 +2,7 @@
 title: "overview-hanbeot-project"
 tags: ["한벗", "overview", "문워크", "사업개요", "project", "paper-evidence", "meeting-followup", "hanbeot", "target"]
 created: 2026-10-25T06:41:02.286Z
-updated: 2026-11-08T06:34:14.580Z
+updated: 2026-11-28T12:00:00.000Z
 sources: []
 links: ["overview-orchestra-team.md", "overview-problem-definition.md", "overview-market-demand.md", "overview-technology.md", "overview-benchmark.md", "overview-researcher-collaboration.md", "overview-research-cycle-1.md", "src-professor-2026-feedback-deliverable-1.md", "claim-feedback-1-reflect-professor-round1.md", "overview-app-design.md", "claim-feedback-2-professor-answer-draft-round1.md", "topic-app-paper-evidence.md", "topic-market-tam-sam-som-assembly.md", "claim-app-8-hypotheses-h1-h5.md", "bench-clova-carecall.md", "claim-app-9-ser-evaluation-and-calibration.md", "topic-meeting-followup-ser-2026-11.md", "src-kim-2024-dementia-ser.md", "src-lee-2026-elderly-whisper-asr.md", "overview-final-plan-v3.md", "topic-scopus-literature-2026-11.md", "claim-research-1-paper-a-korean-ser-selective-prediction.md", "claim-app-12-interruption-backchannel-filler-rules.md", "claim-app-13-tts-blind-test-protocol-w4.md"]
 category: architecture
@@ -88,4 +88,16 @@ schemaVersion: 1
 ## 최종 통합 계획 v3 (2026-11-08)
 
 제품·목소리·감정 인식·SCI 논문 트랙을 한 문서로 묶은 계획: [[overview-final-plan-v3]] (원문 `01_전략/한벗 최종 계획 v3.md`). 근거 허브 [[topic-scopus-literature-2026-11]], 논문 설계 [[claim-research-1-paper-a-korean-ser-selective-prediction]], 턴 처리 규칙 [[claim-app-12-interruption-backchannel-filler-rules]], TTS 블라인드 테스트 [[claim-app-13-tts-blind-test-protocol-w4]]. 11/9 회의 결정 요청 17건은 `01_전략/회의-안건-2026-11-09.md`.
+
+## Update (2026-11-28)
+
+## 결정(제안): 마스터 플랜 v1.1과 감정·공감 파이프라인 v1.1 (2026-11-28)
+
+방향성 재검토 딥리서치(`05_리서치/숨은 감정 알아채는 위로 음성 AI/`)를 반영했다. 상태는 팀 확인 대기(D18)다.
+
+- **구조**: 캐스케이드 6층을 유지한다. E2E는 비교군으로만 둔다(Qwen3-Omni, GPT-Realtime-2). 근거: ParaS2S에서 E2E 3.03~3.55 ≈ 말투 정보 없는 캐스케이드 3.176, 말투 정보를 준 캐스케이드 4.725. 기록: `04_아키텍처/ADR/ADR-0006-cascade-mismatch-v1-1.md`.
+- **"괜찮아…" 판정**: 곱하기 규칙을 로지스틱 결합기로 바꾼다. 맥락이 없으면 확인 질문을 하지 않는다(M ≤ 0.55). 목소리 무게는 쉼·지연·속도 쪽으로 옮긴다. 문턱은 "확인 ≤ 10~15%, 적중률 ≥ 45%" 목표로 고른다. 근거: 기저율 14.5%, 동아시아의 저각성 긍정(Tsai), 느낀 감정의 낮은 음향 예측 한계.
+- **표현**: 목소리를 증거로 들지 않는다(옵트인만). 제품 목표는 "AI인 줄 알아도 '들어줬다'고 느끼는 대화 상대"다.
+- **안전**: 성인 전용 출시, 원음 비저장, 감정 추론 별도 동의, 의존 탐침 게이트(G1-의존).
+- 원본: `01_전략/한벗 마스터 플랜 2026-11-28.md` §0.5, `04_아키텍처/감정-공감-파이프라인-설계.md` v1.1.
 

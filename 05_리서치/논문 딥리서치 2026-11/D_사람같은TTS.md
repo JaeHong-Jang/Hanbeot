@@ -23,7 +23,7 @@
    - 기존 매핑표(preset 기반)를 쓰면 맥락이 빠진다. 이것을 2주 실험의 핵심 비교로 둔다.
 6. **"말하듯 따뜻하게, 조금 느리게, 한숨 섞어"를 그대로 받는 엔진(2026-11)**
    - 자연어 + 한숨 태그: **Gemini 3.8 Flash(-Lite) TTS**(`<sigh>` `<breath>` `<short pause>`), **ElevenLabs v4 / v4 Turbo**(`[sigh]`, 자유 서술 태그) (A, 공식 문서). 한국어에서 태그가 잘 먹히는지는 미검증.
-   - 자연어만(한숨 미확인): **Qwen3-TTS 1.7B CustomVoice(Sohee)**, VoxCPM2, Kanana-o(정식 API 미확인).
+   - 자연어만(한숨 미확인): **Qwen3-TTS 1.7B CustomVoice(Sohee)**, VoxCPM2, Kanana-o(2026-03-04 정식 출시 표기, 약관·가격 미확인 — E 노트 4로 정정).
    - 프리셋으로 근사만: Typecast(현행), Azure MAI-Voice-2.1 Haena(`softvoice`, 미리보기), CLOVA Voice.
    - OpenAI `gpt-4o-mini-tts`는 **2027-01-06 종료**라 제외 (A).
 7. **목소리 정체성은 "긴 지시문"에서 흔들린다.** Google 공식 문서가 긴 연출 지시(장면·감독 메모)는 목소리 표류(drift)를 자주 일으킨다고 쓴다. 목소리를 먼저 고정하고 스타일 문구는 짧게 쓰라고 권한다 (A).
@@ -66,7 +66,7 @@
 | 기법 | 쉬운 설명 | 효과 근거 | 되는 엔진(2026-11, 확인된 것) | 등급 |
 |---|---|---|---|---|
 | ① 대화 맥락 전달 | 앞뒤 문장을 같이 줘서 억양을 맞추게 함 | Sesame(기존). 단 CMOS가 맥락보다 음질에 끌려간다는 경고도 있음([DailyTalk 계열](https://arxiv.org/abs/2207.01063)) | Typecast `previous_text`/`next_text`(각 ≤2,000자, **smart 모드만**). ElevenLabs `previous_text`/`next_text`/`previous_request_ids`(≤3개; v4 지원 여부는 문서에 없음). Gemini TTS는 맥락 필드 없음, "턴마다 한 번 호출" 권장 | A |
-| ② 자연어 스타일 지시 | "따뜻하고 조금 느리게"처럼 말로 지시 | Sympatheia가 Qwen3-TTS에 감정별 지시문을 써서 감정 적절성 1위(A, 기존) | Gemini `speech_metadata.style`("speaking slowly" 등). Qwen3-TTS 1.7B CustomVoice·VoiceDesign `instruct`(0.6B는 불가). VoxCPM2 괄호 설명·`--control`. Kanana-o(API 미확인). OpenAI `instructions`(종료 예정) | A |
+| ② 자연어 스타일 지시 | "따뜻하고 조금 느리게"처럼 말로 지시 | Sympatheia가 Qwen3-TTS에 감정별 지시문을 써서 감정 적절성 1위(A, 기존) | Gemini `speech_metadata.style`("speaking slowly" 등). Qwen3-TTS 1.7B CustomVoice·VoiceDesign `instruct`(0.6B는 불가). VoxCPM2 괄호 설명·`--control`. Kanana-o(정식 출시 표기, E 노트 4로 정정). OpenAI `instructions`(종료 예정) | A |
 | ③ 감정 프리셋 + 강도 | 정해진 감정 이름 + 세기 숫자 | 기존 매핑표 | Typecast 7종 × 0~2. Azure Haena `softvoice`·`regretful`·`relieved`·`hopeful` 등. CLOVA `emotion` + `emotion-strength` 0~2(일부 화자) | A / B |
 | ④ 비언어 태그 | 문장 안에 한숨·숨·쉼을 표시 | 중국어에서 태그 넣은 출력 선호 75~79%(NVSpeech, 기존, 한국어 외삽 금지) | Gemini `<sigh>` `<breath>` `<short pause>` `<long pause>`. ElevenLabs v3/v4 `[sigh]` `[soft chuckle]`, 자유 서술 `[Warm, intimate narration]`. CosyVoice3 `[breath]` `[laughter]`(괄호 형식 문서 엇갈림). Fish S2 자유 서술(상업 별도 라이선스). **Typecast 없음** | A / B |
 | ⑤ 속도·쉼 | 느리게, 구절 사이 쉼 | 의사·상담 연구(§3) | Typecast `audio_tempo` 0.5~2.0, `remove_silence_ms` 0~1,000(2026-09), 쉼 구간은 Compose API에만. ElevenLabs: v4에 속도 슬라이더·SSML 없음, 말줄임표(…)로 쉼 | A |
@@ -138,7 +138,7 @@
 | OpenAI gpt-4o-mini-tts | 지원(영어 최적화) | `instructions` | 없음 | 청크 스트리밍 | — | **2027-01-06 종료**. 후속 `gpt-realtime-2.1-mini`는 Realtime API 전용(`/v1/audio/speech` 미지원) | ○ → 제외 | A |
 | Azure MAI-Voice-2.1(-Flash) | ko-KR-Haena(여)·Junho(남) | SSML `mstts:express-as` style: Haena = angry, confused, determined, embarrassed, excited, happy, hopeful, joyful, neutral, regretful, relieved, sad, **softvoice**, surprised | 없음 | Flash = 저지연(수치 없음) | Azure 요금표 | **공개 미리보기, 운영 비권장**. 음성 복제는 동의 심사 | △ (softvoice + prosody rate) | A |
 | Naver CLOVA Voice Premium | 네이티브 | `emotion` + `emotion-strength` 0~2(vara·vmikyung 등 일부 화자) | 없음 | 스트리밍 미확인. 문장당 200자 | 확인 필요 | 상용 | △ | B |
-| Kakao Kanana-o | 주 학습 언어 | 자연어 지시(말투·속도·감정·억양·사투리, 복합 지시, "낮은 목소리로" 예시). InstructTTSEval-ko 94.50(GPT-4o-mini-tts 91.10, Gemini 2.5 Flash 95.38) | 미확인 | 스트리밍 전환 후 첫 음성 1.5 → 0.5초(보도) | — | API CBT 2026-02-27~05-27 종료, **정식 공개 미확인** | ○ (사용 불가) | A(벤더) / B |
+| Kakao Kanana-o | 주 학습 언어 | 자연어 지시(말투·속도·감정·억양·사투리, 복합 지시, "낮은 목소리로" 예시). InstructTTSEval-ko 94.50(GPT-4o-mini-tts 91.10, Gemini 2.5 Flash 95.38) | 미확인 | 스트리밍 전환 후 첫 음성 1.5 → 0.5초(보도) | — | API CBT 2026-02-27~05-27 종료. **정정(11/28, E 노트 4): HF 문서에 2026-03-04 정식 출시 표기**, 가격·약관 미확인 | ○ (사용 불가) | A(벤더) / B |
 | Supertone API(Supertonic 3) | 지원 | 화자별 style 파라미터(MCP 문서) | 미확인 | 스트리밍 지원 여부 문서끼리 엇갈림 | Starter는 출처 표기 조건 상업 이용 | 오픈 가중치 OpenRAIL, 저장소 보관 처리(기존) | △? | B |
 | **Qwen3-TTS 1.7B CustomVoice** (OSS) | Sohee: "Warm Korean female voice with rich emotion" | 자연어 `instruct`(1.7B CustomVoice·VoiceDesign만) | 없음(README에 언급 없음) | 첫 패킷 97ms(벤더, 단일 동시). vLLM-Omni는 아직 오프라인 추론만 | 자체 GPU | Apache-2.0(기존 검증) | ○ (한숨 태그 미확인) | A / B |
 | Fun-CosyVoice3 0.5B (OSS) | 핵심 4개 언어에 포함(B) | `<\|endofprompt\|>` 앞 instruct, `[breath]` `[laughter]` | 없음 | 양방향 스트리밍 150ms(기존) | 자체 GPU | 0.5B Apache-2.0(기존) | ○ + 숨 태그 | B |
@@ -216,7 +216,7 @@
 | **대체·도전자 1** | ElevenLabs v4 Turbo | Pipecat 공식, 약 100ms(벤더), 태그 + 맥락 필드 | 한국어 태그 누출률 < 2%(설계값), 2주 실험 통과 |
 | 도전자 2 | Gemini 3.8 Flash-Lite TTS | 짧은 자연어 스타일 + `<sigh>` `<breath>`, 저가 | Pipecat 지원 확인, 첫 소리 P90 실측 |
 | **오픈소스 연구 트랙** | Qwen3-TTS 1.7B CustomVoice (Sohee) | Apache-2.0, 자연어 지시, Sympatheia 재현 가능 | 비용 단계·논문용. 서비스 전환은 동시 부하 지연 확인 후 |
-| 제외 | OpenAI gpt-4o-mini-tts(종료), Azure MAI(미리보기), Fish S2·Higgs(상업 라이선스), Kanana-o(API 없음) | — | 상태 변하면 재검토 |
+| 제외 | OpenAI gpt-4o-mini-tts(종료), Azure MAI(미리보기), Fish S2·Higgs(상업 라이선스), Kanana-o(약관·가격 확인 전 보류, 정식 출시 표기는 있음) | — | 상태 변하면 재검토 |
 
 ### 7.2 Claude 출력을 "말하기용"으로 만들기
 
