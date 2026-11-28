@@ -3,7 +3,7 @@
 
 # 설계서 5④-2: 발화 조건 점수. 보정 전에는 확률이 아니라 순위용 값. (임시)
 ser_score_threshold: 0.6
-# 설계서 5④-2: 직전 5턴에 확인 질문 없음. (임시)
+# 설계서 5④-2: 직전 5턴에 확인 질문 없음. (임시) 파이프라인 설계 v1.2 §4.4도 5턴으로 맞춤
 ser_min_turn_gap: 5
 # 직전 N턴 윈도우. 미확정(M): 6~10, 기본값 10 (구현-계획 §4)
 context_window_turns: 10
@@ -28,7 +28,8 @@ label_map:
   other: null
   unknown: null
 
-# 음성·텍스트 불일치(미확정 J). 긍정 텍스트 극성 하한. 임시
+# 음성·텍스트 불일치(미확정 J). 긍정 텍스트 극성 하한(v1: −1~+1 극성 척도). 임시
+# v1.2 M9는 0~1 확률 키 mismatch_p_nonneg_min을 쓴다. M9 구현 때 이 키를 지우고 Rules 필드와 함께 바꾼다
 mismatch_text_polarity_min: 0.3
 # 불일치로 볼 음성 범주. 미확정 J
 mismatch_voice_categories: [low, frustrated]

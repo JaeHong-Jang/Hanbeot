@@ -48,8 +48,36 @@ def test_partner_long_turn_breaks() -> None:
     assert [seg.speaker_id for seg in merge_conversation(rows, MergeRule())] == ["A", "B", "A"]
 
 
-def test_merge_breaks_on_label_change_gap_and_max_len() -> None:
-    rule = MergeRule(max_gap=1.5, min_len=3.0, max_len=10.0)
+def test_label_aware_breaks_on_label_change_gap_and_max_len() -> None:
+    rule = MergeRule(max_gap=1.5, min_len=3.0, max_len=10.0, label_blind=False)
     assert len(merge_conversation([utt("A", 0, 1, order=0), utt("A", 1.2, 2, "슬픔", order=1)], rule)) == 2
     assert len(merge_conversation([utt("A", 0, 1, order=0), utt("A", 3.0, 4, order=1)], rule)) == 2
     assert len(merge_conversation([utt("A", 0, 6, order=0), utt("A", 6.5, 11, order=1)], rule)) == 2
+
+
+def test_label_blind_ignores_label_change() -> None:
+    """서비스처럼 라벨을 보지 않고 자른다: 감정이 바뀌어도 쉼이 짧으면 한 구간."""
+    rows = [utt("A", 0, 1, order=0), utt("A", 1.2, 4.2, "슬픔", order=1)]
+    segments = merge_conversation(rows, MergeRule())
+    assert len(segments) == 1
+    assert segments[0].n_targets == 2
+
+
+def test_label_blind_majority_is_duration_weighted() -> None:
+    rows = [utt("A", 0, 1, order=0), utt("A", 1.2, 4.2, "슬픔", order=1)]
+    rows[1]["polarity"], rows[1]["label4"] = "neg", "sad"
+    (segment,) = merge_conversation(rows, MergeRule())
+    assert (segment.target, segment.polarity, segment.label4) == ("슬픔", "neg", "sad")
+    assert abs(segment.label_purity - 0.75) < 1e-9
+
+
+def test_label_blind_boundaries_do_not_depend_on_labels() -> None:
+    """같은 시각 배치면 라벨을 바꿔도 구간 경계가 같아야 정답이 새지 않는다."""
+    times = [(0, 1), (1.3, 2.5), (5.0, 6.0), (6.2, 9.0)]
+    plain = [utt("A", start, end, order=order) for order, (start, end) in enumerate(times)]
+    mixed = [
+        utt("A", start, end, "슬픔" if order % 2 else "기쁨", order=order) for order, (start, end) in enumerate(times)
+    ]
+    def bounds(rows: list[dict]) -> list[tuple[float, float]]:
+        return [(seg.start, seg.end) for seg in merge_conversation(rows, MergeRule())]
+    assert bounds(plain) == bounds(mixed)
