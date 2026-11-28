@@ -5,8 +5,27 @@ description = "한벗 모델 실험·평가 (apps/api를 import하지 않는다)
 requires-python = ">=3.12"
 dependencies = ["numpy", "pandas", "scikit-learn", "pyyaml", "jsonschema"]
 
+[project.optional-dependencies]
+# GPU 학습(RTX 5080, sm_120). torch는 아래 pytorch-cu132 색인에서만 받는다. torchaudio는 유지보수 중단이라 쓰지 않는다.
+train = [
+  "torch>=2.15",
+  "transformers",
+  "peft",
+  "accelerate",
+  "soundfile",
+  "praat-parselmouth",
+]
+
 [dependency-groups]
 dev = ["pytest", "ruff"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]

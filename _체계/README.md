@@ -55,7 +55,7 @@ Hanbeot/
 ## 브랜치
 
 - `main`: 리서치·보고서·백엔드 골격 / `front_develop`: 웹 프런트(`apps/web`) 작업.
-- 재배치는 `harness/numbered-structure` 브랜치에서 했다. `front_develop`(웹, 16커밋 앞섬)을 합치는 시험 결과(2026-11-28):
+- 재배치는 `model_develop` 브랜치(모델 개발 브랜치, 처음 이름은 `harness/numbered-structure`)에서 했다. `front_develop`(웹, 16커밋 앞섬)을 합치는 시험 결과(2026-11-28):
   - `apps/web/` 아래 새 파일 155개 → git이 `10_구현/apps/web/`로 위치를 제안하고 "file location" 충돌로 표시. **제안 위치가 맞으므로 `git add`로 확정**하면 된다.
   - `features/settings/` 4개는 `front_develop`에서 지운 파일 → `git rm`.
   - 내용 충돌 4개(`CLAUDE.md`, `README.md`, `10_구현/scripts/lint-all.sh`, `.omc/orchestra/TEAM.md`)만 손으로 합친다.
