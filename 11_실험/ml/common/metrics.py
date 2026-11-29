@@ -68,3 +68,23 @@ def ece(confidences: ArrayLike, correct: ArrayLike, n_bins: int = 10) -> float:
         if in_bin.any():
             total += in_bin.mean() * abs(hit[in_bin].mean() - conf[in_bin].mean())
     return float(total)
+
+
+def speaker_bootstrap_ua(y_true: ArrayLike, y_pred: ArrayLike, speakers: ArrayLike, n_boot: int = 1000,
+                         seed: int = 134, alpha: float = 0.05) -> tuple[float, float]:
+    """화자 단위 부트스트랩 UA 신뢰구간 (평가-기준 §2). 화자를 복원 추출해 화자별 혼동 행렬을 더한다."""
+    true, pred = _as_labels(y_true, y_pred)
+    spk = np.asarray(speakers)
+    classes = np.unique(true)
+    spk_ids, spk_index = np.unique(spk, return_inverse=True)
+    true_index = np.searchsorted(classes, true)
+    hits = np.zeros((len(spk_ids), len(classes)))
+    counts = np.zeros((len(spk_ids), len(classes)))
+    np.add.at(counts, (spk_index, true_index), 1)
+    np.add.at(hits, (spk_index, true_index), (true == pred).astype(float))
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, len(spk_ids), size=(n_boot, len(spk_ids)))
+    total_hits, total_counts = hits[draws].sum(axis=1), counts[draws].sum(axis=1)
+    recalls = np.divide(total_hits, total_counts, out=np.full_like(total_hits, np.nan), where=total_counts > 0)
+    scores = np.nanmean(recalls, axis=1)
+    return float(np.quantile(scores, alpha / 2)), float(np.quantile(scores, 1 - alpha / 2))

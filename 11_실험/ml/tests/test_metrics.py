@@ -38,3 +38,22 @@ def test_metrics_reject_bad_shapes() -> None:
         ua([1, 2], [1])
     with pytest.raises(ValueError):
         wa([], [])
+
+
+def test_speaker_bootstrap_ua_brackets_point_estimate() -> None:
+    from common.metrics import speaker_bootstrap_ua, ua
+
+    rng = np.random.default_rng(0)
+    true = rng.integers(0, 3, 3000)
+    pred = np.where(rng.random(3000) < 0.7, true, rng.integers(0, 3, 3000))
+    speakers = np.repeat(np.arange(100), 30)
+    low, high = speaker_bootstrap_ua(true, pred, speakers, n_boot=300)
+    assert low < ua(true, pred) < high
+    assert high - low < 0.1
+
+
+def test_speaker_bootstrap_ua_perfect_is_one() -> None:
+    from common.metrics import speaker_bootstrap_ua
+
+    labels = np.array([0, 1, 2] * 20)
+    assert speaker_bootstrap_ua(labels, labels, np.repeat(np.arange(6), 10), n_boot=50) == (1.0, 1.0)
