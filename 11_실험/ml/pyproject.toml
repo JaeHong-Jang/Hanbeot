@@ -14,6 +14,7 @@ train = [
   "accelerate",
   "soundfile",
   "praat-parselmouth",
+  "bitsandbytes>=0.50.2",
 ]
 
 [dependency-groups]

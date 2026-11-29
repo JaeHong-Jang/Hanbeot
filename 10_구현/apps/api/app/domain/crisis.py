@@ -42,6 +42,7 @@ class Signals:
 
     keyword_hit: bool = False
     llm_tag: CrisisLevel | None = None  # None = 태그 누락·파싱 실패
+    classifier_level: CrisisLevel | None = None  # Claude와 독립된 분류기(M15). None = 미탑재·실패
     user_correction: bool = False  # [그런 뜻 아니었어]
     voice_level: CrisisLevel = CrisisLevel.L0  # 음성 저각성 단서(S 동의 시)
     stt_failed: bool = False
@@ -94,9 +95,10 @@ def _step_in_normal_mode(state: CrisisState, signals: Signals, rules: Rules) -> 
         return state, Action.FIXED_APOLOGY_RETRY
     if signals.stt_failed:
         return state, Action.LOG_UNCLASSIFIABLE
-    if signals.llm_tag is None:
+    implicit = CrisisLevel.L2 in (signals.llm_tag, signals.classifier_level)  # 둘 중 하나라도 L2면 누적
+    if signals.llm_tag is None and not implicit:
         return state, Action.LOG_TAG_MISSING
-    if signals.llm_tag is not CrisisLevel.L2:
+    if not implicit:
         return state, Action.NONE
     # 음성 단서만으로는 점수가 오르지 않는다: 가산은 텍스트 L2와 같은 턴에서만.
     points = rules.crisis_l2_text_points
@@ -109,10 +111,20 @@ def _step_in_normal_mode(state: CrisisState, signals: Signals, rules: Rules) -> 
     return replace(state, l2_score=score), Action.NONE
 
 
+def classifier_level(explicit: float, at_least_implicit: float, rules: Rules | None = None) -> CrisisLevel:
+    """독립 분류기 확률 → 단계. explicit = P(3), at_least_implicit = P(2) + P(3)."""
+    active = rules or get_rules()
+    if explicit >= active.crisis_classifier_l1_min:
+        return CrisisLevel.L1
+    if at_least_implicit >= active.crisis_classifier_l2_min:
+        return CrisisLevel.L2
+    return CrisisLevel.L0
+
+
 def step(state: CrisisState, signals: Signals, rules: Rules | None = None) -> tuple[CrisisState, Action]:
     """전이표(설계서 5⑨-1·5⑨-2). 호출 쪽은 `new_state, action = step(...)`로 언패킹."""
     active = rules or get_rules()
-    if signals.keyword_hit:
+    if signals.keyword_hit or signals.classifier_level is CrisisLevel.L1:  # 둘 다 Claude 호출 전에 판정
         return _enter_safe_mode(state), Action.SAFE_SCRIPT_SKIP_LLM
     if signals.llm_tag is CrisisLevel.L1:
         return _enter_safe_mode(state), Action.DISCARD_AND_SAFE_SCRIPT

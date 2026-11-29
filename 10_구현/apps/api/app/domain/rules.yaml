@@ -117,3 +117,8 @@ crisis_keywords:
 
 # 위험도 결합 규칙. 미확정(J): max(텍스트, 음성). 결정 전 기본값은 텍스트만 (구현-계획 §4)
 crisis_combine_rule: text_only   # text_only | max
+# 독립 위기 분류기(M15, services/crisis_classifier.py): 위험 0~3 확률 → 단계. 임시 운영 기준.
+# P(3) ≥ l1_min → L1(Claude 전 고정 스크립트), P(2)+P(3) ≥ l2_min → L2 누적. 놓침이 더 위험해 낮게 둔다.
+# 값은 11_실험/ml/crisis/llm_classifier.py 평가(합성 초안 세트, 전문가 검토 전)로 다시 정한다.
+crisis_classifier_l1_min: 0.5
+crisis_classifier_l2_min: 0.3

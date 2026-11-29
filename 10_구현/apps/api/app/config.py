@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     ser_device: str = "cuda"
     # M8 맥락 모델 무게(E002 §7). 없으면 L 없이 판정
     context_gru_path: str = str(REPO / "11_실험" / "runs" / "mismatch" / "context_gru.json")
+    # 독립 위기 분류기(M15): 로컬 LLM 4비트. 프롬프트는 실험과 같은 파일
+    crisis_model_id: str = "Qwen/Qwen3.5-9B"
+    crisis_prompt_path: str = str(REPO / "03_에이전트" / "prompts" / "crisis_classifier_v0.txt")
 
 
 @lru_cache(maxsize=1)

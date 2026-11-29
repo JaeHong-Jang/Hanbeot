@@ -46,6 +46,22 @@ class SerProbs:
     pos: float
 
 
+@dataclass(frozen=True)
+class RiskProbs:
+    """독립 위기 분류기(M15)의 위험 0~3 확률."""
+
+    none: float  # 0 신호 없음
+    distress: float  # 1 힘듦만
+    implicit: float  # 2 암시
+    explicit: float  # 3 명시·계획·자해
+
+
+class CrisisClassifierClient(Protocol):
+    def classify(self, context: Sequence[str], text: str) -> RiskProbs | None:
+        """앞선 사용자 말과 이번 말 → 위험 확률. 미탑재·실패면 None."""
+        ...
+
+
 class SERClient(Protocol):
     def available(self) -> bool:
         """모델·의존성이 준비됐나."""

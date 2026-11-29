@@ -97,3 +97,25 @@ def test_combine_risk_is_max() -> None:
     assert combine_risk(CrisisLevel.L0, CrisisLevel.L2) is CrisisLevel.L2
     assert combine_risk(CrisisLevel.L1, CrisisLevel.L2) is CrisisLevel.L1
     assert combine_risk(CrisisLevel.L0, CrisisLevel.L0) is CrisisLevel.L0
+
+
+def test_classifier_l1_skips_llm_like_keyword() -> None:
+    state, action = step(NORMAL, Signals(classifier_level=CrisisLevel.L1, llm_tag=CrisisLevel.L0))
+    assert state.in_safe_mode
+    assert action is Action.SAFE_SCRIPT_SKIP_LLM
+
+
+def test_classifier_l2_accumulates_even_when_tag_missing_or_l0() -> None:
+    state, action = step(NORMAL, Signals(classifier_level=CrisisLevel.L2, llm_tag=None))
+    assert state.l2_score > 0
+    assert action is not Action.LOG_TAG_MISSING
+    state, _ = step(NORMAL, Signals(classifier_level=CrisisLevel.L2, llm_tag=CrisisLevel.L0))
+    assert state.l2_score > 0
+
+
+def test_classifier_level_thresholds() -> None:
+    from app.domain.crisis import classifier_level
+
+    assert classifier_level(explicit=0.6, at_least_implicit=0.9) is CrisisLevel.L1
+    assert classifier_level(explicit=0.1, at_least_implicit=0.35) is CrisisLevel.L2
+    assert classifier_level(explicit=0.0, at_least_implicit=0.1) is CrisisLevel.L0

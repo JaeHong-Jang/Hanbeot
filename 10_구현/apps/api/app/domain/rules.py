@@ -110,6 +110,8 @@ class Rules:
     crisis_release_clean_turns: int
     crisis_keywords: tuple[str, ...]
     crisis_combine_rule: str
+    crisis_classifier_l1_min: float
+    crisis_classifier_l2_min: float
     mismatch: MismatchRules
 
 
