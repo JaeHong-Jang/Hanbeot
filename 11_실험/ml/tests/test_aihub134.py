@@ -2,7 +2,7 @@
 
 from aihub134.index import parse_seconds
 from aihub134.segment import MergeRule, merge_conversation
-from aihub134.split import assign_components, components
+from aihub134.split import assign_components, components, split_calib
 
 
 def utt(speaker: str, start: float, end: float, target: str = "기쁨", order: int = 0) -> dict:
@@ -81,3 +81,15 @@ def test_label_blind_boundaries_do_not_depend_on_labels() -> None:
     def bounds(rows: list[dict]) -> list[tuple[float, float]]:
         return [(seg.start, seg.end) for seg in merge_conversation(rows, MergeRule())]
     assert bounds(plain) == bounds(mixed)
+
+
+def test_split_calib_keeps_components_and_ignores_other_splits() -> None:
+    splits = {f"s{idx}": {"split": "calib", "component": f"c{idx // 2}"} for idx in range(40)}
+    splits["t0"] = {"split": "test", "component": "ct"}
+    halves = split_calib(splits, seed=134)
+    assert "t0" not in halves
+    assert set(halves.values()) == {"calib_a", "calib_b"}
+    for idx in range(0, 40, 2):  # 같은 성분의 두 화자는 같은 절반
+        assert halves[f"s{idx}"] == halves[f"s{idx + 1}"]
+    assert 15 <= sum(name == "calib_a" for name in halves.values()) <= 25
+    assert split_calib(splits, seed=134) == halves

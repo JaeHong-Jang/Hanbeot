@@ -71,6 +71,21 @@ def assign_components(groups: Mapping[str, list[str]], ratios: Mapping[str, floa
     return assignment
 
 
+CALIB_HALVES = {"calib_a": 0.5, "calib_b": 0.5}  # a = 온도 보정·판정보류(S7), b = M9 무게·문턱(설계 v1.2 §4.4)
+
+
+def split_calib(splits: Mapping[str, Mapping[str, str]], seed: int) -> dict[str, str]:
+    """calib 화자 → calib_a | calib_b. 성분(대화 짝)을 쪼개지 않는다. seed가 같으면 결과가 같다.
+
+    splits는 splits.json 형식(화자 → {"split", "component"}). 합격 판정은 test에서만 한다.
+    """
+    groups: dict[str, list[str]] = defaultdict(list)
+    for speaker, row in splits.items():
+        if row["split"] == "calib":
+            groups[row["component"]].append(speaker)
+    return assign_components({root: sorted(members) for root, members in groups.items()}, CALIB_HALVES, seed)
+
+
 def read_jsonl_gz(path: Path) -> list[dict]:
     with gzip.open(path, "rt", encoding="utf-8") as handle:
         return [json.loads(line) for line in handle]
