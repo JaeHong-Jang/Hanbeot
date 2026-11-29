@@ -49,16 +49,35 @@ def p_ser_of(row: dict[str, Any]) -> float:
     return 0.5 if row["p_ser"] is None else float(row["p_ser"])
 
 
-def long_features(row: dict[str, Any], voice: bool) -> list[float]:
-    if not voice:
-        return [row["ctx_neg"], row["body"]]
-    return [row["vli"], p_ser_of(row), row["ctx_neg"], row["body"], row["vli"] * row["ctx_neg"]]
+LONG_CUES = ("response_delay", "pause_ratio", "speech_rate", "loudness", "f0", "f0_range", "strain")
+SHORT_CUES = ("response_delay", "duration", "final_lengthening", "loudness")
+VARIANTS = ("vli", "cues", "cues_L", "no_voice", "no_voice_L")  # 목소리 없는 것 = 이름이 no_voice로 시작
 
 
-def short_features(row: dict[str, Any], voice: bool) -> list[float]:
-    if not voice:
-        return [row["ctx_neg"], row["body"]]
-    return [row["vli_short"], row["ctx_neg"], row["body"], row["vli_short"] * row["ctx_neg"]]
+def long_features(row: dict[str, Any], variant: str) -> list[float]:
+    """긴 턴(≥ 1.5초) 입력. vli = 설계 §4.1 묶음 지수, cues = 운율 7개 각각(E002 뒤 v1.3 후보)."""
+    context = [row["ctx_neg"], row["body"]]
+    if variant == "no_voice":
+        return context
+    if variant == "no_voice_L":
+        return context + [row["hidden_neg_text"]]
+    if variant == "vli":
+        return [row["vli"], p_ser_of(row), *context, row["vli"] * row["ctx_neg"]]
+    cues = [row["z"][k] for k in LONG_CUES] + [p_ser_of(row), *context]
+    return cues + [row["hidden_neg"]] if variant == "cues_L" else cues
+
+
+def short_features(row: dict[str, Any], variant: str) -> list[float]:
+    """짧은 턴 입력: SER 없음."""
+    context = [row["ctx_neg"], row["body"]]
+    if variant == "no_voice":
+        return context
+    if variant == "no_voice_L":
+        return context + [row["hidden_neg_text"]]
+    if variant == "vli":
+        return [row["vli_short"], *context, row["vli_short"] * row["ctx_neg"]]
+    cues = [row["z"][k] for k in SHORT_CUES] + context
+    return cues + [row["hidden_neg"]] if variant == "cues_L" else cues
 
 
 def fit_logistic(x: np.ndarray, y: np.ndarray, l2: float = 1e-2, steps: int = 3000, lr: float = 0.1) -> np.ndarray:
@@ -97,27 +116,27 @@ def start_logit(row: dict[str, Any], rules: dict[str, Any]) -> float:
             + w["w_vc"] * vli * row["ctx_neg"] + w["b"])
 
 
-def fit(rows: list[dict[str, Any]], voice: bool) -> Fitted:
+def fit(rows: list[dict[str, Any]], variant: str) -> Fitted:
     long_rows = [r for r in rows if is_long(r)]
     short_rows = [r for r in rows if not is_long(r)]
     return Fitted(
-        long_w=fit_logistic(np.array([long_features(r, voice) for r in long_rows]),
+        long_w=fit_logistic(np.array([long_features(r, variant) for r in long_rows]),
                             np.array([r["neg"] for r in long_rows], dtype=float)),
-        short_w=fit_logistic(np.array([short_features(r, voice) for r in short_rows]),
+        short_w=fit_logistic(np.array([short_features(r, variant) for r in short_rows]),
                              np.array([r["neg"] for r in short_rows], dtype=float)),
     )
 
 
-def scorer(model: Fitted | None, voice: bool, rules: dict[str, Any]) -> Callable[[dict[str, Any]], float]:
+def scorer(model: Fitted | None, variant: str, rules: dict[str, Any]) -> Callable[[dict[str, Any]], float]:
     def score(row: dict[str, Any]) -> float:
         if row["p_nonneg_text"] < rules["mismatch_p_nonneg_min"]:
             return math.nan
         if model is None:
             x = start_logit(row, rules)
         elif is_long(row):
-            x = logit_of(model.long_w, long_features(row, voice))
+            x = logit_of(model.long_w, long_features(row, variant))
         else:
-            x = logit_of(model.short_w, short_features(row, voice))
+            x = logit_of(model.short_w, short_features(row, variant))
         return cap(1 / (1 + math.exp(-x)), row, rules)
     return score
 
@@ -192,20 +211,18 @@ def subsets(rows: list[dict[str, Any]]) -> dict[str, np.ndarray]:
 def main() -> None:
     rules = yaml.safe_load(RULES.read_text(encoding="utf-8"))
     fit_rows, test_rows = read_table("fit"), read_table("test")
-    learned, no_voice = fit(fit_rows, voice=True), fit(fit_rows, voice=False)
-    models: dict[str, Callable[[dict[str, Any]], float]] = {
-        "start": scorer(None, True, rules),
-        "learned": scorer(learned, True, rules),
-        "no_voice": scorer(no_voice, False, rules),
-    }
+    has_l = all("hidden_neg" in r for r in fit_rows + test_rows)
+    variants = [v for v in VARIANTS if has_l or not v.endswith("_L")]
+    fitted = {v: fit(fit_rows, v) for v in variants}
+    models: dict[str, Callable[[dict[str, Any]], float]] = {"start": scorer(None, "vli", rules)}
+    models |= {v: scorer(fitted[v], v, rules) for v in variants}
     y_fit = np.array([r["neg"] for r in fit_rows])
     y_test = np.array([r["neg"] for r in test_rows])
     adult_fit = subsets(fit_rows)["adult"]
     report: dict[str, Any] = {"n_fit": len(fit_rows), "n_test": len(test_rows), "models": {}, "weights": {
-        "learned_long[vli,p_ser,ctx_neg,body,vli*ctx,b]": np.round(learned.long_w, 4).tolist(),
-        "learned_short[vli_short,ctx_neg,body,vli_short*ctx,b]": np.round(learned.short_w, 4).tolist(),
-        "no_voice_long[ctx_neg,body,b]": np.round(no_voice.long_w, 4).tolist(),
-    }}
+        v: {"long": np.round(f.long_w, 4).tolist(), "short": np.round(f.short_w, 4).tolist()} for v, f in fitted.items()
+    }, "feature_order": {"long_cues": [*LONG_CUES, "p_ser", "ctx_neg", "body", "(hidden_neg)", "b"],
+                         "short_cues": [*SHORT_CUES, "ctx_neg", "body", "(hidden_neg)", "b"]}}
     scores_test: dict[str, np.ndarray] = {}
     taus: dict[str, float] = {}
     for name, score in models.items():
@@ -217,8 +234,10 @@ def main() -> None:
         for subset, mask in subsets(test_rows).items():
             entry[f"test_{subset}"] = metrics(m_test[mask], y_test[mask], tau)
         report["models"][name] = entry
-    report["voice_contribution_test"] = bootstrap_diff(test_rows, scores_test["learned"], scores_test["no_voice"],
-                                                       taus["learned"], taus["no_voice"])
+    pairs = [("vli", "no_voice"), ("cues", "no_voice")] + ([("cues_L", "no_voice_L")] if has_l else [])
+    report["voice_contribution_test"] = {
+        f"{a}-{b}": bootstrap_diff(test_rows, scores_test[a], scores_test[b], taus[a], taus[b]) for a, b in pairs
+    }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
