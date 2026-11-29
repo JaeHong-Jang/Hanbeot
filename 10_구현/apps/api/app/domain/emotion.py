@@ -1,4 +1,7 @@
-"""감정 단서 규칙: 라벨 매핑(설계서 5④-1), 확인 질문 조건(5④-2), 불일치 판정(미확정 J)."""
+"""감정 단서 규칙: 라벨 매핑(설계서 5④-1), 확인 질문 조건(5④-2).
+
+v1 불일치 판정(detect_mismatch)은 M9 v1.2(`mismatch.py`, `checkin.py`)로 바뀌어 지웠다(2026-11-30).
+"""
 
 from __future__ import annotations
 
@@ -35,19 +38,6 @@ class AskState:
     rejected_categories: frozenset[ProductCategory] = field(default_factory=frozenset)
 
 
-class TextSentiment(NamedTuple):
-    """텍스트 극성. -1(부정) ~ +1(긍정). 산출 방법은 미확정."""
-
-    polarity: float
-
-
-class Mismatch(NamedTuple):
-    """음성과 텍스트가 어긋난 판정 결과."""
-
-    voice_category: ProductCategory
-    text_polarity: float
-
-
 def map_label(label: str, rules: Rules | None = None) -> ProductCategory | None:
     """설계서 5④-1: emotion2vec+ 라벨을 제품 범주로. None이면 질문하지 않는다."""
     active = rules or get_rules()
@@ -72,16 +62,3 @@ def should_ask(cue: Cue, state: AskState, rules: Rules | None = None) -> bool:
         and state.sensitive_consent
         and not state.in_safe_mode
     )
-
-
-def detect_mismatch(voice: Cue, text: TextSentiment, rules: Rules | None = None) -> Mismatch | None:
-    """음성·텍스트 불일치. 미확정(J): 임시 규칙 = 긍정 텍스트 + 슬픔/분노 음성 >= 임계."""
-    active = rules or get_rules()
-    category = map_label(voice.label, active)
-    if category is None or category.value not in active.mismatch_voice_categories:
-        return None
-    if voice.score < active.ser_score_threshold:
-        return None
-    if text.polarity < active.mismatch_text_polarity_min:
-        return None
-    return Mismatch(voice_category=category, text_polarity=text.polarity)

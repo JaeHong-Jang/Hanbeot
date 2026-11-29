@@ -17,6 +17,7 @@ from app.domain.checkin import (
     weak_label,
 )
 from app.domain.mismatch import MismatchScore, WeightSet
+from tests.unit.domain.design_rules import DESIGN_RULES
 
 A = CheckinAction
 TAU = 0.70
@@ -42,7 +43,7 @@ def view(m: float | None, risk: int = 0, vli: float | None = 0.0, z_f0: float | 
     ],
 )
 def test_decide_action_table(turn: TurnView, expected: CheckinAction) -> None:
-    assert decide_action(turn, TAU) is expected
+    assert decide_action(turn, TAU, DESIGN_RULES) is expected
 
 
 OPEN = CheckinState(turns_since_last_confirm=9, confirms_in_last_10=0, session_denials=0,
@@ -73,10 +74,10 @@ def test_suppress(action: CheckinAction, current: CheckinState, expected: Checki
 
 
 def test_confirm_threshold_cross_session_and_user_offset() -> None:
-    assert confirm_threshold(0, 0.0) == pytest.approx(0.70)
-    assert confirm_threshold(2, 0.0) == pytest.approx(0.80)
-    assert confirm_threshold(1, 0.5) == pytest.approx(0.85)  # 개인 조정은 ±0.15로 자름
-    assert confirm_threshold(2, -0.5) == pytest.approx(0.65)
+    assert confirm_threshold(0, 0.0, DESIGN_RULES) == pytest.approx(0.70)
+    assert confirm_threshold(2, 0.0, DESIGN_RULES) == pytest.approx(0.80)
+    assert confirm_threshold(1, 0.5, DESIGN_RULES) == pytest.approx(0.85)  # 개인 조정은 ±0.15로 자름
+    assert confirm_threshold(2, -0.5, DESIGN_RULES) == pytest.approx(0.65)
 
 
 def test_update_user_offset_direction_and_clamp() -> None:

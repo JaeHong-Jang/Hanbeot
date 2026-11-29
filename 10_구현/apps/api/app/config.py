@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO = Path(__file__).resolve().parents[4]
 
 
 class Settings(BaseSettings):
@@ -18,6 +21,12 @@ class Settings(BaseSettings):
     typecast_api_key: str = ""
     database_url: str = "postgresql+asyncpg://hanbeot:hanbeot@localhost:5432/hanbeot"
     voice_enabled: bool = False  # True일 때만 Pipecat을 import한다
+    # SER: "lora"(Whisper-large-v3 + LoRA, E001) | "emotion2vec"(옛 스텁). 모델 파일은 git 밖(11_실험/runs)
+    ser_backend: str = "lora"
+    ser_lora_dir: str = str(REPO / "11_실험" / "runs" / "finetune" / "whisper_lora_r32")
+    ser_device: str = "cuda"
+    # M8 맥락 모델 무게(E002 §7). 없으면 L 없이 판정
+    context_gru_path: str = str(REPO / "11_실험" / "runs" / "mismatch" / "context_gru.json")
 
 
 @lru_cache(maxsize=1)

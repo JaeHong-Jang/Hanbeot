@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
+from dataclasses import dataclass
 from typing import Protocol
 
 
@@ -33,4 +34,29 @@ class Storage(Protocol):
 
     async def search_memories(self, user_id: str, query: str, top_k: int) -> list[str]:
         """approved 기억만 검색한다 (설계서 5⑧)."""
+        ...
+
+
+@dataclass(frozen=True)
+class SerProbs:
+    """SER 3극성 보정 확률(11_실험 E001 라벨 순서 neg, neu, pos)."""
+
+    neg: float
+    neu: float
+    pos: float
+
+
+class SERClient(Protocol):
+    def available(self) -> bool:
+        """모델·의존성이 준비됐나."""
+        ...
+
+    def predict(self, wave: Sequence[float]) -> SerProbs | None:
+        """16kHz mono 파형(≤ 10초) → 확률. 쓸 수 없으면 None."""
+        ...
+
+
+class TextAffectClient(Protocol):
+    def p_neg(self, text: str) -> float | None:
+        """M6 텍스트 부정 확률. 없으면 None(→ 불일치 판정 안 함)."""
         ...

@@ -19,9 +19,9 @@ from app.domain.mismatch import (
     vli_short,
     vli_turn,
 )
-from app.domain.rules import get_rules
+from tests.unit.domain.design_rules import DESIGN_MISMATCH, DESIGN_RULES
 
-RULES = get_rules().mismatch
+RULES = DESIGN_MISMATCH  # 설계 §6 예시는 출발값 기준
 MINIMIZER = CueFlags(minimizer=True, body_complaint=False, repeated_topic=False)
 NO_FLAGS = CueFlags(False, False, False)
 
@@ -101,12 +101,12 @@ SECTION6 = [
 @pytest.mark.parametrize(("name", "vli", "p_ser", "ctx_neg", "hidden", "expected_m", "expected_action"), SECTION6)
 def test_section6_examples(name: str, vli: float | None, p_ser: float, ctx_neg: float, hidden: float,
                            expected_m: float, expected_action: CheckinAction) -> None:
-    result = mismatch_score(inputs(vli, p_ser, ctx_neg, hidden))
+    result = mismatch_score(inputs(vli, p_ser, ctx_neg, hidden), RULES)
     assert result is not None
     assert result.m == pytest.approx(expected_m, abs=0.001), name
     assert result.m <= RULES.cap_no_context or ctx_neg >= RULES.ctx_neg_min
     view = TurnView(risk_level=0, score=result, vli=vli, z_f0=None)
-    assert decide_action(view, RULES.tau_confirm) is expected_action, name
+    assert decide_action(view, RULES.tau_confirm, DESIGN_RULES) is expected_action, name
 
 
 def test_estimate_s_u() -> None:

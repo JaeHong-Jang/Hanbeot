@@ -10,7 +10,7 @@
 emotion2vec+는 funasr 의존·상업 이용 미확정(D6)이라 이 스크립트에서 뺀다.
 
 출력: 11_실험/runs/emb/<backbone>/<sample>.npy (N, L, D) fp16 + <sample>.ids.json (git 제외, PC 밖 반출 금지)
-사용: python -m ser.embed --backbone whisper --samples train200 dev calib_a test
+사용: python -m ser.embed [--backbones whisper wavlm hubert_ko --samples dev calib_a train200 test]
 """
 
 from __future__ import annotations
@@ -21,7 +21,6 @@ import json
 import math
 import time
 from collections.abc import Sequence
-from pathlib import Path
 from typing import Any, NamedTuple
 
 import numpy as np
@@ -139,43 +138,42 @@ def make_encoder(backbone: str, device: torch.device) -> WhisperEncoder | SslEnc
     return WhisperEncoder(model_id, device) if backbone == "whisper" else SslEncoder(model_id, device)
 
 
-def extract(backbone: str, sample: str, batch_size: int, workers: int) -> Path:
+def extract(encoders: dict[str, WhisperEncoder | SslEncoder], sample: str, batch_size: int, workers: int) -> None:
+    """한 표본을 한 번 읽어 여러 백본에 함께 넣는다(느린 디스크 대비). train200은 RAM에 올린다."""
     rows = read_rows(sample)
-    out_dir = RUNS / backbone
-    out_dir.mkdir(parents=True, exist_ok=True)
-    device = torch.device("cuda")
-    encoder = make_encoder(backbone, device)
-    loader = DataLoader(SegmentSet(rows, sample), batch_size=batch_size, num_workers=workers,
-                        collate_fn=collate)
-    store: np.memmap | None = None
+    loader = DataLoader(SegmentSet(rows, sample, preload=sample == "train200"), batch_size=batch_size,
+                        num_workers=workers, collate_fn=collate)
+    stores: dict[str, np.memmap] = {}
     ids: list[str] = []
     started = time.time()
     for batch in loader:
-        pooled = encoder(batch.waves).to(torch.float16).cpu().numpy()
-        if store is None:
-            store = np.lib.format.open_memmap(out_dir / f"{sample}.npy", mode="w+", dtype=np.float16,
-                                              shape=(len(rows), *pooled.shape[1:]))
-        store[len(ids):len(ids) + len(batch.ids)] = pooled
+        for backbone, encoder in encoders.items():
+            pooled = encoder(batch.waves).to(torch.float16).cpu().numpy()
+            if backbone not in stores:
+                (RUNS / backbone).mkdir(parents=True, exist_ok=True)
+                stores[backbone] = np.lib.format.open_memmap(RUNS / backbone / f"{sample}.npy", mode="w+",
+                                                             dtype=np.float16, shape=(len(rows), *pooled.shape[1:]))
+            stores[backbone][len(ids):len(ids) + len(batch.ids)] = pooled
         ids.extend(batch.ids)
         if len(ids) % (batch_size * 200) < batch_size:
-            rate = len(ids) / (time.time() - started)
-            print(f"[{backbone}/{sample}] {len(ids)}/{len(rows)} {rate:.0f}/s", flush=True)
-    if store is not None:
+            print(f"[{sample}] {len(ids)}/{len(rows)} {len(ids) / (time.time() - started):.0f}/s", flush=True)
+    for backbone, store in stores.items():
         store.flush()
-    (out_dir / f"{sample}.ids.json").write_text(json.dumps(ids), encoding="utf-8")
-    print(f"[{backbone}/{sample}] done {len(ids)} in {time.time() - started:.0f}s", flush=True)
-    return out_dir / f"{sample}.npy"
+        (RUNS / backbone / f"{sample}.ids.json").write_text(json.dumps(ids), encoding="utf-8")
+    print(f"[{sample}] done {len(ids)} in {time.time() - started:.0f}s", flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backbone", choices=sorted(MODEL_IDS), required=True)
+    parser.add_argument("--backbones", nargs="+", choices=sorted(MODEL_IDS), default=sorted(MODEL_IDS))
     parser.add_argument("--samples", nargs="+", default=["dev", "calib_a", "train200", "test"])
-    parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
+    device = torch.device("cuda")
+    encoders = {backbone: make_encoder(backbone, device) for backbone in args.backbones}
     for sample in args.samples:
-        extract(args.backbone, sample, args.batch_size, args.workers)
+        extract(encoders, sample, args.batch_size, args.workers)
 
 
 if __name__ == "__main__":

@@ -6,8 +6,6 @@ from app.domain.emotion import (
     AskState,
     Cue,
     ProductCategory,
-    TextSentiment,
-    detect_mismatch,
     map_label,
     should_ask,
 )
@@ -74,22 +72,3 @@ def test_no_ask_for_rejected_category() -> None:
 
 def test_no_ask_when_all_conditions_fail() -> None:
     assert not should_ask(Cue("fearful", 0.2, 1), AskState(0, False, True))
-
-
-def test_mismatch_ok_text_sad_voice() -> None:
-    result = detect_mismatch(Cue("sad", 0.8, 1), TextSentiment(0.6))  # "괜찮아" + 슬픔
-    assert result is not None and result.voice_category is P.LOW
-
-
-def test_mismatch_angry_voice() -> None:
-    result = detect_mismatch(Cue("angry", 0.8, 1), TextSentiment(0.5))
-    assert result is not None and result.voice_category is P.FRUSTRATED
-
-
-def test_no_mismatch_when_text_negative() -> None:
-    assert detect_mismatch(Cue("sad", 0.8, 1), TextSentiment(-0.5)) is None
-
-
-def test_no_mismatch_low_score_or_happy_voice() -> None:
-    assert detect_mismatch(Cue("sad", 0.3, 1), TextSentiment(0.6)) is None
-    assert detect_mismatch(Cue("happy", 0.9, 1), TextSentiment(0.6)) is None

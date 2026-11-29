@@ -17,8 +17,6 @@ import yaml
 
 RULES_PATH = Path(__file__).with_name("rules.yaml")
 
-# v1 불일치 키. emotion.detect_mismatch 전용이라 Rules 최상위에 남긴다(M9로 바뀌면 지움).
-V1_MISMATCH_KEYS = frozenset({"mismatch_text_polarity_min", "mismatch_voice_categories"})
 MISMATCH_PREFIX = "mismatch_"
 
 
@@ -105,8 +103,6 @@ class Rules:
     affect_ttl_days: int
     label_scheme: str
     label_map: dict[str, str | None]
-    mismatch_text_polarity_min: float
-    mismatch_voice_categories: tuple[str, ...]
     crisis_l2_text_points: float
     crisis_l2_voice_points: float
     crisis_l2_notice_every: float
@@ -118,12 +114,12 @@ class Rules:
 
 
 def is_m9_key(key: str) -> bool:
-    """M9 v1.2 키인가(v1 불일치 키는 제외)."""
-    return key.startswith(MISMATCH_PREFIX) and key not in V1_MISMATCH_KEYS
+    """M9 v1.2 키인가."""
+    return key.startswith(MISMATCH_PREFIX)
 
 
 def parse_mismatch(raw: Mapping[str, Any]) -> MismatchRules:
-    """`mismatch_*` 키(v1 제외)를 MismatchRules로. 키가 빠지거나 남으면 TypeError."""
+    """`mismatch_*` 키를 MismatchRules로. 키가 빠지거나 남으면 TypeError."""
     values = {key.removeprefix(MISMATCH_PREFIX): value for key, value in raw.items() if is_m9_key(key)}
     return MismatchRules(
         **{
@@ -144,7 +140,6 @@ def parse_rules(raw: dict[str, Any]) -> Rules:
     return Rules(
         **{
             **top_level,
-            "mismatch_voice_categories": tuple(raw["mismatch_voice_categories"]),
             "crisis_keywords": tuple(raw["crisis_keywords"]),
             "mismatch": parse_mismatch(raw),
         }

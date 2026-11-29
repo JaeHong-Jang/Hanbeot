@@ -24,7 +24,9 @@ def build_pipeline(session: SessionContext) -> list[str]:
     transport.input
      → vad_turn (Silero VAD + Smart Turn v3, 발화 종료 시각 기록)
      → stt_rtzr (partial → MemoryPrefetch)
-     → [ser_emotion2vec, prosody]  (민감정보 S 동의 시에만)
+     → [ser_lora | ser_emotion2vec, prosody, affect_judge]  (민감정보 S 동의 시에만)
+        ser_lora = Whisper-large-v3 + LoRA(E001, 설정 ser_backend="lora" 기본), emotion2vec는 예비
+        affect_judge = M8 맥락 → M9 불일치 → 행동 표(v1 detect_mismatch 대체, 2026-11-30)
      → keyword_gate (위험 키워드 → 즉시 안전 스크립트)
      → context_builder (모드 + 기억 블록 + 음성 단서)
      → llm_claude (첫 줄 위험 태그)
@@ -36,11 +38,16 @@ def build_pipeline(session: SessionContext) -> list[str]:
     features = allowed_features(session.consent)
     names = ["vad_turn", "stt_rtzr"]
     if Feature.SER in features:
-        names += ["ser_emotion2vec", "prosody"]
+        names += [ser_processor_name(), "prosody", "affect_judge"]
     names += ["keyword_gate", "context_builder", "llm_claude", "risk_tag_parser", "tts_typecast"]
     if get_settings().voice_enabled:
         _wire_pipecat(names)
     return names
+
+
+def ser_processor_name() -> str:
+    """설정의 SER 백엔드 → 프로세서 이름."""
+    return "ser_lora" if get_settings().ser_backend == "lora" else "ser_emotion2vec"
 
 
 def _wire_pipecat(names: list[str]) -> None:

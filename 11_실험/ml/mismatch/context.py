@@ -8,7 +8,10 @@
 단계:
   features : 문맥 구간 텍스트·SER 확률 계산 → OUT/context_feats.npz (GPU, 원본 wav 읽기)
   train    : GRU 학습 → fit/test 표에 hidden_neg(full), hidden_neg_text 추가
-사용: python -m mismatch.context --stage features ; python -m mismatch.context --stage train
+  export   : fit 전체로 학습한 full GRU 무게 → runs/mismatch/context_gru.json (API `domain/context_model.py`가 읽음)
+             + 검증용 고정값 → API tests/fixtures/context_gru_cases.json. 134로 학습한 무게는 git에 넣지 않으므로
+               (NIA 질의 ③ 가중치 공개 대기) 고정값은 무작위 초기화 GRU + 합성 입력으로 만든다
+사용: python -m mismatch.context --stage features|train|export
 """
 
 from __future__ import annotations
@@ -184,15 +187,63 @@ def train_context() -> None:
     print(json.dumps(report, ensure_ascii=False), flush=True)
 
 
+def export_gru() -> None:
+    """fit 전체로 full GRU를 학습해 무게를 JSON으로(runs, git 제외). 검증 고정값은 무작위 GRU로 따로 만든다."""
+    from mismatch.build import REPO
+
+    feats = dict(np.load(OUT / "context_feats.npz"))
+    fit_rows = read_table("fit")
+    x_fit, _ = sequences(fit_rows, feats)
+    y_fit = torch.tensor([r["neg"] for r in fit_rows], dtype=torch.float32)
+    model = train_gru(x_fit, y_fit)
+    runs = REPO / "11_실험" / "runs" / "mismatch"
+    runs.mkdir(parents=True, exist_ok=True)
+    (runs / "context_gru.json").write_text(json.dumps(gru_spec(model)), encoding="utf-8")
+    torch.manual_seed(7)
+    probe = ContextGru(FEATS).eval()  # 무작위 초기화: 134 정보 없음
+    rng = np.random.default_rng(7)
+    cases = []
+    for length in (0, 1, 4, 10, 10):
+        x = np.zeros((1, WINDOW, FEATS), dtype=np.float32)
+        steps = rng.dirichlet(np.ones(3), size=(length, 2)).reshape(length, 6) if length else np.zeros((0, 6))
+        for t in range(length):
+            x[0, WINDOW - length + t, :6] = steps[t]
+            x[0, WINDOW - length + t, 6] = float(rng.integers(0, 2))
+            x[0, WINDOW - length + t, 7] = math.log1p(float(rng.uniform(0.5, 10)))
+        x = x.round(6)
+        cases.append({"x": x[0, WINDOW - length:].tolist(), "L": float(predict_l(probe, torch.from_numpy(x))[0])})
+    fixture = REPO / "10_구현" / "apps" / "api" / "tests" / "fixtures" / "context_gru_cases.json"
+    fixture.parent.mkdir(parents=True, exist_ok=True)
+    fixture.write_text(json.dumps({"model": gru_spec(probe), "cases": cases}), encoding="utf-8")
+    print(f"exported GRU (hidden {model.gru.hidden_size}) + {len(cases)} random-model cases", flush=True)
+
+
+def gru_spec(model: ContextGru) -> dict:
+    """GRU 무게 + 입력 규약 → JSON 사전."""
+    state = {k: v.detach().numpy().round(8).tolist() for k, v in model.state_dict().items()}
+    return {
+        "window": WINDOW, "hidden": model.gru.hidden_size, "inputs": FEATS,
+        "features": ["text_neg", "text_neu", "text_pos", "ser_neg", "ser_neu", "ser_pos", "same_speaker",
+                     "log1p_duration"],
+        "padding": "front zeros to window; steps oldest→newest; SER zeros when turn < 1.5s",
+        "gate_order": "r,z,n (torch.nn.GRU)",
+        "weight_ih": state["gru.weight_ih_l0"], "weight_hh": state["gru.weight_hh_l0"],
+        "bias_ih": state["gru.bias_ih_l0"], "bias_hh": state["gru.bias_hh_l0"],
+        "out_weight": state["out.weight"][0], "out_bias": state["out.bias"][0],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=["features", "train"], required=True)
+    parser.add_argument("--stage", choices=["features", "train", "export"], required=True)
     parser.add_argument("--ser", default="whisper_lora_r32")
     args = parser.parse_args()
     if args.stage == "features":
         build_features(args.ser)
-    else:
+    elif args.stage == "train":
         train_context()
+    else:
+        export_gru()
 
 
 if __name__ == "__main__":

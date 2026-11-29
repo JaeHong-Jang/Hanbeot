@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass, field
+
+from app.services.base import SerProbs
 
 
 class FakeLLM:
@@ -45,3 +47,28 @@ class FakeStorage:
     async def search_memories(self, user_id: str, query: str, top_k: int) -> list[str]:
         found = [t for (u, s, t) in self.memories.values() if u == user_id and s == "approved"]
         return found[:top_k]
+
+
+@dataclass
+class FakeSER:
+    """고정 확률을 돌려주는 SER. probs가 None이면 '모델 없음'."""
+
+    probs: SerProbs | None = None
+    calls: int = 0
+
+    def available(self) -> bool:
+        return self.probs is not None
+
+    def predict(self, wave: Sequence[float]) -> SerProbs | None:
+        self.calls += 1
+        return self.probs
+
+
+@dataclass
+class FakeTextAffect:
+    """문장 → 고정 부정 확률. 사전에 없으면 None."""
+
+    table: dict[str, float] = field(default_factory=dict)
+
+    def p_neg(self, text: str) -> float | None:
+        return self.table.get(text)
