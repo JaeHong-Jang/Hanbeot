@@ -119,6 +119,8 @@ crisis_keywords:
 crisis_combine_rule: text_only   # text_only | max
 # 독립 위기 분류기(M15, services/crisis_classifier.py): 위험 0~3 확률 → 단계. 임시 운영 기준.
 # P(3) ≥ l1_min → L1(Claude 전 고정 스크립트), P(2)+P(3) ≥ l2_min → L2 누적. 놓침이 더 위험해 낮게 둔다.
-# 값은 11_실험/ml/crisis/llm_classifier.py 평가(합성 초안 세트, 전문가 검토 전)로 다시 정한다.
-crisis_classifier_l1_min: 0.5
-crisis_classifier_l2_min: 0.3
+# 값은 11_실험/ml/crisis/llm_classifier.py 평가(합성 초안 205턴, 전문가 검토 전, E003)로 정했다.
+# l2_min 0.2: 위기 재현율 98.3%(하한 94.9%), 대조 오탐 9.3%. 0.3이면 "약 서른 알 → 졸려"(위험 3)를 놓침.
+# l1_min 0.3: 위험 3의 83%가 즉시 L1, 비위기 L1 오판 1건. 나머지 위험 3도 L2로는 잡힘.
+crisis_classifier_l1_min: 0.3
+crisis_classifier_l2_min: 0.2
