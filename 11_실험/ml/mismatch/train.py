@@ -192,15 +192,20 @@ def subsets(rows: list[dict[str, Any]]) -> dict[str, np.ndarray]:
 def main() -> None:
     rules = yaml.safe_load(RULES.read_text(encoding="utf-8"))
     fit_rows, test_rows = read_table("fit"), read_table("test")
+    learned, no_voice = fit(fit_rows, voice=True), fit(fit_rows, voice=False)
     models: dict[str, Callable[[dict[str, Any]], float]] = {
         "start": scorer(None, True, rules),
-        "learned": scorer(fit(fit_rows, voice=True), True, rules),
-        "no_voice": scorer(fit(fit_rows, voice=False), False, rules),
+        "learned": scorer(learned, True, rules),
+        "no_voice": scorer(no_voice, False, rules),
     }
     y_fit = np.array([r["neg"] for r in fit_rows])
     y_test = np.array([r["neg"] for r in test_rows])
     adult_fit = subsets(fit_rows)["adult"]
-    report: dict[str, Any] = {"n_fit": len(fit_rows), "n_test": len(test_rows), "models": {}}
+    report: dict[str, Any] = {"n_fit": len(fit_rows), "n_test": len(test_rows), "models": {}, "weights": {
+        "learned_long[vli,p_ser,ctx_neg,body,vli*ctx,b]": np.round(learned.long_w, 4).tolist(),
+        "learned_short[vli_short,ctx_neg,body,vli_short*ctx,b]": np.round(learned.short_w, 4).tolist(),
+        "no_voice_long[ctx_neg,body,b]": np.round(no_voice.long_w, 4).tolist(),
+    }}
     scores_test: dict[str, np.ndarray] = {}
     taus: dict[str, float] = {}
     for name, score in models.items():

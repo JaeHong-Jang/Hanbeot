@@ -60,8 +60,11 @@ def build(sample: str, rows: list[dict[str, Any]], threads: int) -> None:
 class CachedAudio:
     """캐시에서 행 번호로 float32 파형을 꺼낸다."""
 
-    def __init__(self, sample: str) -> None:
-        self.data = np.load(CACHE / f"{sample}.int16.npy", mmap_mode="r")
+    def __init__(self, sample: str, in_memory: bool = False) -> None:
+        """in_memory=True면 통째로 RAM에 올린다. WSL이 페이지 캐시를 비우고 디스크가 느려서(5~15MB/s)
+        학습 표본은 프로세스 메모리에 두고 DataLoader 워커가 fork로 함께 쓴다."""
+        mapped = np.load(CACHE / f"{sample}.int16.npy", mmap_mode="r")
+        self.data = np.array(mapped) if in_memory else mapped
         self.index = np.load(CACHE / f"{sample}.index.npy")
 
     def __getitem__(self, row: int) -> NDArray[np.float32]:

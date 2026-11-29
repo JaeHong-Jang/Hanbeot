@@ -133,7 +133,7 @@ def main() -> None:
         {"params": [p for p in encoder.parameters() if p.requires_grad], "lr": args.lr},
         {"params": head.parameters(), "lr": args.head_lr},
     ], weight_decay=1e-2)
-    loader = DataLoader(SegmentSet(train_rows, "train200"), batch_size=args.batch, shuffle=True,
+    loader = DataLoader(SegmentSet(train_rows, "train200", preload=True), batch_size=args.batch, shuffle=True,
                         num_workers=args.workers,
                         collate_fn=collate, drop_last=True, persistent_workers=True)
     total_steps = args.epochs * len(loader) // args.accum
@@ -143,7 +143,9 @@ def main() -> None:
     eval_every = max(len(loader) // args.evals_per_epoch, 1)
     dev_split = Split(x=torch.empty(0), y=labels_of(dev_rows), rows=dev_rows)
     best_ua, history, step = -1.0, [], 0
+    print(json.dumps({"loaded_minutes": round((time.time() - started) / 60, 1)}), flush=True)
     for epoch in range(args.epochs):
+        epoch_started = time.time()
         for index, part in enumerate(loader, start=1):
             encoder.train()
             head.train()
@@ -159,6 +161,10 @@ def main() -> None:
                 sched.step()
                 optim.zero_grad()
                 step += 1
+            if index % 200 == 0:
+                rate = index * args.batch / (time.time() - epoch_started)
+                print(json.dumps({"epoch": epoch, "batch": index, "of": len(loader), "seg_per_s": round(rate, 1),
+                                  "loss": round(float(loss) * args.accum, 4)}), flush=True)
             if index % eval_every == 0:
                 dev_probs = predict(encoder, head, extractor, dev_rows, device, sample="dev")
                 score = report_split(dev_probs, dev_split)["UA"]

@@ -49,10 +49,12 @@ class Batch(NamedTuple):
 class SegmentSet(Dataset[tuple[str, np.ndarray]]):
     """표본 구간. sample 캐시(ser.cache)가 있으면 거기서, 없으면 원본 wav에서 읽는다."""
 
-    def __init__(self, rows: Sequence[dict[str, Any]], sample: str | None = None) -> None:
+    def __init__(self, rows: Sequence[dict[str, Any]], sample: str | None = None, preload: bool = False) -> None:
         self.rows = rows
         self.sample = sample if sample is not None and cache.exists(sample) else None
         self.audio: cache.CachedAudio | None = None
+        if self.sample is not None and preload:  # 워커 fork 전에 RAM에 올려 공유
+            self.audio = cache.CachedAudio(self.sample, in_memory=True)
 
     def __len__(self) -> int:
         return len(self.rows)
