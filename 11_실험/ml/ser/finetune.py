@@ -25,6 +25,7 @@ from torch.utils.data import DataLoader
 from ser.audio import SAMPLE_RATE
 from ser.embed import MAX_SEC, MODEL_IDS, Batch, SegmentSet, collate, read_rows
 from ser.probe import LABELS, Split, class_weights, report_split
+from ser.protocols import SEVEN
 
 OUT = Path(__file__).resolve().parents[2] / "runs" / "finetune"
 POSITIONS = int(MAX_SEC * 50)
@@ -44,17 +45,30 @@ class AttentivePool(nn.Module):
 class SerHead(nn.Module):
     """층 가중합 → 어텐티브 풀링 → 2층 MLP."""
 
-    def __init__(self, layers: int, dim: int, hidden: int = 256, dropout: float = 0.2) -> None:
+    def __init__(self, layers: int, dim: int, hidden: int = 256, dropout: float = 0.2, aux_classes: int = 0) -> None:
         super().__init__()
         self.layer_logits = nn.Parameter(torch.zeros(layers))
         self.norm = nn.LayerNorm(dim)
         self.pool = AttentivePool(dim)
         self.mlp = nn.Sequential(nn.Linear(dim, hidden), nn.GELU(), nn.Dropout(dropout), nn.Linear(hidden, len(LABELS)))
+        self.aux = nn.Linear(dim, aux_classes) if aux_classes else None  # 보조 과제(7감정). 저장 때 뺀다
 
-    def forward(self, hidden_states: tuple[torch.Tensor, ...], mask: torch.Tensor) -> torch.Tensor:
+    def pooled(self, hidden_states: tuple[torch.Tensor, ...], mask: torch.Tensor) -> torch.Tensor:
         weights = torch.softmax(self.layer_logits, dim=0)
         mixed = sum(w * h for w, h in zip(weights, hidden_states, strict=True))
-        return self.mlp(self.pool(self.norm(mixed.float()), mask))
+        return self.pool(self.norm(mixed.float()), mask)
+
+    def forward(self, hidden_states: tuple[torch.Tensor, ...], mask: torch.Tensor) -> torch.Tensor:
+        return self.mlp(self.pooled(hidden_states, mask))
+
+    def forward_both(self, hidden_states: tuple[torch.Tensor, ...], mask: torch.Tensor
+                     ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        pooled = self.pooled(hidden_states, mask)
+        return self.mlp(pooled), (self.aux(pooled) if self.aux is not None else None)
+
+    def main_state(self) -> dict[str, torch.Tensor]:
+        """앱(services/ser_lora.py)이 읽는 키만. 보조 머리는 뺀다."""
+        return {k: v for k, v in self.state_dict().items() if not k.startswith("aux.")}
 
 
 def load_encoder(rank: int) -> tuple[Any, Any]:
@@ -117,6 +131,10 @@ def main() -> None:
     parser.add_argument("--head-lr", type=float, default=1e-3)
     parser.add_argument("--evals-per-epoch", type=int, default=4)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--train-sample", default="train200", help="train200 | train1000 …")
+    parser.add_argument("--aux7-weight", type=float, default=0.0, help="7감정 보조 과제 손실 무게(0 = 끔)")
+    parser.add_argument("--preload", choices=["auto", "yes", "no"], default="auto",
+                        help="학습 음성 캐시를 RAM에 올림. auto = train200만(train1000은 약 110GB라 SSD에서 읽음)")
     args = parser.parse_args()
     torch.manual_seed(134)
     device = torch.device("cuda")
@@ -125,21 +143,27 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     extractor, encoder = load_encoder(args.rank)
     encoder.to(device)
-    head = SerHead(encoder.config.encoder_layers + 1, encoder.config.d_model).to(device)
-    train_rows, dev_rows = read_rows("train200"), read_rows("dev")
+    head = SerHead(encoder.config.encoder_layers + 1, encoder.config.d_model,
+                   aux_classes=len(SEVEN) if args.aux7_weight > 0 else 0).to(device)
+    train_rows, dev_rows = read_rows(args.train_sample), read_rows("dev")
+    preload = args.preload == "yes" or (args.preload == "auto" and args.train_sample == "train200")
     y_train = labels_of(train_rows)
     loss_fn = nn.CrossEntropyLoss(weight=class_weights(y_train).to(device), label_smoothing=0.1)
     optim = torch.optim.AdamW([
         {"params": [p for p in encoder.parameters() if p.requires_grad], "lr": args.lr},
         {"params": head.parameters(), "lr": args.head_lr},
     ], weight_decay=1e-2)
-    loader = DataLoader(SegmentSet(train_rows, "train200", preload=True), batch_size=args.batch, shuffle=True,
+    loader = DataLoader(SegmentSet(train_rows, args.train_sample, preload=preload), batch_size=args.batch,
+                        shuffle=True,
                         num_workers=args.workers,
                         collate_fn=collate, drop_last=True, persistent_workers=True)
     total_steps = args.epochs * len(loader) // args.accum
     sched = torch.optim.lr_scheduler.OneCycleLR(optim, max_lr=[args.lr, args.head_lr], total_steps=total_steps,
                                                 pct_start=0.05)
     label_of = {row["id"]: LABELS.index(row["label"]) for row in train_rows}
+    label7_of = {row["id"]: SEVEN.index(row["label7"]) for row in train_rows}
+    aux_weights = class_weights(torch.tensor(list(label7_of.values())), len(SEVEN)).to(device)
+    aux_loss_fn = nn.CrossEntropyLoss(weight=aux_weights, label_smoothing=0.1)
     eval_every = max(len(loader) // args.evals_per_epoch, 1)
     dev_split = Split(x=torch.empty(0), y=labels_of(dev_rows), rows=dev_rows)
     best_ua, history, step = -1.0, [], 0
@@ -152,8 +176,13 @@ def main() -> None:
             feats, mask = features(extractor, part, device)
             target = torch.tensor([label_of[seg_id] for seg_id in part.ids], device=device)
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                logits = forward(encoder, head, feats, mask)
-            loss = loss_fn(logits.float(), target) / args.accum
+                main_logits, aux_logits = head.forward_both(
+                    encoder(input_features=feats, output_hidden_states=True).hidden_states, mask)
+            loss = loss_fn(main_logits.float(), target)
+            if aux_logits is not None:
+                target7 = torch.tensor([label7_of[seg_id] for seg_id in part.ids], device=device)
+                loss = loss + args.aux7_weight * aux_loss_fn(aux_logits.float(), target7)
+            loss = loss / args.accum
             loss.backward()
             if index % args.accum == 0:
                 torch.nn.utils.clip_grad_norm_(list(encoder.parameters()) + list(head.parameters()), 1.0)
@@ -174,12 +203,12 @@ def main() -> None:
                 if score > best_ua:
                     best_ua = score
                     encoder.save_pretrained(out / "adapter")
-                    torch.save(head.state_dict(), out / "head.pt")
+                    torch.save(head.main_state(), out / "head.pt")
     from peft import PeftModel
 
     _, base = load_encoder(args.rank)
     encoder = PeftModel.from_pretrained(base.get_base_model(), out / "adapter").to(device)
-    head.load_state_dict(torch.load(out / "head.pt"))
+    head.load_state_dict(torch.load(out / "head.pt"), strict=False)  # 보조 머리는 저장하지 않았다
     report: dict[str, Any] = {"name": args.name, "args": vars(args), "history": history}
     for sample in ("dev", "calib_a", "test"):
         rows = dev_rows if sample == "dev" else read_rows(sample)

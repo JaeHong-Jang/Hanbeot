@@ -2,6 +2,7 @@
 
 표본:
   train200 : train 3~10초 구간에서 성인·청소년 시간 비율대로 무작위 200시간
+             (--train-hours 1000 → train1000만 만든다. 같은 seed의 섞은 순서 앞부분이라 train200을 포함한다)
   dev      : dev 3초 이상에서 성인 4,000 + 청소년 2,000
   calib_a  : calib 중 calib_a 화자(온도 보정·보류용), 3초 이상에서 성인 6,000 + 청소년 4,000
   test     : test 3초 이상 전부(합격 판정은 여기서 한 번)
@@ -78,7 +79,7 @@ def build_samples(rows: Iterable[dict[str, Any]], calib_half: Mapping[str, str],
     rng = random.Random(seed)
     share = hours_share(pools["train"])
     samples = {
-        "train200": [row for ds in sorted(pools["train"]) for row in
+        f"train{int(train_hours)}": [row for ds in sorted(pools["train"]) for row in
                      take_hours(pools["train"][ds], train_hours * share[ds], rng)],
         "test": [row for ds in sorted(pools["test"]) for row in pools["test"][ds]],
     }
@@ -114,10 +115,14 @@ def main() -> None:
     out = V2 / "samples"
     out.mkdir(exist_ok=True)
     report = {}
+    train_name = f"train{int(args.train_hours)}"
+    if train_name != "train200":  # 평가 표본은 train200 때 만든 것을 그대로 둔다(난수 순서가 달라지므로)
+        samples = {train_name: samples[train_name]}
     for name, rows in samples.items():
         write_jsonl_gz(out / f"{name}.jsonl.gz", rows)
         report[name] = summarize(rows)
-    (out / "sample_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    report_path = out / ("sample_report.json" if train_name == "train200" else f"sample_report_{train_name}.json")
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
