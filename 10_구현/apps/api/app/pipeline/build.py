@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
 
 from app.config import get_settings
 from app.domain.consent import Consent, Feature, allowed_features
 from app.domain.modes import Mode
+
+if TYPE_CHECKING:
+    from app.pipeline.turn import TurnDeps
 
 
 @dataclass(frozen=True)
@@ -51,9 +55,47 @@ def ser_processor_name() -> str:
 
 
 def _wire_pipecat(names: list[str]) -> None:
-    """실제 Pipecat 연결. pipecat 미설치면 건너뛴다 (TODO)."""
+    """Pipecat 설치 확인. 실제 조립은 `make_turn_processor`(전송·VAD·STT는 실행부가 앞뒤에 붙인다)."""
     try:
         import pipecat  # noqa: F401
     except ImportError:
         return
-    # TODO: names에 대응하는 FrameProcessor를 만들어 Pipeline(...)에 넣는다.
+
+
+def make_turn_deps(session: SessionContext) -> TurnDeps:
+    """설정으로 실제 어댑터를 만든다. S 동의가 없으면 SER·감정 판단을 끈다(Feature.SER)."""
+    from pathlib import Path
+
+    from app.pipeline.processors.ser_lora import SerLora
+    from app.pipeline.turn import TurnDeps
+    from app.services.claude import default_claude
+    from app.services.context_model import load_context_weights
+    from app.services.crisis_classifier import default_crisis_classifier
+    from app.services.ser_lora import default_ser_client
+    from app.services.text_affect import default_text_affect
+    from app.services.typecast import default_typecast
+
+    settings = get_settings()
+    sensitive = Feature.SER in allowed_features(session.consent)
+    return TurnDeps(
+        llm=default_claude(),
+        tts=default_typecast(),
+        text_affect=default_text_affect(),
+        crisis=default_crisis_classifier(),
+        ser=SerLora(default_ser_client()) if sensitive else None,
+        gru=load_context_weights(settings.context_gru_path) if sensitive else None,
+        system_template=Path(settings.system_prompt_path).read_text(encoding="utf-8"),
+    )
+
+
+def make_turn_processor(session: SessionContext) -> Any:
+    """voice_enabled일 때 Pipecat 프로세서(HanbeotTurnProcessor) 하나를 만든다."""
+    from app.domain.checkin import CheckinState
+    from app.pipeline.pipecat_turn import HanbeotTurnProcessor
+    from app.pipeline.turn import SessionMemory, TurnRunner
+
+    sensitive = Feature.SER in allowed_features(session.consent)
+    memory = SessionMemory(mode=session.mode, checkin=CheckinState(
+        turns_since_last_confirm=99, confirms_in_last_10=0, session_denials=0, sensitive_consent=sensitive,
+        in_safe_mode=False))
+    return HanbeotTurnProcessor(TurnRunner(make_turn_deps(session)), memory)

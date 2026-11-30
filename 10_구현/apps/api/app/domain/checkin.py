@@ -10,7 +10,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from typing import NamedTuple
 
@@ -104,6 +104,15 @@ def suppress(action: CheckinAction, state: CheckinState, rules: Rules | None = N
     if action is CheckinAction.CONFIRM and (too_soon or over_limit):
         return CheckinAction.LEAVE_DOOR
     return action
+
+
+def after_turn(state: CheckinState, action: CheckinAction | None) -> CheckinState:
+    """턴을 마친 뒤 억제 상태 갱신. 10턴 창은 근사: 마지막 확인에서 10턴이 지나면 횟수를 0으로."""
+    if action is CheckinAction.CONFIRM:
+        return replace(state, turns_since_last_confirm=0, confirms_in_last_10=state.confirms_in_last_10 + 1)
+    since = state.turns_since_last_confirm + 1
+    confirms = 0 if since >= 10 else state.confirms_in_last_10
+    return replace(state, turns_since_last_confirm=since, confirms_in_last_10=confirms)
 
 
 def clamp(value: float, limit: float) -> float:

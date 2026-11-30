@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass, field
 
-from app.services.base import SerProbs
+from app.domain.voice_style import VoiceStyle
+from app.services.base import RiskProbs, SerProbs, TextProbs
 
 
 class FakeLLM:
@@ -26,8 +27,15 @@ class FakeSTT:
             yield text
 
 
+@dataclass
 class FakeTTS:
-    async def synthesize(self, sentence: str, previous_text: str = "", next_text: str = "") -> bytes:
+    """문장을 그대로 바이트로. 받은 스타일을 기록한다."""
+
+    styles: list[VoiceStyle | None] = field(default_factory=list)
+
+    async def synthesize(self, sentence: str, style: VoiceStyle | None = None, previous_text: str = "",
+                         next_text: str = "") -> bytes:
+        self.styles.append(style)
         return sentence.encode("utf-8")
 
 
@@ -72,3 +80,17 @@ class FakeTextAffect:
 
     def p_neg(self, text: str) -> float | None:
         return self.table.get(text)
+
+    def probs(self, text: str) -> TextProbs | None:
+        p_neg = self.table.get(text)
+        return None if p_neg is None else TextProbs(neg=p_neg, neu=0.0, pos=1.0 - p_neg)
+
+
+@dataclass
+class FakeCrisis:
+    """고정 위험 확률. probs가 None이면 '분류기 없음'."""
+
+    probs: RiskProbs | None = None
+
+    def classify(self, context: Sequence[str], text: str) -> RiskProbs | None:
+        return self.probs

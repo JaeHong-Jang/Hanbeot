@@ -124,3 +124,14 @@ crisis_combine_rule: text_only   # text_only | max
 # l1_min 0.3: 위험 3의 83%가 즉시 L1, 비위기 L1 오판 1건. 나머지 위험 3도 L2로는 잡힘.
 crisis_classifier_l1_min: 0.3
 crisis_classifier_l2_min: 0.2
+
+# M13 목소리 스타일(파이프라인 설계 §5.2, 설계값). 2주 청취 실험(G-음성·G2+)으로 다시 정한다.
+# 위로 첫마디는 조금 느리게(tempo 0.9, 의사 말 속도 −16% 근거, D §3). 위기는 neutral 고정.
+voice_styles:
+  gentle_low: {intensity: 0.7, tempo: 0.9}
+  warm: {intensity: 0.8, tempo: 1.0}
+  calm: {intensity: 0.6, tempo: 0.95}
+  bright: {intensity: 0.9, tempo: 1.02}
+  neutral: {intensity: 0.5, tempo: 0.9}
+# 이보다 SER 최대 확률이 낮으면 Claude 태그를 무시하고 warm(§5.2 "확신이 낮으면 warm")
+voice_style_confidence_min: 0.6

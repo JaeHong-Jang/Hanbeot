@@ -34,15 +34,16 @@ class Split(NamedTuple):
 class LayerProbe(nn.Module):
     """층 가중합(softmax) → 선형 또는 2층 MLP."""
 
-    def __init__(self, layers: int, dim: int, head: str, hidden: int = 256, dropout: float = 0.2) -> None:
+    def __init__(self, layers: int, dim: int, head: str, hidden: int = 256, dropout: float = 0.2,
+                 n_classes: int = len(LABELS)) -> None:
         super().__init__()
         self.layer_logits = nn.Parameter(torch.zeros(layers))
         self.norm = nn.LayerNorm(dim)
         if head == "linear":
-            self.head: nn.Module = nn.Linear(dim, len(LABELS))
+            self.head: nn.Module = nn.Linear(dim, n_classes)
         else:
             self.head = nn.Sequential(nn.Linear(dim, hidden), nn.GELU(), nn.Dropout(dropout),
-                                      nn.Linear(hidden, len(LABELS)))
+                                      nn.Linear(hidden, n_classes))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         weights = torch.softmax(self.layer_logits, dim=0)
@@ -67,18 +68,19 @@ def predict(model: nn.Module, x: torch.Tensor, device: torch.device, batch: int 
     return torch.cat(probs).numpy()
 
 
-def class_weights(y: torch.Tensor) -> torch.Tensor:
-    counts = torch.bincount(y, minlength=len(LABELS)).float()
-    return counts.sum() / (len(LABELS) * counts)
+def class_weights(y: torch.Tensor, n_classes: int = len(LABELS)) -> torch.Tensor:
+    counts = torch.bincount(y, minlength=n_classes).float().clamp(min=1)
+    return counts.sum() / (n_classes * counts)
 
 
 def train(train_split: Split, dev: Split, head: str, device: torch.device, epochs: int = 12,
-          batch: int = 512, lr: float = 1e-3, seed: int = 134) -> tuple[nn.Module, list[float]]:
+          batch: int = 512, lr: float = 1e-3, seed: int = 134, n_classes: int = len(LABELS),
+          ) -> tuple[nn.Module, list[float]]:
     torch.manual_seed(seed)
     _, layers, dim = train_split.x.shape
-    model = LayerProbe(layers, dim, head).to(device)
+    model = LayerProbe(layers, dim, head, n_classes=n_classes).to(device)
     optim = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-2)
-    loss_fn = nn.CrossEntropyLoss(weight=class_weights(train_split.y).to(device), label_smoothing=0.1)
+    loss_fn = nn.CrossEntropyLoss(weight=class_weights(train_split.y, n_classes).to(device), label_smoothing=0.1)
     best_state, best_ua, history = None, -1.0, []
     dev_true = dev.y.numpy()
     for _ in range(epochs):

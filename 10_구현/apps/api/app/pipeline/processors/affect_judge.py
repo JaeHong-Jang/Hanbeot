@@ -1,6 +1,7 @@
 """턴 감정 판단: SER·텍스트 극성 어댑터를 부르고 domain `assess_turn`(M8 → M9 → 행동)에 넘긴다.
 
-v1 `emotion.detect_mismatch`를 대신한다(2026-11-30). 텍스트 극성(M6)이 없으면 판정하지 않는다(확인 질문 없음).
+v1 `emotion.detect_mismatch`를 대신한다(2026-11-30).
+텍스트 극성(M6, services/text_affect.py klue)이 없으면 판정하지 않는다.
 Pipecat 연결은 TODO — context_builder가 `judge` 결과의 action으로 `<affect>` 서술을 만든다(설계 §4.5).
 """
 

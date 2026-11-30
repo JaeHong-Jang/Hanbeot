@@ -30,6 +30,17 @@ class Settings(BaseSettings):
     # 독립 위기 분류기(M15): 로컬 LLM 4비트. 프롬프트는 실험과 같은 파일
     crisis_model_id: str = "Qwen/Qwen3.5-9B"
     crisis_prompt_path: str = str(REPO / "03_에이전트" / "prompts" / "crisis_classifier_v0.txt")
+    # M6 텍스트 극성: 11_실험 B1 klue/roberta-base(134 정답 전사로 학습). 무게는 git 밖
+    text_affect_dir: str = str(REPO / "11_실험" / "runs" / "probe" / "text_klue" / "model")
+    text_affect_device: str = "cpu"
+    # Claude(L4). 기본은 claude-opus-5-5, 음성 지연 때문에 effort low. 바꾸려면 .env
+    claude_model: str = "claude-opus-5-5"
+    claude_effort: str = "low"
+    system_prompt_path: str = str(REPO / "03_에이전트" / "prompts" / "system_v1.md")
+    # Typecast TTS(설계 §5.3). voice_id는 위로용으로 고른 목소리(tonedown·normal 지원)
+    typecast_base_url: str = "https://api.typecast.ai"
+    typecast_voice_id: str = ""
+    typecast_model: str = "ssfm-v31"
 
 
 @lru_cache(maxsize=1)

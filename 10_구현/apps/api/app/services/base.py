@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
+
+if TYPE_CHECKING:
+    from app.domain.voice_style import VoiceStyle
 
 
 class LLMClient(Protocol):
@@ -20,8 +23,9 @@ class STTClient(Protocol):
 
 
 class TTSClient(Protocol):
-    async def synthesize(self, sentence: str, previous_text: str = "", next_text: str = "") -> bytes:
-        """문장 하나 → 오디오 바이트."""
+    async def synthesize(self, sentence: str, style: VoiceStyle | None = None, previous_text: str = "",
+                         next_text: str = "") -> bytes:
+        """문장 하나 → 오디오 바이트(WAV). style = M13 결정(없으면 엔진 기본)."""
         ...
 
 
@@ -72,7 +76,20 @@ class SERClient(Protocol):
         ...
 
 
+@dataclass(frozen=True)
+class TextProbs:
+    """M6 텍스트 3극성 확률(neg, neu, pos)."""
+
+    neg: float
+    neu: float
+    pos: float
+
+
 class TextAffectClient(Protocol):
     def p_neg(self, text: str) -> float | None:
         """M6 텍스트 부정 확률. 없으면 None(→ 불일치 판정 안 함)."""
+        ...
+
+    def probs(self, text: str) -> TextProbs | None:
+        """3극성 확률(M8 직전 턴 특징용). 없으면 None."""
         ...

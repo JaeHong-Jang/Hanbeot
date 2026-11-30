@@ -112,6 +112,8 @@ class Rules:
     crisis_combine_rule: str
     crisis_classifier_l1_min: float
     crisis_classifier_l2_min: float
+    voice_styles: dict[str, dict[str, float]]
+    voice_style_confidence_min: float
     mismatch: MismatchRules
 
 
