@@ -8,10 +8,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 import yaml
 
@@ -57,6 +57,13 @@ class CombinerWeights:
     b: float
 
 
+class PopulationStat(NamedTuple):
+    """집단 기준 한 특징: 평균과 표준편차."""
+
+    mean: float
+    std: float
+
+
 @dataclass(frozen=True)
 class MismatchRules:
     """M9 v1.2 값. yaml의 `mismatch_` 접두어를 뗀 이름."""
@@ -89,6 +96,7 @@ class MismatchRules:
     minimizer_words: tuple[str, ...]
     body_complaint_words: tuple[str, ...]
     denial_phrases: tuple[str, ...]
+    population: Mapping[str, PopulationStat] = field(default_factory=dict)  # M5 집단 기준(평균, 표준편차)
 
 
 @dataclass(frozen=True)
@@ -134,6 +142,7 @@ def parse_mismatch(raw: Mapping[str, Any]) -> MismatchRules:
             "minimizer_words": tuple(values["minimizer_words"]),
             "body_complaint_words": tuple(values["body_complaint_words"]),
             "denial_phrases": tuple(values["denial_phrases"]),
+            "population": {name: PopulationStat(*stat) for name, stat in values.get("population", {}).items()},
         }
     )
 

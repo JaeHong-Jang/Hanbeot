@@ -16,10 +16,20 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-voice = ["pipecat-ai[silero]", "anthropic"]
+voice = ["pipecat-ai[silero,webrtc]", "anthropic", "praat-parselmouth", "websockets"]
+# 로컬 모델 추론(SER LoRA, 글 감정 klue, 위기 Qwen 4비트). torch는 아래 pytorch-cu132 색인에서만(11_실험/ml과 같음)
+models = ["torch>=2.15", "transformers", "peft", "accelerate", "bitsandbytes>=0.50.2"]
 
 [dependency-groups]
 dev = ["pytest", "pytest-asyncio", "ruff", "mypy", "types-PyYAML", "httpx"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]
@@ -42,6 +52,13 @@ ignore_missing_imports = true
 [[tool.mypy.overrides]]
 module = "app.domain.*"
 strict = true
+
+# 무거운 모델 라이브러리는 안으로 따라가지 않는다(models extra 설치 시 mypy가 수 분 걸림)
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*", "transformers", "transformers.*", "peft", "peft.*", "accelerate", "accelerate.*",
+          "bitsandbytes", "bitsandbytes.*", "parselmouth", "parselmouth.*", "aiortc", "aiortc.*"]
+follow_imports = "skip"
+follow_imports_for_stubs = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

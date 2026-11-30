@@ -3,7 +3,8 @@
 순서: 전사 → [위기 분류기(M15) + 키워드] → (S 동의 시) SER·M6·M8·M9·행동 표 → 프롬프트(system_v1)
      → Claude 스트림 → 머리 태그(위험·목소리) → 위기 상태 기계 → M13 스타일 → 문장 단위 TTS.
 - 위기 분류기 L1·키워드 양성은 Claude를 부르지 않고 고정 스크립트(설계서 5⑨). Claude 태그 L1은 생성문을 버린다.
-- 운율 z(M2·M5)는 아직 앱에서 뽑지 않는다(parselmouth 미탑재) → VLI 없이 SER·맥락·L로 판정(no VLI).
+- 운율(M2, parselmouth)은 S 동의 턴에서 뽑아 말투별 세션 기준선(M5) + 집단 기준으로 z를 낸다(domain/prosody_z).
+  응답 지연은 한벗 재생 끝 → 사용자 말 시작(pipecat_turn). parselmouth가 없으면 운율 없이 판정한다.
 - 사용자 발화 원문은 로그에 남기지 않는다.
 """
 
@@ -14,6 +15,7 @@ from dataclasses import dataclass, field, replace
 
 from app.domain import crisis as crisis_domain
 from app.domain.affect_turn import TurnAssessment
+from app.domain.baseline import LevelStats, Prosody, SpeechLevel
 from app.domain.checkin import CheckinAction, CheckinState, after_turn, confirm_threshold
 from app.domain.context_model import GruWeights, PastTurn
 from app.domain.crisis import Action, CrisisLevel, CrisisState, Signals
@@ -27,9 +29,11 @@ from app.domain.dialogue import (
     turn_acts,
 )
 from app.domain.modes import Mode
+from app.domain.prosody_z import TurnProsody, TurnZ, turn_z, updated_stats
 from app.domain.rules import get_rules
 from app.domain.voice_style import StyleTag, VoiceStyle, decide_style
 from app.pipeline.processors.affect_judge import AffectJudge, TurnHistory, TurnInput
+from app.pipeline.processors.prosody import extract as extract_prosody
 from app.pipeline.processors.ser_lora import SAMPLE_RATE, SerLora
 from app.services.base import CrisisClassifierClient, LLMClient, SerProbs, TextAffectClient, TTSClient
 
@@ -45,6 +49,7 @@ class UserTurn:
     wave: Sequence[float]
     text: str
     in_response_position: bool
+    response_delay: float | None = None  # 한벗 재생 끝 → 사용자 말 시작(초). 첫 턴·모름은 None
 
 
 @dataclass(frozen=True)
@@ -71,6 +76,8 @@ class SessionMemory:
     voice_mention_allowed: bool = False
     last_action: CheckinAction | None = None
     last_crisis_action: Action = Action.NONE
+    prosody_stats: dict[SpeechLevel, LevelStats] = field(default_factory=dict)  # 세션 한정(저장은 D21 동의 뒤)
+    turn_index: int = 0
 
 
 @dataclass(frozen=True)
@@ -114,6 +121,11 @@ class FixedSer:
         return self.probs
 
 
+def speech_level_enum(text: str) -> SpeechLevel:
+    """M4 간이판(dialogue.speech_level) → 기준선 말투."""
+    return SpeechLevel.JONDAEMAL if speech_level(text) == "존댓말" else SpeechLevel.BANMAL
+
+
 def keyword_hit(text: str) -> bool:
     return any(keyword in text for keyword in get_rules().crisis_keywords)
 
@@ -124,6 +136,7 @@ class TurnRunner:
     def __init__(self, deps: TurnDeps) -> None:
         self.deps = deps
         self._ser_probs: SerProbs | None = None  # 이번 턴 SER(한 번만 계산)
+        self._prosody: TurnProsody | None = None  # 이번 턴 운율 원값(판정 뒤 기준선 갱신)
 
     async def run(self, turn: UserTurn, memory: SessionMemory) -> AsyncIterator[SpokenChunk]:
         level = classifier_level(self.deps, memory, turn.text)
@@ -152,14 +165,30 @@ class TurnRunner:
     def _assess(self, turn: UserTurn, memory: SessionMemory, level: CrisisLevel | None) -> TurnAssessment | None:
         if self.deps.ser is None:
             return None
+        z = self._prosody_z(turn, memory)
         judge = AffectJudge(SerLora(FixedSer(self._ser_probs)), self.deps.text_affect, self.deps.gru)
         history = TurnHistory(recent_p_neg_text=memory.p_neg_history[-HISTORY_TURNS:],
                               past_turns=memory.past_turns[-HISTORY_TURNS:], previous_vli=[],
                               previous_negative_topics=memory.previous_negative_topics)
         turn_input = TurnInput(wave=turn.wave, text=turn.text, in_response_position=turn.in_response_position,
-                               prosody_z=None, short_z=None, z_f0=None, risk_level=risk_number(level))
+                               prosody_z=z.prosody_z, short_z=z.short_z, z_f0=z.z_f0,
+                               risk_level=risk_number(level))
         tau = confirm_threshold(0, 0.0)
         return judge.judge(turn_input, history, memory.checkin, tau, get_rules().mismatch.s_u_initial)
+
+    def _prosody_z(self, turn: UserTurn, memory: SessionMemory) -> TurnZ:
+        """운율 원값 → z(갱신 전 기준선). 운율을 못 뽑으면 모두 None."""
+        raw = extract_prosody(turn.wave, turn.text)
+        if raw is None:
+            self._prosody = None
+            return TurnZ(prosody_z=None, short_z=None, z_f0=None)
+        delay = turn.response_delay if turn.response_delay is not None else float("nan")
+        self._prosody = TurnProsody(
+            prosody=Prosody(response_delay=delay, pause_ratio=raw.pause_ratio, speech_rate=raw.speech_rate,
+                            loudness=raw.loudness, f0=raw.f0, f0_range=raw.f0_range, strain=raw.strain),
+            duration=raw.duration, final_lengthening=raw.final_lengthening)
+        return turn_z(self._prosody, speech_level_enum(turn.text), memory.prosody_stats, memory.turn_index,
+                      get_rules().mismatch)
 
     async def _reply(self, system: str, turn: UserTurn, memory: SessionMemory, level: CrisisLevel | None,
                      action: CheckinAction | None) -> AsyncIterator[SpokenChunk]:
@@ -234,6 +263,11 @@ class TurnRunner:
         if reply_probs is not None:
             memory.past_turns.append(PastTurn((reply_probs.neg, reply_probs.neu, reply_probs.pos), None, False,
                                               len(reply.replace(" ", "")) / SPEAKING_RATE))
+        if self._prosody is not None:
+            memory.prosody_stats = updated_stats(self._prosody, speech_level_enum(turn.text), memory.prosody_stats,
+                                                 get_rules().mismatch)
+            self._prosody = None
+        memory.turn_index += 1
         memory.user_texts.append(turn.text)
         memory.last_reply = reply
         memory.last_action = action

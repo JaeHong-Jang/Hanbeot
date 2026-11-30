@@ -56,3 +56,33 @@ async def test_turn_end_with_transcript_emits_tts_audio() -> None:
     audio = [f for f in down if isinstance(f, TTSAudioRawFrame)]
     assert len(audio) == 2 and audio[0].sample_rate == 24000
     assert memory.user_texts == ["괜찮아!"]
+
+
+async def test_response_delay_from_bot_stop_to_user_start() -> None:
+    import asyncio
+
+    from pipecat.frames.frames import BotStoppedSpeakingFrame
+    from pipecat.tests.utils import SleepFrame
+
+    seen: list[float | None] = []
+
+    class RecordingRunner(TurnRunner):
+        async def run(self, turn, memory):  # type: ignore[no-untyped-def, override]
+            seen.append(turn.response_delay)
+            return
+            yield  # pragma: no cover
+
+    deps = TurnDeps(llm=FakeLLM([]), tts=WavTTS(), text_affect=FakeTextAffect({}), crisis=FakeCrisis(None),
+                    ser=None, gru=None, system_template="{mode}")
+    memory = SessionMemory(mode=Mode.LISTEN, checkin=CheckinState(99, 0, 0, True, False))
+    processor = HanbeotTurnProcessor(RecordingRunner(deps), memory)
+    frames = [
+        BotStoppedSpeakingFrame(),
+        SleepFrame(sleep=0.2),
+        UserStartedSpeakingFrame(),
+        UserStoppedSpeakingFrame(),
+        TranscriptionFrame(text="응", user_id="u", timestamp="0", finalized=True),
+    ]
+    await run_test(processor, frames_to_send=frames)
+    await asyncio.sleep(0)
+    assert len(seen) == 1 and seen[0] is not None and 0.15 < seen[0] < 1.0
