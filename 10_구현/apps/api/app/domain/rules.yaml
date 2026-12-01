@@ -29,7 +29,7 @@ label_map:
   unknown: null
 
 # ── 불일치 판정 M9 v1.2 (파이프라인 설계 §4.1~§4.4) ──
-# 2026-11-30: 문턱·VLI 무게·결합기 무게를 134 학습값(cues + L, 11_실험/기록/E002 §7)으로 바꿨다.
+# 2026-11-30: 문턱·VLI 무게·결합기 무게를 134 학습값(cues + L, 11_실험/기록/E002 §7)으로 바꿨다. 2026-12-02: 1,000시간 SER(E006)의 p_ser로 다시 학습한 값으로 갱신(E002 §8).
 #   산출: 11_실험/ml `python -m mismatch.export_rules`. 설계 출발값은 각 키 옆 주석에 남긴다.
 #   v1 키(mismatch_text_polarity_min, mismatch_voice_categories)와 emotion.detect_mismatch는 지웠다.
 # 전제: 말이 "괜찮다"는 쪽 확률 하한(0~1). 설계 문서에 값이 없어 0.5로 시작
@@ -39,8 +39,8 @@ mismatch_ctx_neg_min: 0.5
 # 맥락 신호가 하나도 없을 때 M 상한
 mismatch_cap_no_context: 0.55
 # 문턱(D10). 134 학습: τ_확인 = fit 성인 확인 7.1%·적중 ≈ 45%, τ_여지 = 확인+여지 15%. 출발값 0.70 / 0.45
-mismatch_tau_confirm: 0.2291
-mismatch_tau_door: 0.1952
+mismatch_tau_confirm: 0.2256
+mismatch_tau_door: 0.2067
 # 이 길이(초) 미만 턴은 짧은 턴 경로(SER 생략, VLI_short)
 mismatch_short_turn_sec: 1.5
 # VLI 평활: 이번 턴 무게(나머지는 직전 1~2턴 평균). 학습이 평활 없는 z라 1.0(출발값 0.6)
@@ -87,27 +87,59 @@ mismatch_population:
 # 134 학습값(= 학습 계수 / 부호). 음수 = 문헌과 반대 방향(예: 크기는 클수록 부정이었다)
 # 출발값: 0.17 / 0.17 / 0.16 / 0.20 / 0.15 / 0.10 / 0.05
 mismatch_vli_weights:
-  response_delay: 0.0963
-  pause_ratio: -0.0838
-  speech_rate: -0.0166
-  loudness: -0.1131
-  f0: -0.007
-  f0_range: -0.0196
-  strain: 0.0117
+  response_delay: 0.0859
+  pause_ratio: -0.086
+  speech_rate: -0.0168
+  loudness: -0.0977
+  f0: -0.0072
+  f0_range: -0.0182
+  strain: 0.009
 # 짧은 턴 VLI_short 무게(§4.1). 134 학습값. 출발값: 0.40 / 0.20 / 0.20 / 0.20
 mismatch_vli_short_weights:
-  response_delay: 0.0359
-  duration: -0.1879
-  final_lengthening: -0.0015
-  loudness: -0.0156
+  response_delay: 0.0379
+  duration: -0.1952
+  final_lengthening: -0.0001
+  loudness: -0.0166
 # 입력 가용 조합별 결합기 무게(§4.3). 134 학습값: full·no_ser = cues+L, no_ctx_model·minimal = cues(L 없음).
 # 학습 대상이 모두 축소어 턴이라 w_m 0.6을 두고 절편에서 뺐다. VLI×ctx 항은 학습에 없어 0.
 # 출발값: full {w_v 1.0, w_s 0.8, w_c 1.2, w_m 0.6, w_b 0.5, w_vc 0.8, w_l 1.5, b −2.6}(나머지 세트는 빠진 항 0)
 mismatch_weight_sets:
-  full:         {w_v: 1.0, w_s: 0.9576, w_c: 0.2451, w_m: 0.6, w_b: 0.0698, w_vc: 0.0, w_l: 0.8034, b: -2.8866}
-  no_ser:       {w_v: 1.0, w_s: 0.0, w_c: 0.2765, w_m: 0.6, w_b: 0.0245, w_vc: 0.0, w_l: 0.6861, b: -2.5129}
-  no_ctx_model: {w_v: 1.0, w_s: 1.0362, w_c: 0.2811, w_m: 0.6, w_b: 0.0745, w_vc: 0.0, w_l: 0.0, b: -2.8061}
-  minimal:      {w_v: 1.0, w_s: 0.0, w_c: 0.2989, w_m: 0.6, w_b: 0.0253, w_vc: 0.0, w_l: 0.0, b: -2.4468}
+  full:
+    w_v: 1.0
+    w_s: 1.1178
+    w_c: 0.2244
+    w_m: 0.6
+    w_b: 0.0675
+    w_vc: 0.0
+    w_l: 1.0306
+    b: -2.9542
+  no_ser:
+    w_v: 1.0
+    w_s: 0.0
+    w_c: 0.2669
+    w_m: 0.6
+    w_b: 0.024
+    w_vc: 0.0
+    w_l: 0.9536
+    b: -2.5354
+  no_ctx_model:
+    w_v: 1.0
+    w_s: 1.2631
+    w_c: 0.272
+    w_m: 0.6
+    w_b: 0.0752
+    w_vc: 0.0
+    w_l: 0.0
+    b: -2.8604
+  minimal:
+    w_v: 1.0
+    w_s: 0.0
+    w_c: 0.2989
+    w_m: 0.6
+    w_b: 0.0253
+    w_vc: 0.0
+    w_l: 0.0
+    b: -2.4468
 # M7 사전(§3). 띄어쓰기를 지우고 부분 문자열로 찾는다
 mismatch_minimizer_words: ["괜찮", "아니야", "아니에요", "그냥", "별로", "됐어", "몰라", "모르겠", "뭐그렇지", "ㅎㅎ"]
 # "잠"은 "잠깐"과 겹쳐서 구로 둔다
